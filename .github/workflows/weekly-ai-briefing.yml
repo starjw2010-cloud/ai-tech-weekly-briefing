@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,15 +28,16 @@ jobs:
         run: |
           python3 scripts/collect_weekly_ai_news.py
 
-      - name: Archive Weekly Raw Cache, Markdown Report & Slack Post to briefing-archive Branch
+      - name: Archive Weekly Raw Cache, Markdown Report & Slack Post to briefing-history Branch (date-by-date, no force push)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           KST_DATE=$(TZ=Asia/Seoul date +%Y-%m-%d)
           git config user.name "ai-tech-briefing-bot"
           git config user.email "actions@github.com"
-          git checkout -B briefing-archive
-          git add raw_cache/ briefings/
-          git diff --staged --quiet || git commit -m "chore(briefing): ${KST_DATE} 주간 IT·AI 브리핑 자동 아카이빙"
-          git push origin briefing-archive --force
+          # 예전 force push 로 지워진 briefing-archive 스냅샷 복원 (이미 복원된 것은 건너뜀)
+          bash scripts/restore_archive_history.sh briefing-archive || echo "::warning::과거 아카이브 복원 실패 (오늘 아카이빙은 계속)"
+          bash scripts/archive_to_history.sh "chore(briefing): ${KST_DATE} 주간 IT·AI 브리핑 자동 아카이빙" raw_cache briefings
 
       - name: Publish or Update Weekly IT & AI Briefing Issue (Triggers Email Notification)
         env:

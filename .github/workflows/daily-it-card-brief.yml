@@ -1,0 +1,103 @@
+name: Daily IT & AI Card Brief [it] (06:00 KST)
+
+# 카드뉴스 'it' 트랙: 매일 06:00 KST IT·AI 뉴스 일간 수집 → Gemini 카드 문구 → 드라이브 02_Card_Brief/it/YYYY-MM-DD.json
+# 수요일 10:00 KST 주간 브리핑(weekly-ai-briefing.yml)과는 별개로 돌며, 주간 산출물은 건드리지 않습니다.
+on:
+  schedule:
+    # GitHub cron 은 정각에 몰려 지연·누락이 잦아 정각을 피한 기본 슬롯 + 백업 슬롯을 둡니다.
+    # 이미 오늘 카드가 드라이브에 있으면 백업 슬롯은 바로 종료합니다.
+    - cron: '4 21 * * *'   # 기본: 매일 06:04 KST
+    - cron: '34 21 * * *'  # 백업: 06:34 KST
+    - cron: '9 22 * * *'   # 백업: 07:09 KST
+    - cron: '9 0 * * *'    # 백업: 09:09 KST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '오늘 카드가 이미 있어도 다시 수집·생성(덮어쓰기)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-it-card-brief
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  daily-it-card-brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Seoul
+      GDRIVE_OAUTH_CLIENT_ID: ${{ secrets.GDRIVE_OAUTH_CLIENT_ID }}
+      GDRIVE_OAUTH_CLIENT_SECRET: ${{ secrets.GDRIVE_OAUTH_CLIENT_SECRET }}
+      GDRIVE_OAUTH_REFRESH_TOKEN: ${{ secrets.GDRIVE_OAUTH_REFRESH_TOKEN }}
+      DRIVE_CARD_FOLDER_ID: ${{ vars.DRIVE_CARD_FOLDER_ID }}
+      DRIVE_ROOT_FOLDER_ID: ${{ vars.DRIVE_ROOT_FOLDER_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Resolve KST date and skip if today's card already exists
+        id: gate
+        run: |
+          KST_DATE=$(TZ=Asia/Seoul date +%Y-%m-%d)
+          echo "date=${KST_DATE}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; echo "force=true → 실행"; exit 0
+          fi
+          if EXISTS=$(python3 scripts/drive_client.py --track it exists "${KST_DATE}.json"); then
+            if [ "$EXISTS" = "true" ]; then
+              echo "run=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::오늘(${KST_DATE}) it 카드 문구가 이미 드라이브에 있어 이번 슬롯은 건너뜁니다."
+              exit 0
+            fi
+          else
+            echo "::warning::드라이브 확인 실패(비밀값 미설정 등). 중복 방지 없이 계속 진행합니다."
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies (google-genai, hunspell-ko)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python3 -m pip install --quiet -r requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq hunspell hunspell-ko
+
+      - name: Collect daily IT & AI news (last 24h)
+        id: collect
+        if: steps.gate.outputs.run == 'true'
+        run: python3 scripts/collect_weekly_ai_news.py --mode daily
+
+      - name: Generate today's card brief [it] with Gemini (spell-checked)
+        id: card
+        if: steps.collect.outcome == 'success'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          D="${{ steps.gate.outputs.date }}"
+          python3 scripts/generate_card_brief.py --track it --date "$D" --raw "raw_cache/daily/${D}_AI_Daily_Cache.json"
+
+      - name: Upload card brief to Drive (02_Card_Brief/it/YYYY-MM-DD.json)
+        id: upload
+        if: steps.card.outcome == 'success'
+        run: python3 scripts/drive_client.py --track it upload "card_brief/it/${{ steps.gate.outputs.date }}.json"
+
+      - name: Archive to briefing-history branch (date-by-date, no force push)
+        if: always() && steps.collect.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "ai-tech-briefing-bot"
+          git config user.email "actions@github.com"
+          bash scripts/restore_archive_history.sh briefing-archive || echo "::warning::과거 아카이브 복원 실패 (오늘 아카이빙은 계속)"
+          bash scripts/archive_to_history.sh "chore(daily): ${{ steps.gate.outputs.date }} 일간 IT·AI 수집·카드 문구 아카이빙" raw_cache/daily card_brief
