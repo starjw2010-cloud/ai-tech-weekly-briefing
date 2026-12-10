@@ -322,10 +322,29 @@ class CardImagesAndEvalTests(unittest.TestCase):
         self.assertTrue(os.path.exists(gci.DEFAULT_X_LOGO))
         self.assertTrue(os.path.exists(gci.DEFAULT_THREADS_LOGO))
         self.assertTrue(os.path.exists(gci.DEFAULT_WATERMARK_LOGO))
-        base = Image.new("RGB", (1856, 2304), (247, 247, 245))
+        bg = (247, 247, 245)
+        base = Image.new("RGB", (1856, 2304), bg)
         out = gci.apply_fixed_overlay(base, "2026-12-10", "출처: 연합뉴스·YTN 종합")
         self.assertEqual(out.size, (1856, 2304))
         self.assertEqual(out.mode, "RGB")
+
+        # 1) 화면 중앙에 반투명 워터마크가 없어야 함 (순수 배경색 유지)
+        center_crop = out.crop((500, 700, 1356, 1500))
+        self.assertEqual(center_crop.getcolors(maxcolors=4), [(center_crop.width * center_crop.height, bg)])
+
+        # 2) 하단 바 왼쪽에 불투명 어흥 로고 픽셀(#0E1A2B)이 그려져야 함
+        bar_h = max(84, int(round(2304 * 0.08)))
+        bar_top = 2304 - bar_h
+        pad_x = max(24, int(round(1856 * 0.04)))
+        logo_box = out.crop((pad_x, bar_top + 10, pad_x + 90, 2304 - 10))
+        dark_pixels = sum(1 for r, g, b in logo_box.getdata() if r < 40 and g < 50 and b < 70)
+        self.assertGreater(dark_pixels, 150)
+
+        # 3) 어두운 배경 카드에서도 중앙 워터마크 없이 정상 동작
+        dark_bg = (14, 26, 43)
+        dark_out = gci.apply_fixed_overlay(Image.new("RGB", (1856, 2304), dark_bg), "2026-12-10", "출처: 로이터 종합")
+        dark_center = dark_out.crop((500, 700, 1356, 1500))
+        self.assertEqual(dark_center.getcolors(maxcolors=4), [(dark_center.width * dark_center.height, dark_bg)])
 
 
 class FakeResp(io.BytesIO):

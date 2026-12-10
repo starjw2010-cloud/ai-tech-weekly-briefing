@@ -264,10 +264,19 @@ def _load_font(candidates: List[str], size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def _load_tinted_icon(path: str, target_h: int, rgba_color: Tuple[int, int, int, int]) -> Optional[Image.Image]:
+def _load_tinted_icon(
+    path: Optional[str],
+    target_h: int,
+    rgba_color: Tuple[int, int, int, int],
+    trim: bool = False,
+) -> Optional[Image.Image]:
     if not path or not os.path.exists(path):
         return None
     src = Image.open(path).convert("RGBA")
+    if trim:
+        bbox = src.getbbox()
+        if bbox:
+            src = src.crop(bbox)
     alpha = src.split()[3]
     scale = target_h / max(1, src.height)
     target_w = max(1, int(round(src.width * scale)))
@@ -313,8 +322,9 @@ def apply_fixed_overlay(
     fact_caption: Optional[str] = None,
 ) -> Image.Image:
     """원본 이미지를 상단 92%에 비율 유지로 축소 배치하고 하단 8%에 고정 바를 합성합니다 (겹침 0%).
-    가운데 6% 투명도 워터마크는 기본으로 assets/eoheung_logo.png 를 사용합니다.
+    화면 중앙 워터마크는 넣지 않고, 하단 바 왼쪽 '어흥 AI' 앞에 불투명 소형 로고(assets/eoheung_logo.png)를 배치합니다.
     """
+    _ = watermark_opacity, fact_caption  # 하위 호환 시그니처 유지
     src = img.convert("RGBA")
     w, h = src.size
 
@@ -351,39 +361,18 @@ def apply_fixed_overlay(
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    # 1) 가운데 아주 옅은 워터마크 (불투명도 5~7%, 기본 6%, assets/eoheung_logo.png 우선)
-    op = max(0.05, min(0.07, float(watermark_opacity)))
-    center_lum = _avg_luminance(base, (w // 4, h // 4, w * 3 // 4, bar_top * 3 // 4))
-    wm_alpha = int(round(255 * op))
-    wm_path = watermark_logo_path if watermark_logo_path is not None else (
-        DEFAULT_WATERMARK_LOGO if os.path.exists(DEFAULT_WATERMARK_LOGO) else None
-    )
-
-    if wm_path and os.path.exists(wm_path):
-        logo = Image.open(wm_path).convert("RGBA")
-        target_w = int(round(w * 0.36))
-        ratio = target_w / max(1, logo.width)
-        target_h = max(1, int(round(logo.height * ratio)))
-        logo = logo.resize((target_w, target_h), Image.Resampling.LANCZOS)
-        r, g, b, a = logo.split()
-        a = a.point(lambda px: int(round(px * op)))
-        logo = Image.merge("RGBA", (r, g, b, a))
-        overlay.alpha_composite(logo, ((w - target_w) // 2, (bar_top - target_h) // 2))
-    else:
-        wm_size = max(36, int(round(w * 0.095)))
-        wm_font = _load_font(FONT_CANDIDATES_BOLD, wm_size)
-        wm_rgb = (255, 255, 255) if center_lum < 128 else (14, 26, 43)
-        bbox = draw.textbbox((0, 0), WATERMARK_TEXT, font=wm_font)
-        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        draw.text(((w - tw) // 2 - bbox[0], (bar_top - th) // 2 - bbox[1]), WATERMARK_TEXT, font=wm_font, fill=(*wm_rgb, wm_alpha))
-
-    # 2) 하단 고정 바 + 구분선 (전용 하단 8% 영역)
+    # 1) 하단 고정 바 + 구분선 (전용 하단 8% 영역, 화면 중앙 워터마크 없음)
     draw.rectangle([(0, bar_top), (w, h)], fill=bar_fill)
     draw.line([(pad_x, bar_top), (w - pad_x, bar_top)], fill=divider_color, width=max(1, int(round(h / 1000))))
 
-    # 3) 하단 왼쪽: "어흥 AI" + [X 로고] @jwka2026 + [Threads 로고] @jee.sol_2023
-    #    오른쪽 2줄과 겹치지 않도록 최대 폭(전체 폭의 ~56%) 안에 맞춰 폰트 크기 자동 조정
-    max_left_w = int(round((w - 2 * pad_x) * 0.56))
+    # 2) 하단 왼쪽: [어흥 로고] "어흥 AI" + [X 로고] @jwka2026 + [Threads 로고] @jee.sol_2023
+    #    오른쪽 2줄과 겹치지 않도록 최대 폭(전체 폭의 ~58%) 안에 맞춰 폰트 크기 자동 조정
+    brand_logo_path = watermark_logo_path if watermark_logo_path is not None else (
+        DEFAULT_WATERMARK_LOGO if os.path.exists(DEFAULT_WATERMARK_LOGO) else None
+    )
+    brand_logo_color = (left_color[0], left_color[1], left_color[2], 255)  # 불투명
+
+    max_left_w = int(round((w - 2 * pad_x) * 0.58))
     left_size = max(14, int(round(bar_h * 0.22)))
 
     def measure_left(sz: int):
@@ -392,13 +381,16 @@ def apply_fixed_overlay(
         b_brand = draw.textbbox((0, 0), BRAND_NAME, font=f_brand)
         b_x = draw.textbbox((0, 0), X_HANDLE, font=f_handle)
         b_t = draw.textbbox((0, 0), THREADS_HANDLE, font=f_handle)
-        cap_h = max(12, b_x[3] - b_x[1])  # 글자 높이에 맞춘 로고 높이
+        brand_h = max(14, int(round((b_brand[3] - b_brand[1]) * 1.15)))  # 하단 바 글자 높이 정도
+        cap_h = max(12, b_x[3] - b_x[1])  # 글자 높이에 맞춘 SNS 로고 높이
+        icon_brand = _load_tinted_icon(brand_logo_path, brand_h, brand_logo_color, trim=True)
         icon_x = _load_tinted_icon(x_logo_path, cap_h, left_color)
         icon_t = _load_tinted_icon(threads_logo_path, cap_h, left_color)
-        gap_seg = max(8, int(round(sz * 0.55)))
+        gap_seg = max(8, int(round(sz * 0.52)))
         gap_icon = max(4, int(round(sz * 0.22)))
         total_w = (
-            (b_brand[2] - b_brand[0])
+            (icon_brand.width + gap_icon if icon_brand else 0)
+            + (b_brand[2] - b_brand[0])
             + gap_seg
             + (icon_x.width + gap_icon if icon_x else 0)
             + (b_x[2] - b_x[0])
@@ -406,19 +398,22 @@ def apply_fixed_overlay(
             + (icon_t.width + gap_icon if icon_t else 0)
             + (b_t[2] - b_t[0])
         )
-        return total_w, f_brand, f_handle, b_brand, b_x, b_t, icon_x, icon_t, gap_seg, gap_icon
+        return total_w, f_brand, f_handle, b_brand, b_x, b_t, icon_brand, icon_x, icon_t, gap_seg, gap_icon
 
     while left_size > 11:
         m = measure_left(left_size)
         if m[0] <= max_left_w:
             break
         left_size -= 2
-    total_lw, f_brand, f_handle, b_brand, b_x, b_t, icon_x, icon_t, gap_seg, gap_icon = measure_left(left_size)
+    total_lw, f_brand, f_handle, b_brand, b_x, b_t, icon_brand, icon_x, icon_t, gap_seg, gap_icon = measure_left(left_size)
 
     center_y = bar_top + bar_h // 2
     cx = pad_x
 
-    # 어흥 AI
+    # [어흥 로고] + 어흥 AI
+    if icon_brand:
+        overlay.alpha_composite(icon_brand, (cx, center_y - icon_brand.height // 2))
+        cx += icon_brand.width + gap_icon
     bh = b_brand[3] - b_brand[1]
     draw.text((cx - b_brand[0], center_y - bh // 2 - b_brand[1]), BRAND_NAME, font=f_brand, fill=left_color)
     cx += (b_brand[2] - b_brand[0]) + gap_seg
@@ -438,7 +433,7 @@ def apply_fixed_overlay(
     th = b_t[3] - b_t[1]
     draw.text((cx - b_t[0], center_y - th // 2 - b_t[1]), THREADS_HANDLE, font=f_handle, fill=left_color)
 
-    # 4) 하단 오른쪽 2줄: "*발표·보도 기준 · YYYY.MM.DD 기준" / "출처: 언론사명 종합"
+    # 3) 하단 오른쪽 2줄: "*발표·보도 기준 · YYYY.MM.DD 기준" / "출처: 언론사명 종합"
     date_dot = date_str.replace("-", ".")
     line1 = f"*발표·보도 기준 · {date_dot} 기준"
     line2 = sources_line
