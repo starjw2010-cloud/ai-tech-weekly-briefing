@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generated_at_kst": "2026-12-10 15:12:37 KST",
+  "generated_at_kst": "2026-12-10 15:29:19 KST",
   "pinned_topics": [],
   "deep_dives": [
     {
@@ -12,17 +12,10 @@
       "slide_page": "3p 심층분석",
       "articles": [
         {
-          "title": "구글, 기업용 AI 에이전트 정식 출시…오픈AI·앤트로픽 모델도 지원",
+          "title": "[뉴스줌인] 뮤즈, 무료·인스타로 韓 시장 공략…네이버·카카오·통신사와 AI 에이전트 대전",
           "source": "전자신문",
-          "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSM2ZXMl9sTHRTZ09ycjkyOHBqS2tDSUpJZVhWcWk0cEhUZ0QyNU5GZkFMNUxxbmdtRFB2eTJHdWpVd19ra1ZNQkpwcVQ5dw?oc=5",
-          "pub_kst": "12/10 07:22",
-          "lang": "ko"
-        },
-        {
-          "title": "AI에 매달 수십억 쓰던 뉴타닉스…자체 인프라로 돌파구",
-          "source": "지디넷코리아",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8xUmJ0OEVqM1VVM0V4M3ZOQ0Q3SEV2TUlINnk2SzZvNi1pU3R1OHRhdUthY0FIVkFXMmxHd0VDelNRa3Y5QlcwRTFkbWFyeWpsSGhleEZB?oc=5",
-          "pub_kst": "12/10 11:48",
+          "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ma2oyQ1N6c2VMMFpxa3dNbnBhcWRteTdxUmhmcUhGUHFOYXhfdWZaWDFMVTBtclpZUjJXNFBNZmlXTlp2VnlmVmlINVdZUQ?oc=5",
+          "pub_kst": "12/10 13:53",
           "lang": "ko"
         },
         {
@@ -30,6 +23,13 @@
           "source": "디지털투데이",
           "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB4eEVJSkVsbm1QaDYwYlJlc1kwdXBmNzBrRkJIM1BqaDNXRGFqVTEzUXY2UHJPbGxQN0g4NERFWEcteFBTY0xxeTFmajZiRk1lYVc1WkZkbTB0Y0hFRmFxc2tobTQyZ3M0dkYyclp6RGxMdlU?oc=5",
           "pub_kst": "12/10 13:20",
+          "lang": "ko"
+        },
+        {
+          "title": "AI에 매달 수십억 쓰던 뉴타닉스…자체 인프라로 돌파구",
+          "source": "지디넷코리아",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8xUmJ0OEVqM1VVM0V4M3ZOQ0Q3SEV2TUlINnk2SzZvNi1pU3R1OHRhdUthY0FIVkFXMmxHd0VDelNRa3Y5QlcwRTFkbWFyeWpsSGhleEZB?oc=5",
+          "pub_kst": "12/10 11:48",
           "lang": "ko"
         },
         {
@@ -71,10 +71,10 @@
           "lang": "ko"
         },
         {
-          "title": "삼성전자 19조 원 투자…AI 반도체 넘어 데이터센터 냉각산업으로 경쟁 확대",
-          "source": "한국AI부동산신문",
-          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9vZnNDdlhDOHlMc1lQdHJHT3BDVHJZT19HTVcwdkF0OS1DaWlxQXh2NXJvX2xhRmtkY1Z6bDRqQ1RrYkZiX1hVYUIwWVQ?oc=5",
-          "pub_kst": "12/10 14:22",
+          "title": "SK그룹, HBM 넘어 AI 인프라로…데이터센터 사업 확장 속도",
+          "source": "PRESS9",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Sa3ppMGI4MzVwTVNOZTJsU0NtRWFZUXpkVFdORXhkUzJVb2U0NkRkdDNCREJhaXVETVZUMDgyNWNSLU1nM2xndURVYU9MeERPV3BLd01OcUlYTlQxcnlnby12a05GQQ?oc=5",
+          "pub_kst": "12/10 12:00",
           "lang": "ko"
         },
         {
@@ -161,10 +161,10 @@
           "lang": "ko"
         },
         {
-          "title": "딥엑스, CES서 로봇 AI 플랫폼 'DX-뉴턴' 첫 선",
-          "source": "디일렉",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1lOTRyVzdwM3AtNHgyUzJ2M1RGLTBGMHJHMVB1MkxMYjhCejhiaU9aVTFtblFjdGsyRFVZTUJiLVdGbThaYkFuUXJPcExNeV85ZXBYZDBxdzhvMnNuQ1RvTUV1WlpIdw?oc=5",
-          "pub_kst": "12/10 13:56",
+          "title": "딥엑스, CES서 로봇 개발 플랫폼·5W급 AI반도체 로드맵 공개",
+          "source": "연합뉴스",
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBRbjZ1M2tiSjROdkd3bWpiRGtGVHR2V1I4YjB5X2Y0WDMyb3diMEtldEJBbUZiUjRqdUZqa0JqSHNpaXY3Q1JPWnNqNFkxaUtoTXlmeS14YXdpQUXSAWBBVV95cUxNXy1NNUJ2dldsX1lHSG9nak9FUjZHc1BnVmlNcVUyQ2htMkZWXzlkT3hzODh6WjB6XzZCR2dERWhJX3J5WkFlN19rX2ItbF80YnBhM3VJSVpZdHMyb05tYl8?oc=5",
+          "pub_kst": "12/10 10:46",
           "lang": "ko"
         },
         {
@@ -275,10 +275,10 @@
       "tag": "AI 정책·저작권",
       "query": "(AI 저작권 OR AI 기본법 OR AI 소송 OR AI 규제 법안 OR AI 워터마크)",
       "article": {
-        "title": "Synthesia, AI 생성 동영상 무료 판별 도구 출시",
-        "source": "Unite.AI",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPS1JiUVdueDVwQTlKZjFld3VBdU1VYktMeXNycGVUZkxpYWRKOGVEbTkzVXRoZVRySXN2OVllZjVWVV9VVzNrUXl3YldGMFlneWRXNlRJaXp2LThaUlZCTENJcUpYLW13Q05BVVNaVXdyWXhDRkpHaXJRNHNrZE45WWlrWGNFTlNFYlFReFRB?oc=5",
-        "pub_kst": "12/09 20:04",
+        "title": "AI 부동산 사진 조작, 뉴욕 임대 매물 29퍼센트서 흔적 발견",
+        "source": "캐어유 뉴스",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWeGtlaGlJdDJFTko5Y2FDTXR4SU5QX0Jqek01aTM2YTBFTndHemJGazVsUzdDakJHREo3MVA3VjRyeS1qUFJNRkNVclY4a2ZydEhEUlZfUlpqanJyT2FrdVl2eGZGOV9KTjNQWnFn?oc=5",
+        "pub_kst": "12/10 15:00",
         "lang": "ko"
       }
     }

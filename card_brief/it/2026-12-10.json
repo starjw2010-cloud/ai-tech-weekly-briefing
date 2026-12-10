@@ -1,31 +1,31 @@
 {
   "date": "2026-12-10",
   "track": "it",
-  "cover_line": "AI 에이전트 경쟁과 빅테크 규제·보안",
+  "cover_line": "글로벌 규제 강화 속 AI 투자 새 국면",
   "items": [
     {
-      "title": "구글, 제미나이 에이전트 세계 출시",
-      "summary": "구글이 기업용 제미나이 에이전트를 전 세계 출시하고 미니를 공개했다.\n클로드·외부 앱을 연동했으며 내주 오픈AI 모델도 시범 지원한다.",
-      "source_name": "전자신문",
-      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSM2ZXMl9sTHRTZ09ycjkyOHBqS2tDSUpJZVhWcWk0cEhUZ0QyNU5GZkFMNUxxbmdtRFB2eTJHdWpVd19ra1ZNQkpwcVQ5dw?oc=5"
-    },
-    {
       "title": "엔비디아, 대만 칩 선적 벌금 경고",
-      "summary": "엔비디아가 대만 칩 수출 통제 조사를 밝히며 거액 벌금 위험을 경고했다.\n젠슨 황 기본급을 1달러로 낮추는 등 미 당국 조사 속 위기가 커졌다.",
+      "summary": "엔비디아가 대만 고객사 선적을 조사하며 거액 벌금 가능성을 공시했다.\n대만 고객사 비중이 분기 매출 26%에 달해 수출 통제 리스크가 커졌다.",
       "source_name": "The Washington Post",
       "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNlVoNy1hbVdZU2NELTRhTG4zeGFVSGdWeUdhWEtOVi1OdHRtZXlfSWV0S3VKN3puSVJjQ293MVBjRldoYzYwQVZVRkNzcUNlazkxdnh6RWtwcy1yQmJRbkcxTG56TV9LbEdwX3Z6OHEzZXVfREhnRTc5U0dST0h1b3hiX1JJX2NnV2NQMl9RZmZTN0NNb1BBblJRdWlabGhRdHhELTh3b0MyOVY1Y2VjVmxIZk84b2lNSXZzX3l3?oc=5"
     },
     {
+      "title": "엔스케일, 자금난에 데이터 센터 중단",
+      "summary": "엔스케일이 자금난으로 앤트로픽용 미 데이터 센터 공사를 일시 중단했다.\n대규모 AI 인프라 투자가 자금 조달 병목에 직면했음을 보여준다.",
+      "source_name": "Bloomberg",
+      "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOXo4WGZTcUltZWlqWmhxTXQ1c2wydWcxZjJSWTRLNGhQVDBLLXYyNVllazJya0ljTmtlcm04ZGVBQkhEdGNEb1pLYmZSWHlnVHk0bThrNkxfZmdvei03VVBPYmY2N01PZENGWlRqd0FHcGc3dEdmT3BYR2xkLTZEa0lHNTMwMVJIaXV0NTFyUklGOUlMenZCb2hEdnk2SFlHVWEwRmFKTDRBaDJhX2hOUndSZEU?oc=5"
+    },
+    {
       "title": "EU, AWS·애저 게이트키퍼 지정",
-      "summary": "EU가 아마존 AWS와 MS 애저를 클라우드 첫 게이트키퍼로 지정했다.\n6개월 내 디지털시장법을 적용해 클라우드 고객 종속을 낮추기로 했다.",
+      "summary": "EU 집행위가 AWS와 애저를 첫 클라우드 게이트키퍼로 지정했다.\n6개월 내 데이터 이동성 등 DMA 의무가 적용돼 빅테크가 반발했다.",
       "source_name": "HPCwire",
       "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTE53WU9LTnJQRS1NQUQzajNuTTRzT19PR2Zwc0djVFo1R1FPNWdQVEFEVzY2SXBwTXdJZVNsbkhESzUtNlVqNHIxbnp1Q0YydjU3RFFOc1BNalZZR3B4bW43ZVBNenVuaW5XcmtYVTY4NXA3RHF3enFKUVQxMzUyRG84NF93WEd2dzNwRkYya3ZETlREVktuc1pyTV9tTkROWXlEZmRHUmlOTE8yOGFQZW5LQ3QzV3FpTWtpb1RUYVJPZUVGOEJac3FxU2tSM0E?oc=5"
     },
     {
-      "title": "앤트로픽, 클로드 암호 해독 차단",
-      "summary": "앤트로픽이 최신 클로드 3종에서 암호 해독 기법 연구를 전면 금지했다.\n보안 전문가도 예외 없이 차단하며 AI의 암호 악용 가능성에 대응했다.",
-      "source_name": "헬로티",
-      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16aWNodkxfUUVlbFE1RkJ5MEtpbWR3ZzNYaHdZWnJUM2V4REhteU9XNjRHNjExc0JtLXJqLUM4WFE4MWtSeUpqOTFWdXBZaWRtWTFPS0ktbm9qMXlYdFNV?oc=5"
+      "title": "에이티넘, 1조 원 벤처 펀드 조성",
+      "summary": "에이티넘이 국내 첫 1조 원 규모 단일 벤처 펀드 조성을 마쳤다.\n산은·국민연금 출자로 국내 AI·딥테크 스케일업 자금이 한층 커졌다.",
+      "source_name": "벤처스퀘어",
+      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE15bE9Td3A2ajIyTXpwZ1VHbnhRQUxUaUZ0b0RrNHdQOGh3blNBQnVnSGdpOTFKZTR5TGp0TGY3SUx2ckhqcUc5WldKRzAtTTQ?oc=5"
     }
   ]
 }
