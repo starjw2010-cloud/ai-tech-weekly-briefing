@@ -37,8 +37,7 @@ jobs:
       GDRIVE_OAUTH_CLIENT_ID: ${{ secrets.GDRIVE_OAUTH_CLIENT_ID }}
       GDRIVE_OAUTH_CLIENT_SECRET: ${{ secrets.GDRIVE_OAUTH_CLIENT_SECRET }}
       GDRIVE_OAUTH_REFRESH_TOKEN: ${{ secrets.GDRIVE_OAUTH_REFRESH_TOKEN }}
-      DRIVE_CARD_FOLDER_ID: ${{ vars.DRIVE_CARD_FOLDER_ID }}
-      DRIVE_CARDS_IMAGE_FOLDER_ID: ${{ vars.DRIVE_CARDS_IMAGE_FOLDER_ID }}
+      DRIVE_CARD_ROOT_ID: ${{ vars.DRIVE_CARD_ROOT_ID }}
       DRIVE_ROOT_FOLDER_ID: ${{ vars.DRIVE_ROOT_FOLDER_ID }}
     steps:
       - name: Checkout repository
@@ -56,7 +55,7 @@ jobs:
         run: |
           KST_DATE=$(TZ=Asia/Seoul date +%Y-%m-%d)
           echo "date=${KST_DATE}" >> "$GITHUB_OUTPUT"
-          if EXISTS=$(python3 scripts/drive_client.py --track it exists "${KST_DATE}.json" 2>/tmp/drive_gate.log); then
+          if EXISTS=$(python3 scripts/drive_client.py --track it --date "${KST_DATE}" exists 2>/tmp/drive_gate.log); then
             echo "drive=ok" >> "$GITHUB_OUTPUT"
           else
             EXISTS=error
@@ -95,16 +94,19 @@ jobs:
           D="${{ steps.gate.outputs.date }}"
           python3 -u scripts/generate_card_brief.py --track it --date "$D" --raw "raw_cache/daily/${D}_AI_Daily_Cache.json"
 
-      - name: Upload card brief to Drive (02_Card_Brief/it/YYYY-MM-DD.json)
+      - name: Upload brief.json to Drive (어흥 AI 카드뉴스/IT·AI/YYYY-MM/YYYY-MM-DD/)
         id: upload
         if: steps.card.outcome == 'success'
-        run: python3 scripts/drive_client.py --track it upload "card_brief/it/${{ steps.gate.outputs.date }}.json"
+        run: |
+          D="${{ steps.gate.outputs.date }}"
+          python3 scripts/drive_client.py --track it --date "$D" upload-file --remote-name brief.json "card_brief/it/${D}.json"
 
-      - name: Generate card news images [it] with Gemini + Pillow overlay
+      - name: Generate card news images [it] with Gemini + OCR Eval + Pillow overlay
         id: cards
         if: steps.card.outcome == 'success'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
           GEMINI_IMAGE_SIZE: ${{ vars.GEMINI_IMAGE_SIZE }}
           GEMINI_IMAGE_ASPECT_RATIO: ${{ vars.GEMINI_IMAGE_ASPECT_RATIO }}
@@ -114,14 +116,18 @@ jobs:
           D="${{ steps.gate.outputs.date }}"
           python3 -u scripts/generate_card_images.py \
             --card-json "card_brief/it/${D}.json" \
+            --factcheck-json "card_brief/it/${D}.factcheck.json" \
             --out-dir "cards/it/${D}"
 
-      - name: Upload card images to Drive (03_Cards/it/YYYY-MM-DD/)
+      - name: Upload card images & factcheck.json to Drive
         id: upload_cards
         if: steps.cards.outcome == 'success'
         run: |
           D="${{ steps.gate.outputs.date }}"
-          python3 scripts/drive_client.py --track it upload-cards --date "$D" "cards/it/${D}"
+          if [ -f "card_brief/it/${D}.factcheck.json" ]; then
+            python3 scripts/drive_client.py --track it --date "$D" upload-file --remote-name factcheck.json "card_brief/it/${D}.factcheck.json"
+          fi
+          python3 scripts/drive_client.py --track it --date "$D" upload-cards "cards/it/${D}"
 
       - name: Archive to briefing-history branch (date-by-date, no force push)
         if: always() && steps.collect.outcome == 'success'

@@ -87,9 +87,10 @@ ITEM_SCHEMA = {
 WRITE_SCHEMA = {
     "type": "object",
     "properties": {
+        "cover_line": {"type": "string", "description": "표지 카드용 오늘의 한 줄 요약 (한 줄, 공백 포함 24자 이내, 따옴표·이모지·느낌표 금지)"},
         "items": {"type": "array", "minItems": MIN_ITEMS, "maxItems": MAX_ITEMS, "items": ITEM_SCHEMA},
     },
-    "required": ["items"],
+    "required": ["cover_line", "items"],
 }
 
 FACTCHECK_SCHEMA = {
@@ -605,9 +606,14 @@ def generate_card_brief(raw: dict, date_str: str, llm, track: str = "world", use
         if remaining:
             log(f"[spell] 교열 후에도 사전에 없는 단어(고유명사 등으로 판단되어 유지): {remaining}")
 
+        cover_line = nfc(draft.get("cover_line")) or nfc(p_items[0]["title"])
+        if len(cover_line) > 28 or "\n" in cover_line:
+            cover_line = nfc(p_items[0]["title"])
+
         return {
             "date": date_str,
             "track": track,
+            "cover_line": cover_line,
             "items": [
                 {
                     "title": nfc(it["title"]),

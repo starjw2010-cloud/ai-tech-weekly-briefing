@@ -3,41 +3,60 @@
 Google Drive 최소 클라이언트 (표준 라이브러리만 사용)
 
 GitHub Actions에서 사용자 계정의 OAuth refresh token 으로 Drive v3 REST API를 호출합니다.
-(개인 Gmail 계정의 '내 드라이브'에는 서비스 계정이 파일을 만들 수 없어서 OAuth 방식을 씁니다.)
 
-필요한 환경 변수 (GitHub → Settings → Secrets and variables → Actions):
-  - GDRIVE_OAUTH_CLIENT_ID       (secret)
-  - GDRIVE_OAUTH_CLIENT_SECRET   (secret)
-  - GDRIVE_OAUTH_REFRESH_TOKEN   (secret, scope: https://www.googleapis.com/auth/drive)
-  - DRIVE_CARD_FOLDER_ID         (variable, 선택) 02_Card_Brief 폴더 ID (트랙 하위 폴더의 부모)
-  - DRIVE_ROOT_FOLDER_ID         (variable, 선택) Worldwide News 루트 폴더 ID
-    → DRIVE_CARD_FOLDER_ID 가 없으면 루트 아래 '02_Card_Brief' 폴더를 찾고, 없으면 만듭니다.
-    → 그 아래 트랙 폴더('world' / 'it')도 없으면 만듭니다. 최종 위치: 02_Card_Brief/<track>/YYYY-MM-DD.json
+폴더 경로 규칙은 아래 DRIVE_LAYOUT 한 곳에서 관리합니다:
+  Worldwide News/
+    어흥 AI 카드뉴스/
+      세계 정세/          (track = world)
+        YYYY-MM/
+          YYYY-MM-DD/
+            brief.json
+            factcheck.json
+            01.jpg, 02.jpg, ...
+      IT·AI/             (track = it)
+        YYYY-MM/
+          YYYY-MM-DD/
+            (같은 구성)
 
 ※ 이 파일은 worldwide-morning-briefing / ai-tech-weekly-briefing 두 저장소에 똑같이 들어 있습니다.
 
 CLI:
-  python3 scripts/drive_client.py --track world exists 2026-12-10.json
-  python3 scripts/drive_client.py --track world upload card_brief/world/2026-12-10.json
-  python3 scripts/drive_client.py --track world upload-cards --date 2026-12-10 cards/world/2026-12-10
+  python3 scripts/drive_client.py --track world --date 2026-12-10 exists
+  python3 scripts/drive_client.py --track world --date 2026-12-10 upload-file --remote-name brief.json card_brief/world/2026-12-10.json
+  python3 scripts/drive_client.py --track world --date 2026-12-10 upload-file --remote-name factcheck.json card_brief/world/2026-12-10.factcheck.json
+  python3 scripts/drive_client.py --track world --date 2026-12-10 upload-cards --result-json /tmp/cards_upload.json cards/world/2026-12-10
 """
 import argparse
 import glob
 import json
+import mimetypes
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from typing import List, Optional
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API = "https://www.googleapis.com/drive/v3"
 UPLOAD_API = "https://www.googleapis.com/upload/drive/v3"
 FOLDER_MIME = "application/vnd.google-apps.folder"
-DEFAULT_ROOT_FOLDER_ID = "1bnn8QqcDy-9U5un_ckk4T3X1QJF-rcGM"  # Worldwide News
-CARD_FOLDER_NAME = "02_Card_Brief"
-CARDS_IMAGE_FOLDER_NAME = "03_Cards"
+
+# 경로 규칙 단일 설정 지점
+DRIVE_LAYOUT = {
+    "root_folder_id": "1bnn8QqcDy-9U5un_ckk4T3X1QJF-rcGM",  # Worldwide News
+    "base_folder_name": "어흥 AI 카드뉴스",
+    "track_folders": {
+        "world": "세계 정세",
+        "it": "IT·AI",
+    },
+    "brief_filename": "brief.json",
+    "factcheck_filename": "factcheck.json",
+}
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 class DriveError(RuntimeError):
@@ -61,45 +80,46 @@ def get_access_token() -> str:
         }
     ).encode()
     req = urllib.request.Request(TOKEN_URL, data=body, method="POST")
-    req.add_header("Content-Type", "application/x-www-form-urlencoded")
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            return json.loads(resp.read())["access_token"]
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", "replace")
+            data = json.loads(resp.read().decode())
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")
         hint = ""
         if "invalid_grant" in detail:
-            hint = (
-                " (refresh token 이 만료/폐기되었습니다. OAuth 동의 화면이 'Testing' 상태면 7일 후 만료되므로 "
-                "'In production' 으로 게시한 뒤 토큰을 다시 발급하세요.)"
-            )
-        raise DriveError(f"OAuth 토큰 갱신 실패: HTTP {exc.code} {detail}{hint}") from None
+            hint = " (refresh token 이 만료/폐기되었습니다. OAuth 클라이언트와 일치하는 토큰을 다시 발급하세요.)"
+        raise DriveError(f"OAuth 토큰 갱신 실패: HTTP {e.code} {detail}{hint}") from e
+    token = data.get("access_token")
+    if not token:
+        raise DriveError(f"OAuth 응답에 access_token 이 없습니다: {data}")
+    return token
 
 
 class Drive:
-    def __init__(self, access_token: str):
-        self.token = access_token
+    def __init__(self, token: str):
+        self.token = token
 
-    def _call(self, method: str, url: str, data: bytes = None, content_type: str = None):
-        req = urllib.request.Request(url, data=data, method=method)
-        req.add_header("Authorization", f"Bearer {self.token}")
+    def _call(self, method: str, url: str, data: Optional[bytes] = None, content_type: Optional[str] = None) -> dict:
+        headers = {"Authorization": f"Bearer {self.token}"}
         if content_type:
-            req.add_header("Content-Type", content_type)
+            headers["Content-Type"] = content_type
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                raw = resp.read()
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                raw = resp.read().decode()
                 return json.loads(raw) if raw else {}
-        except urllib.error.HTTPError as exc:
-            raise DriveError(f"Drive API {method} {url.split('?')[0]} 실패: HTTP {exc.code} {exc.read().decode('utf-8', 'replace')}") from None
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="replace")
+            raise DriveError(f"Drive API {method} 실패: HTTP {e.code} {detail}") from e
 
-    def find(self, parent_id: str, name: str, mime_type: str = None):
+    def find(self, parent_id: str, name: str, mime_type: Optional[str] = None) -> Optional[dict]:
         safe_name = name.replace("\\", "\\\\").replace("'", "\\'")
-        q = f"'{parent_id}' in parents and name = '{safe_name}' and trashed = false"
+        q = [f"'{parent_id}' in parents", f"name = '{safe_name}'", "trashed = false"]
         if mime_type:
-            q += f" and mimeType = '{mime_type}'"
+            q.append(f"mimeType = '{mime_type}'")
         params = urllib.parse.urlencode(
             {
-                "q": q,
+                "q": " and ".join(q),
                 "fields": "files(id,name,webViewLink,modifiedTime)",
                 "supportsAllDrives": "true",
                 "includeItemsFromAllDrives": "true",
@@ -136,6 +156,21 @@ class Drive:
         return self._call("POST", url, body, ctype)
 
 
+def build_day_folder_path(track: str, date_str: str) -> List[str]:
+    """DRIVE_LAYOUT 기준으로 [베이스폴더, 분류, YYYY-MM, YYYY-MM-DD] 경로 목록을 반환합니다."""
+    if track not in DRIVE_LAYOUT["track_folders"]:
+        raise DriveError(f"알 수 없는 track 입니다: {track}")
+    if not DATE_RE.match(date_str or ""):
+        raise DriveError(f"date 는 YYYY-MM-DD 형식이어야 합니다: {date_str}")
+    month_str = date_str[:7]
+    return [
+        DRIVE_LAYOUT["base_folder_name"],
+        DRIVE_LAYOUT["track_folders"][track],
+        month_str,
+        date_str,
+    ]
+
+
 def find_or_create_folder(drive: Drive, parent_id: str, name: str) -> str:
     folder = drive.find(parent_id, name, FOLDER_MIME)
     if folder:
@@ -145,23 +180,19 @@ def find_or_create_folder(drive: Drive, parent_id: str, name: str) -> str:
     return created["id"]
 
 
-def resolve_card_folder(drive: Drive, track: str) -> str:
-    """02_Card_Brief/<track> 폴더 ID를 돌려줍니다 (없으면 생성)."""
-    base_id = os.environ.get("DRIVE_CARD_FOLDER_ID", "").strip()
-    if not base_id:
-        root_id = os.environ.get("DRIVE_ROOT_FOLDER_ID", "").strip() or DEFAULT_ROOT_FOLDER_ID
-        base_id = find_or_create_folder(drive, root_id, CARD_FOLDER_NAME)
-    return find_or_create_folder(drive, base_id, track)
-
-
-def resolve_cards_image_folder(drive: Drive, track: str, date_str: str) -> str:
-    """03_Cards/<track>/<YYYY-MM-DD> 폴더 ID를 돌려줍니다 (없으면 생성)."""
-    base_id = os.environ.get("DRIVE_CARDS_IMAGE_FOLDER_ID", "").strip()
-    if not base_id:
-        root_id = os.environ.get("DRIVE_ROOT_FOLDER_ID", "").strip() or DEFAULT_ROOT_FOLDER_ID
-        base_id = find_or_create_folder(drive, root_id, CARDS_IMAGE_FOLDER_NAME)
-    track_id = find_or_create_folder(drive, base_id, track)
-    return find_or_create_folder(drive, track_id, date_str)
+def resolve_day_folder(drive: Drive, track: str, date_str: str) -> str:
+    """어흥 AI 카드뉴스/<분류>/<YYYY-MM>/<YYYY-MM-DD> 폴더 ID를 돌려줍니다 (없으면 자동 생성)."""
+    segments = build_day_folder_path(track, date_str)
+    base_id = os.environ.get("DRIVE_CARD_ROOT_ID", "").strip()
+    if base_id:
+        cur_id = base_id
+        walk = segments[1:]
+    else:
+        cur_id = os.environ.get("DRIVE_ROOT_FOLDER_ID", "").strip() or DRIVE_LAYOUT["root_folder_id"]
+        walk = segments
+    for seg in walk:
+        cur_id = find_or_create_folder(drive, cur_id, seg)
+    return cur_id
 
 
 def _set_output(key: str, value: str) -> None:
@@ -171,62 +202,81 @@ def _set_output(key: str, value: str) -> None:
             f.write(f"{key}={value}\n")
 
 
+def _guess_mime(path: str, remote_name: str) -> str:
+    if remote_name.endswith(".json"):
+        return "application/json"
+    if remote_name.endswith((".jpg", ".jpeg")):
+        return "image/jpeg"
+    if remote_name.endswith(".png"):
+        return "image/png"
+    guessed, _ = mimetypes.guess_type(path)
+    return guessed or "application/octet-stream"
+
+
 def main(argv) -> int:
-    ap = argparse.ArgumentParser(description="02_Card_Brief / 03_Cards 드라이브 도우미")
-    ap.add_argument("--track", required=True, choices=("world", "it"))
-    ap.add_argument("--date", default="", help="upload-cards 용 날짜 폴더명 (YYYY-MM-DD)")
+    ap = argparse.ArgumentParser(description="어흥 AI 카드뉴스 드라이브 도우미")
+    ap.add_argument("--track", required=True, choices=tuple(DRIVE_LAYOUT["track_folders"]))
+    ap.add_argument("--date", required=True, help="YYYY-MM-DD")
+    ap.add_argument("--remote-name", default="", help="upload-file 시 드라이브에 저장할 파일명 (예: brief.json)")
     ap.add_argument("--result-json", default="", help="upload-cards 결과 메타데이터 JSON 저장 경로")
-    ap.add_argument("action", choices=("exists", "upload", "upload-cards"))
-    ap.add_argument("target", help="exists: 파일 이름 / upload: JSON 경로 / upload-cards: JPG 디렉토리")
+    ap.add_argument("action", choices=("exists", "upload-file", "upload-cards"))
+    ap.add_argument("target", nargs="?", default="", help="upload-file: 로컬 파일 / upload-cards: JPG 디렉토리")
     args = ap.parse_args(argv[1:])
 
     drive = Drive(get_access_token())
-
-    if args.action == "upload-cards":
-        date_str = args.date.strip() or os.path.basename(os.path.normpath(args.target))
-        if not date_str:
-            raise DriveError("upload-cards 에는 --date YYYY-MM-DD 가 필요합니다.")
-        jpgs = sorted(glob.glob(os.path.join(args.target, "*.jpg")))
-        if not jpgs:
-            raise DriveError(f"업로드할 JPG 파일이 없습니다: {args.target}")
-        folder_id = resolve_cards_image_folder(drive, args.track, date_str)
-        folder_url = f"https://drive.google.com/drive/folders/{folder_id}"
-        uploaded = []
-        for path in jpgs:
-            name = os.path.basename(path)
-            with open(path, "rb") as f:
-                content = f.read()
-            res = drive.upsert_file(folder_id, name, content, "image/jpeg")
-            link = res.get("webViewLink", "")
-            print(f"[drive] 카드 업로드 완료: {CARDS_IMAGE_FOLDER_NAME}/{args.track}/{date_str}/{name} (id={res.get('id')}) {link}")
-            uploaded.append({"name": name, "id": res.get("id", ""), "url": link})
-        payload = {"folder_id": folder_id, "folder_url": folder_url, "files": uploaded}
-        if args.result_json:
-            with open(args.result_json, "w", encoding="utf-8") as f:
-                json.dump(payload, f, ensure_ascii=False, indent=2)
-        _set_output("folder_id", folder_id)
-        _set_output("folder_url", folder_url)
-        _set_output("count", str(len(uploaded)))
-        return 0
-
-    folder_id = resolve_card_folder(drive, args.track)
+    folder_id = resolve_day_folder(drive, args.track, args.date)
+    folder_url = f"https://drive.google.com/drive/folders/{folder_id}"
+    rel_path = "/".join(build_day_folder_path(args.track, args.date))
 
     if args.action == "exists":
-        found = drive.find(folder_id, args.target) is not None
+        target_name = args.remote_name.strip() or DRIVE_LAYOUT["brief_filename"]
+        found = drive.find(folder_id, target_name) is not None
         print("true" if found else "false")
         _set_output("exists", "true" if found else "false")
+        _set_output("folder_id", folder_id)
+        _set_output("folder_url", folder_url)
         return 0
 
-    path = args.target
-    name = os.path.basename(path)
-    with open(path, "rb") as f:
-        content = f.read()
-    json.loads(content)  # 업로드 전 JSON 유효성 확인
-    result = drive.upsert_file(folder_id, name, content, "application/json")
-    link = result.get("webViewLink", "")
-    print(f"[drive] 업로드 완료: {CARD_FOLDER_NAME}/{args.track}/{name} (id={result.get('id')}) {link}")
-    _set_output("file_id", result.get("id", ""))
-    _set_output("file_url", link)
+    if args.action == "upload-file":
+        if not args.target:
+            raise DriveError("upload-file 에는 로컬 파일 경로가 필요합니다.")
+        remote_name = args.remote_name.strip() or os.path.basename(args.target)
+        with open(args.target, "rb") as f:
+            content = f.read()
+        mime = _guess_mime(args.target, remote_name)
+        if mime == "application/json":
+            json.loads(content)
+        result = drive.upsert_file(folder_id, remote_name, content, mime)
+        link = result.get("webViewLink", "")
+        print(f"[drive] 업로드 완료: {rel_path}/{remote_name} (id={result.get('id')}) {link}")
+        _set_output("file_id", result.get("id", ""))
+        _set_output("file_url", link)
+        _set_output("folder_id", folder_id)
+        _set_output("folder_url", folder_url)
+        return 0
+
+    # upload-cards
+    if not args.target:
+        raise DriveError("upload-cards 에는 JPG 디렉토리 경로가 필요합니다.")
+    jpgs = sorted(glob.glob(os.path.join(args.target, "*.jpg")))
+    if not jpgs:
+        raise DriveError(f"업로드할 JPG 파일이 없습니다: {args.target}")
+    uploaded = []
+    for path in jpgs:
+        name = os.path.basename(path)
+        with open(path, "rb") as f:
+            content = f.read()
+        res = drive.upsert_file(folder_id, name, content, "image/jpeg")
+        link = res.get("webViewLink", "")
+        print(f"[drive] 카드 업로드 완료: {rel_path}/{name} (id={res.get('id')}) {link}")
+        uploaded.append({"name": name, "id": res.get("id", ""), "url": link})
+    payload = {"folder_id": folder_id, "folder_url": folder_url, "path": rel_path, "files": uploaded}
+    if args.result_json:
+        with open(args.result_json, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+    _set_output("folder_id", folder_id)
+    _set_output("folder_url", folder_url)
+    _set_output("count", str(len(uploaded)))
     return 0
 
 

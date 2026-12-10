@@ -1,70 +1,75 @@
 #!/usr/bin/env python3
 """
-카드뉴스 이미지 생성기 — 트랙 공용 (world: 세계 정세 / it: IT·AI)
+카드뉴스 이미지 생성기 + 글자 검사(Eval) + 고정 요소 합성 — 트랙 공용 (world / it)
 
 ※ 이 파일은 두 저장소에 똑같이 들어 있습니다. 한쪽을 고치면 다른 쪽도 같이 고쳐 형식을 맞추세요.
    - starjw2010-cloud/worldwide-morning-briefing  (world)
    - starjw2010-cloud/ai-tech-weekly-briefing      (it)
 
-카드 문구 JSON (card_brief/<track>/YYYY-MM-DD.json) 을 읽어:
-  1) 뉴스 양에 따라 2~4장(한 장에 1~2건, --max-cards 로 상한 조정 가능)으로 페이지 구성
-  2) Gemini 이미지 모델(기본 gemini-nano-banana-2.1, 2K)로 카드 생성
-     - Pro 모델(gemini-3-pro-image)은 GEMINI_IMAGE_MODEL 설정값으로만 전환
-  3) Pillow 후처리로 고정 요소 합성 후 JPG 저장:
-     - 하단 왼쪽: '어흥 AI @jwka2026'
-     - 하단 오른쪽 2줄: '*발표·보도 기준 · YYYY.MM.DD 기준' / '출처: 언론사명 종합'
-     - 가운데 아주 옅은 워터마크 (불투명도 6%; 로고 PNG 미지정 시 '@jwka2026' 글자 워터마크)
+카드 구성:
+  - 01.jpg (표지 1장): 오늘의 한 줄 + 큰 평면 에디토리얼 일러스트 + "세계 정세 브리핑 · 날짜" (IT: "IT·AI 브리핑 · 날짜")
+  - 02.jpg~ (뉴스 2~3장): 한 장에 뉴스 1건. 위 55~60% 일러스트 + 아래 제목 1줄 + 핵심 2줄
+  - 총 장수 상한은 CARD_MAX_IMAGES (기본 4 = 표지 1 + 뉴스 3, 테스트 시 3 = 표지 1 + 뉴스 2)
 
-환경 변수:
-  GEMINI_API_KEY              (필수, secret)
-  GEMINI_IMAGE_MODEL          (선택, 기본 gemini-nano-banana-2.1 / Pro 전환: gemini-3-pro-image)
-  GEMINI_IMAGE_SIZE           (선택, 기본 2K / 1K, 2K, 4K)
-  GEMINI_IMAGE_ASPECT_RATIO   (선택, 기본 4:5)
-  CARD_MAX_IMAGES             (선택, 기본 4 / 테스트 시 2 등으로 제한 가능)
-  CARD_WATERMARK_LOGO         (선택, 추후 어흥이 로고 PNG 경로 지정 시 글자 대신 이미지 워터마크 사용)
+일러스트 규칙:
+  - 남색 #0E1A2B, 주황 #F28C28 중심의 평면 에디토리얼 일러스트 (모든 카드 동일 스타일)
+  - 실존 인물 얼굴·실제 회사 로고 금지 (국기·지도·건물·사물·상징으로 표현), 일러스트 안 글자 금지
+
+글자 검사 (Eval):
+  - 생성된 이미지를 Gemini 텍스트 모델로 읽어 브리프 JSON 문구와 한 글자 단위로 비교
+  - 다르면 최대 2회 재생성, 그래도 다르면 needs_review=true 표시 후 factcheck.json 에 기록
+
+하단 고정 요소 (Pillow 합성):
+  - 왼쪽: "어흥 AI" + X 로고 @jwka2026 + Threads 로고 @jee.sol_2023 (assets/ 공식 브랜드 로고, 단색, 글자 높이 맞춤)
+  - 오른쪽 2줄: "*발표·보도 기준 · YYYY.MM.DD 기준" / "출처: 언론사명 종합"
+  - 가운데 워터마크: "@jwka2026" (불투명도 6%, 추후 CARD_WATERMARK_LOGO 지정 시 로고 PNG 사용)
 """
 import argparse
 import base64
+import difflib
 import io
 import json
 import os
+import re
 import sys
 import time
-from typing import List, Optional, Tuple
+import unicodedata
+from typing import Dict, List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
 DEFAULT_IMAGE_MODEL = "gemini-nano-banana-2.1"
+DEFAULT_EVAL_MODEL = "gemini-4-hydrogen"
 DEFAULT_IMAGE_SIZE = "2K"
 DEFAULT_ASPECT_RATIO = "4:5"
-DEFAULT_MAX_CARDS = 4
+DEFAULT_MAX_CARDS = 4  # 표지 1 + 뉴스 3
+DEFAULT_MAX_REGEN = 2  # 불일치 시 최대 2회 재생성 (총 3회 시도)
 
-BRAND_LEFT_TEXT = "어흥 AI @jwka2026"
+BRAND_NAME = "어흥 AI"
+X_HANDLE = "@jwka2026"
+THREADS_HANDLE = "@jee.sol_2023"
 WATERMARK_TEXT = "@jwka2026"
-WATERMARK_OPACITY = 0.06  # 5~7% 범위 중앙값 (6%)
+WATERMARK_OPACITY = 0.06  # 5~7% 중앙값
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DEFAULT_X_LOGO = os.path.join(REPO_ROOT, "assets", "x-logo.png")
+DEFAULT_THREADS_LOGO = os.path.join(REPO_ROOT, "assets", "threads-logo.png")
 
 EXACT_KOREAN_INSTRUCTION = (
     "카드 안의 한국어 글자는 아래 문구 그대로, 한 글자도 바꾸지 말고 "
     "또박또박 꾹꾹 눌러서 정확하게 써 주세요."
 )
 
-TRACK_STYLE = {
-    "world": {
-        "badge": "세계 정세 브리핑",
-        "palette": (
-            "차분하고 신뢰감 있는 에디토리얼 뉴스 카드 디자인. "
-            "깔끔한 오프화이트(#F8F9FA) 배경에 딥 네이비(#14213D) 포인트와 절제된 슬레이트 그레이 보조색. "
-            "정치적 편향이나 과장 없는 절제된 미니멀 아이콘/인포그래픽 요소만 살짝 배치."
-        ),
-    },
-    "it": {
-        "badge": "IT·AI 브리핑",
-        "palette": (
-            "세련되고 깔끔한 테크 에디토리얼 뉴스 카드 디자인. "
-            "깔끔한 화이트/라이트 그레이(#F7F9FC) 배경에 딥 인디고(#1E293B)와 블루(#2563EB) 포인트. "
-            "모던하고 정돈된 미니멀 테크 아이콘/그래픽 요소만 살짝 배치."
-        ),
-    },
+ILLUSTRATION_STYLE_GUIDE = (
+    "일러스트 스타일(모든 카드 통일): 남색(#0E1A2B)과 주황색(#F28C28)을 중심으로 하고 "
+    "따뜻한 오프화이트(#F7F7F5)·연한 슬레이트 보조색만 절제해 쓰는 현대적 평면 에디토리얼 일러스트(flat editorial vector illustration). "
+    "실존 인물의 얼굴과 실제 회사·브랜드 로고는 절대 그리지 말고, 국기·지도·건물·사물·기하학 상징으로만 표현하세요. "
+    "일러스트 그림 안에는 어떤 글자·숫자·약어·라벨도 넣지 마세요."
+)
+
+TRACK_BADGE = {
+    "world": "세계 정세 브리핑",
+    "it": "IT·AI 브리핑",
 }
 
 FONT_CANDIDATES_BOLD = [
@@ -80,26 +85,83 @@ FONT_CANDIDATES_REGULAR = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 ]
 
+OCR_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "header": {"type": "string", "description": "카드 상단 헤더 문구 그대로"},
+        "title": {"type": "string", "description": "표지의 '오늘의 한 줄' 또는 뉴스 카드의 제목 문구 그대로"},
+        "body": {"type": "string", "description": "뉴스 카드 본문(핵심 2줄) 그대로. 표지 카드면 빈 문자열"},
+    },
+    "required": ["header", "title", "body"],
+}
 
-def plan_cards(items: List[dict], max_cards: int = DEFAULT_MAX_CARDS) -> List[List[dict]]:
-    """뉴스 건수에 맞춰 2~4장(한 장당 1~2건)으로 카드를 유동 분배합니다."""
+OCR_SYSTEM = """당신은 카드뉴스 이미지 속 한국어 글자를 검수하는 정밀 OCR 판독기입니다.
+이미지에 실제로 그려진 글자를 오타, 중복 글자(예: 줄바꿈에서 같은 글자가 두 번 찍힌 경우),
+누락, 띄어쓰기까지 절대 임의로 고치지 말고 눈에 보이는 그대로 정확히 옮겨 적으세요.
+상단 오른쪽 페이지 번호('1 / 3' 등)는 제외하고, 상단 왼쪽 헤더·제목(표지는 오늘의 한 줄)·본문만 각각 JSON 필드에 넣으세요."""
+
+
+def _nfc(s: str) -> str:
+    return unicodedata.normalize("NFC", (s or "").strip())
+
+
+def normalize_for_char_compare(s: str) -> str:
+    """한 글자 단위 비교용 정규화.
+    공백·줄바꿈과 줄 시작 불릿(•, ·, -, *)만 제거하고, 모든 한글·영문·숫자·문장부호는 그대로 유지합니다.
+    (줄바꿈에서 같은 글자가 중복된 '제기했고 러\\n러 외무부' 같은 오류를 정확히 검출합니다.)
+    """
+    lines = _nfc(s).splitlines()
+    cleaned = []
+    for ln in lines:
+        ln = re.sub(r"^\s*[•·▪▸\-*]\s*", "", ln)
+        cleaned.append(ln)
+    joined = "".join(cleaned)
+    return re.sub(r"\s+", "", joined)
+
+
+def compare_card_text(expected: Dict[str, str], ocr: Dict[str, str]) -> dict:
+    """기대 문구와 OCR 판독 문구를 한 글자 단위로 비교합니다."""
+    diffs = []
+    for field in ("title", "body"):
+        exp_raw = _nfc(expected.get(field, ""))
+        if not exp_raw:
+            continue
+        ocr_raw = _nfc(ocr.get(field, ""))
+        exp_norm = normalize_for_char_compare(exp_raw)
+        ocr_norm = normalize_for_char_compare(ocr_raw)
+        if exp_norm != ocr_norm:
+            sm = difflib.SequenceMatcher(None, exp_norm, ocr_norm)
+            parts = []
+            for tag, i1, i2, j1, j2 in sm.get_opcodes():
+                if tag == "equal":
+                    continue
+                parts.append(f"{tag}: 기대 '{exp_norm[i1:i2]}' vs 실제 '{ocr_norm[j1:j2]}'")
+            diffs.append({
+                "field": field,
+                "expected": exp_raw,
+                "ocr": ocr_raw,
+                "detail": "; ".join(parts[:6]),
+            })
+    return {"passed": len(diffs) == 0, "diffs": diffs}
+
+
+def plan_cards(card_data: dict, max_cards: int = DEFAULT_MAX_CARDS) -> List[dict]:
+    """표지 1장 + 뉴스 2~3장(한 장당 뉴스 1건)으로 구성을 만듭니다.
+    max_cards 로 총 장수 상한을 조절합니다 (예: max_cards=3 -> 표지 1 + 뉴스 2).
+    """
+    items = card_data.get("items") or []
     if not items:
         raise ValueError("카드에 넣을 뉴스 항목이 없습니다.")
-    cap = max(1, min(4, int(max_cards)))
-    # 한 장당 최대 2건이므로 cap*2건을 넘는 항목은 상위 항목만 사용
-    selected = list(items[: cap * 2])
-    n = len(selected)
-    if n <= cap:
-        return [[it] for it in selected]
+    cap = max(2, min(4, int(max_cards)))
+    news_limit = min(len(items), cap - 1)
+    selected = list(items[:news_limit])
+    cover_line = _nfc(card_data.get("cover_line")) or _nfc(selected[0]["title"])
 
-    # cap 장에 1~2건씩 균형 배분 (예: 3건/2장 -> [2, 1], 4건/2장 -> [2, 2], 4건/3장 -> [2, 1, 1])
-    two_item_cards = n - cap
-    pages: List[List[dict]] = []
-    idx = 0
-    for i in range(cap):
-        take = 2 if i < two_item_cards else 1
-        pages.append(selected[idx : idx + take])
-        idx += take
+    pages: List[dict] = [
+        {"kind": "cover", "cover_line": cover_line, "items": selected},
+    ]
+    for it in selected:
+        pages.append({"kind": "news", "item": it, "items": [it]})
     return pages
 
 
@@ -117,8 +179,7 @@ def format_sources_line(page_items: List[dict], all_items: Optional[List[dict]] 
                 names.append(name)
     if not names:
         return "출처: 주요 언론사 종합"
-    shown = "·".join(names[:3])
-    return f"출처: {shown} 종합"
+    return f"출처: {'·'.join(names[:3])} 종합"
 
 
 def build_card_prompt(
@@ -126,60 +187,72 @@ def build_card_prompt(
     date_str: str,
     page_num: int,
     total_pages: int,
-    page_items: List[dict],
+    page_spec: dict,
+    retry_feedback: Optional[List[dict]] = None,
 ) -> str:
-    style = TRACK_STYLE.get(track, TRACK_STYLE["world"])
+    badge = TRACK_BADGE.get(track, TRACK_BADGE["world"])
     date_dot = date_str.replace("-", ".")
-    item_blocks = []
-    for idx, it in enumerate(page_items, 1):
-        lines = [ln.strip() for ln in (it.get("summary") or "").splitlines() if ln.strip()]
-        summary_block = "\n".join(f"    {ln}" for ln in lines)
-        prefix = f"[뉴스 {idx}]" if len(page_items) > 1 else "[핵심 뉴스]"
-        item_blocks.append(
-            f"{prefix}\n"
-            f"  제목: {it['title']}\n"
-            f"  요약:\n{summary_block}"
-        )
+    header_text = f"{badge} · {date_dot}"
 
-    layout_hint = (
-        "한 장에 뉴스 2건이 들어가므로 위·아래 두 개의 깔끔한 카드 블록으로 나누어 넉넉한 여백과 높은 가독성을 유지하세요."
-        if len(page_items) > 1
-        else "한 장에 뉴스 1건이 들어가므로 제목을 크고 또렷하게, 요약 2줄을 읽기 편한 행간으로 중앙에 배치하세요."
-    )
+    lines = [
+        EXACT_KOREAN_INSTRUCTION,
+        "",
+        ILLUSTRATION_STYLE_GUIDE,
+        "비율: 4:5 세로형 SNS 카드뉴스 (모바일에서도 글자가 또렷하게 읽히는 깔끔한 산세리프 고딕체).",
+        "",
+        "상단 헤더:",
+        f"- 상단 왼쪽: '{header_text}'",
+        f"- 상단 오른쪽: '{page_num} / {total_pages}' 페이지 번호 (남색 #0E1A2B 둥근 배지에 흰 글씨)",
+        "",
+    ]
 
-    return "\n".join(
-        [
-            EXACT_KOREAN_INSTRUCTION,
-            "",
-            f"스타일: {style['palette']}",
-            f"비율: 4:5 세로형 SNS 카드뉴스 (고대비, 모바일 화면에서 글자가 선명하게 읽히도록 산세리프 고딕체 사용).",
-            "",
-            "상단 헤더 구성:",
-            f"- 상단 왼쪽: '{style['badge']} · {date_dot}'",
-            f"- 상단 오른쪽: '{page_num} / {total_pages}' 페이지 표시 (작고 깔끔한 배지 또는 텍스트)",
-            "",
-            f"본문 구성 ({layout_hint}):",
-            *item_blocks,
-            "",
-            "필수 제약 (반드시 지키세요):",
-            "- 아래쪽 약 90px(이미지 전체 높이의 하단 약 8% 영역)은 완전히 비워 둔 깨끗한 단색 여백으로 남기세요.",
-            "- 로고, 계정명(@아이디), 출처, 기준일, 워터마크는 절대 그리지 마세요 (후처리 코드가 합성합니다).",
-            "- 위 문구에 없는 추가 글자, 영문 장식 문구, 임의의 숫자나 그래프 라벨을 넣지 마세요.",
-            "- 한국어 글자가 뭉개지거나 오타가 나지 않도록 자간과 크기를 넉넉하게 잡으세요.",
+    if page_spec["kind"] == "cover":
+        topics = ", ".join(it["title"] for it in page_spec["items"])
+        lines += [
+            "레이아웃 (표지 카드):",
+            "- 상단~중앙 65% 영역: 오늘 주요 이슈를 상징하는 크고 인상적인 평면 에디토리얼 일러스트 1점 (남색 #0E1A2B + 주황 #F28C28 중심, 실존 인물 얼굴·회사 로고·그림 속 글자 금지).",
+            f"  (일러스트 주제 힌트: {topics})",
+            "- 일러스트 아래 본문 영역: 아래 '오늘의 한 줄'을 크고 굵은 남색(#0E1A2B) 고딕체로 정중앙 또는 좌측 정렬 배치.",
+            f"  오늘의 한 줄: {page_spec['cover_line']}",
         ]
-    )
+    else:
+        it = page_spec["item"]
+        summary_lines = [ln.strip() for ln in (it.get("summary") or "").splitlines() if ln.strip()]
+        summary_block = "\n".join(f"    {ln}" for ln in summary_lines)
+        lines += [
+            "레이아웃 (뉴스 카드 — 1장 1건):",
+            "- 위쪽 55~60% 영역: 아래 뉴스 내용을 직관적으로 상징하는 평면 에디토리얼 일러스트 1점 (남색 #0E1A2B + 주황 #F28C28 중심, 국기·지도·건물·사물·상징만 사용, 실존 인물 얼굴·실제 회사 로고·일러스트 안 글자 절대 금지).",
+            "- 아래쪽 텍스트 영역 (깨끗한 밝은 배경 위에 높은 대비로 배치):",
+            f"  제목 (굵은 1줄): {it['title']}",
+            "  핵심 요약 (또렷한 2줄):",
+            summary_block,
+        ]
+
+    lines += [
+        "",
+        "필수 제약 (반드시 지키세요):",
+        "- 아래쪽 약 90px(이미지 전체 높이의 하단 약 8% 영역)은 완전히 비워 둔 깨끗한 단색 여백으로 남기세요.",
+        "- 로고, 계정명(@아이디), 출처, 기준일, 워터마크는 절대 그리지 마세요 (후처리 코드가 합성합니다).",
+        "- 위 문구에 없는 추가 글자, 영문 장식, 숫자 라벨을 넣지 마세요.",
+        "- 줄바꿈 위치에서 같은 글자가 두 번 반복되거나 오타가 나지 않도록 글자 간격과 크기를 여유 있게 잡으세요.",
+    ]
+
+    if retry_feedback:
+        lines += ["", "직전 생성 이미지에서 아래 글자 오류가 발견됐습니다. 이번에는 한 글자도 틀리지 않게 다시 그리세요:"]
+        for d in retry_feedback:
+            lines.append(f"- {d['field']}: 기대 '{d['expected']}' / 직전 오독 '{d['ocr']}' ({d['detail']})")
+
+    return "\n".join(lines)
 
 
 def _load_font(candidates: List[str], size: int) -> ImageFont.FreeTypeFont:
     for path in candidates:
         if os.path.exists(path):
-            # NotoSansCJK .ttc 에는 JP/KR/SC/TC/HK 가 들어 있어 KR 페이스를 우선 선택
             if path.endswith(".ttc"):
                 for idx in range(5):
                     try:
                         f = ImageFont.truetype(path, size=size, index=idx)
-                        name = " ".join(f.getname())
-                        if "KR" in name:
+                        if "KR" in " ".join(f.getname()):
                             return f
                     except Exception:
                         break
@@ -188,6 +261,28 @@ def _load_font(candidates: List[str], size: int) -> ImageFont.FreeTypeFont:
             except Exception:
                 continue
     return ImageFont.load_default()
+
+
+def _load_tinted_icon(path: str, target_h: int, rgba_color: Tuple[int, int, int, int]) -> Optional[Image.Image]:
+    if not path or not os.path.exists(path):
+        return None
+    src = Image.open(path).convert("RGBA")
+    alpha = src.split()[3]
+    scale = target_h / max(1, src.height)
+    target_w = max(1, int(round(src.width * scale)))
+    alpha = alpha.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    r, g, b, a_target = rgba_color
+    if a_target < 255:
+        alpha = alpha.point(lambda px: int(round(px * (a_target / 255.0))))
+    return Image.merge(
+        "RGBA",
+        (
+            Image.new("L", (target_w, target_h), r),
+            Image.new("L", (target_w, target_h), g),
+            Image.new("L", (target_w, target_h), b),
+            alpha,
+        ),
+    )
 
 
 def _avg_luminance(img: Image.Image, box: Tuple[int, int, int, int]) -> float:
@@ -203,30 +298,30 @@ def apply_fixed_overlay(
     sources_line: str,
     watermark_logo_path: Optional[str] = None,
     watermark_opacity: float = WATERMARK_OPACITY,
+    x_logo_path: str = DEFAULT_X_LOGO,
+    threads_logo_path: str = DEFAULT_THREADS_LOGO,
 ) -> Image.Image:
-    """생성된 카드 이미지에 고정 하단 정보와 가운데 옅은 워터마크를 합성합니다."""
+    """생성된 카드 이미지에 고정 하단 정보(어흥 AI + X/Threads 공식 로고·아이디, 출처 2줄)와 가운데 6% 워터마크를 합성합니다."""
     base = img.convert("RGBA")
     w, h = base.size
 
-    # 하단 영역 (~8%, 1K 기준 약 90px / 2K 기준 약 184px)
     bar_h = max(84, int(round(h * 0.08)))
     bar_top = h - bar_h
-    pad_x = max(24, int(round(w * 0.045)))
+    pad_x = max(24, int(round(w * 0.04)))
 
-    # 하단 영역 밝기에 맞춰 글자색·구분선 자동 선택
     bottom_lum = _avg_luminance(base, (0, bar_top, w, h))
     is_dark_bottom = bottom_lum < 128
 
     if is_dark_bottom:
-        bar_fill = (16, 20, 28, 220)
+        bar_fill = (14, 26, 43, 235)  # #0E1A2B
         divider_color = (255, 255, 255, 45)
         left_color = (242, 245, 250, 240)
         right_color = (205, 212, 224, 225)
     else:
-        bar_fill = (248, 249, 251, 232)
-        divider_color = (20, 33, 61, 35)
-        left_color = (28, 36, 52, 235)
-        right_color = (82, 92, 108, 225)
+        bar_fill = (247, 247, 245, 238)
+        divider_color = (14, 26, 43, 35)
+        left_color = (14, 26, 43, 240)  # #0E1A2B
+        right_color = (78, 88, 104, 230)
 
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
@@ -245,44 +340,85 @@ def apply_fixed_overlay(
         r, g, b, a = logo.split()
         a = a.point(lambda px: int(round(px * op)))
         logo = Image.merge("RGBA", (r, g, b, a))
-        lx = (w - target_w) // 2
-        ly = (bar_top - target_h) // 2
-        overlay.alpha_composite(logo, (lx, ly))
+        overlay.alpha_composite(logo, ((w - target_w) // 2, (bar_top - target_h) // 2))
     else:
         wm_size = max(36, int(round(w * 0.095)))
         wm_font = _load_font(FONT_CANDIDATES_BOLD, wm_size)
-        wm_rgb = (255, 255, 255) if center_lum < 128 else (15, 23, 42)
+        wm_rgb = (255, 255, 255) if center_lum < 128 else (14, 26, 43)
         bbox = draw.textbbox((0, 0), WATERMARK_TEXT, font=wm_font)
         tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        wx = (w - tw) // 2 - bbox[0]
-        wy = (bar_top - th) // 2 - bbox[1]
-        draw.text((wx, wy), WATERMARK_TEXT, font=wm_font, fill=(*wm_rgb, wm_alpha))
+        draw.text(((w - tw) // 2 - bbox[0], (bar_top - th) // 2 - bbox[1]), WATERMARK_TEXT, font=wm_font, fill=(*wm_rgb, wm_alpha))
 
     # 2) 하단 고정 바 + 구분선
     draw.rectangle([(0, bar_top), (w, h)], fill=bar_fill)
-    line_w = max(1, int(round(h / 1000)))
-    draw.line([(pad_x, bar_top), (w - pad_x, bar_top)], fill=divider_color, width=line_w)
+    draw.line([(pad_x, bar_top), (w - pad_x, bar_top)], fill=divider_color, width=max(1, int(round(h / 1000))))
 
-    # 3) 하단 왼쪽: '어흥 AI @jwka2026'
-    left_size = max(16, int(round(bar_h * 0.27)))
-    left_font = _load_font(FONT_CANDIDATES_BOLD, left_size)
-    lb = draw.textbbox((0, 0), BRAND_LEFT_TEXT, font=left_font)
-    lh = lb[3] - lb[1]
-    ly = bar_top + (bar_h - lh) // 2 - lb[1]
-    draw.text((pad_x, ly), BRAND_LEFT_TEXT, font=left_font, fill=left_color)
+    # 3) 하단 왼쪽: "어흥 AI" + [X 로고] @jwka2026 + [Threads 로고] @jee.sol_2023
+    #    오른쪽 2줄과 겹치지 않도록 최대 폭(전체 폭의 ~56%) 안에 맞춰 폰트 크기 자동 조정
+    max_left_w = int(round((w - 2 * pad_x) * 0.56))
+    left_size = max(14, int(round(bar_h * 0.22)))
 
-    # 4) 하단 오른쪽 2줄: '*발표·보도 기준 · YYYY.MM.DD 기준' / '출처: 언론사명 종합'
+    def measure_left(sz: int):
+        f_brand = _load_font(FONT_CANDIDATES_BOLD, sz)
+        f_handle = _load_font(FONT_CANDIDATES_REGULAR, max(12, int(round(sz * 0.92))))
+        b_brand = draw.textbbox((0, 0), BRAND_NAME, font=f_brand)
+        b_x = draw.textbbox((0, 0), X_HANDLE, font=f_handle)
+        b_t = draw.textbbox((0, 0), THREADS_HANDLE, font=f_handle)
+        cap_h = max(12, b_x[3] - b_x[1])  # 글자 높이에 맞춘 로고 높이
+        icon_x = _load_tinted_icon(x_logo_path, cap_h, left_color)
+        icon_t = _load_tinted_icon(threads_logo_path, cap_h, left_color)
+        gap_seg = max(8, int(round(sz * 0.55)))
+        gap_icon = max(4, int(round(sz * 0.22)))
+        total_w = (
+            (b_brand[2] - b_brand[0])
+            + gap_seg
+            + (icon_x.width + gap_icon if icon_x else 0)
+            + (b_x[2] - b_x[0])
+            + gap_seg
+            + (icon_t.width + gap_icon if icon_t else 0)
+            + (b_t[2] - b_t[0])
+        )
+        return total_w, f_brand, f_handle, b_brand, b_x, b_t, icon_x, icon_t, gap_seg, gap_icon
+
+    while left_size > 11:
+        m = measure_left(left_size)
+        if m[0] <= max_left_w:
+            break
+        left_size -= 2
+    total_lw, f_brand, f_handle, b_brand, b_x, b_t, icon_x, icon_t, gap_seg, gap_icon = measure_left(left_size)
+
+    center_y = bar_top + bar_h // 2
+    cx = pad_x
+
+    # 어흥 AI
+    bh = b_brand[3] - b_brand[1]
+    draw.text((cx - b_brand[0], center_y - bh // 2 - b_brand[1]), BRAND_NAME, font=f_brand, fill=left_color)
+    cx += (b_brand[2] - b_brand[0]) + gap_seg
+
+    # X 로고 + @jwka2026
+    if icon_x:
+        overlay.alpha_composite(icon_x, (cx, center_y - icon_x.height // 2))
+        cx += icon_x.width + gap_icon
+    xh = b_x[3] - b_x[1]
+    draw.text((cx - b_x[0], center_y - xh // 2 - b_x[1]), X_HANDLE, font=f_handle, fill=left_color)
+    cx += (b_x[2] - b_x[0]) + gap_seg
+
+    # Threads 로고 + @jee.sol_2023
+    if icon_t:
+        overlay.alpha_composite(icon_t, (cx, center_y - icon_t.height // 2))
+        cx += icon_t.width + gap_icon
+    th = b_t[3] - b_t[1]
+    draw.text((cx - b_t[0], center_y - th // 2 - b_t[1]), THREADS_HANDLE, font=f_handle, fill=left_color)
+
+    # 4) 하단 오른쪽 2줄: "*발표·보도 기준 · YYYY.MM.DD 기준" / "출처: 언론사명 종합"
     date_dot = date_str.replace("-", ".")
     line1 = f"*발표·보도 기준 · {date_dot} 기준"
     line2 = sources_line
 
-    right_size = max(13, int(round(bar_h * 0.21)))
+    right_size = max(13, int(round(bar_h * 0.19)))
     right_font = _load_font(FONT_CANDIDATES_REGULAR, right_size)
-
-    # 오른쪽 텍스트가 왼쪽 브랜드와 겹치지 않도록 최대 폭 확인 후 필요 시 폰트 축소
-    left_right_edge = pad_x + (lb[2] - lb[0]) + int(round(w * 0.04))
-    max_right_w = max(100, w - pad_x - left_right_edge)
-    while right_size > 11:
+    max_right_w = max(100, w - pad_x - (pad_x + total_lw + int(round(w * 0.03))))
+    while right_size > 10:
         b1 = draw.textbbox((0, 0), line1, font=right_font)
         b2 = draw.textbbox((0, 0), line2, font=right_font)
         if max(b1[2] - b1[0], b2[2] - b2[0]) <= max_right_w:
@@ -293,17 +429,13 @@ def apply_fixed_overlay(
     b1 = draw.textbbox((0, 0), line1, font=right_font)
     b2 = draw.textbbox((0, 0), line2, font=right_font)
     h1, h2 = b1[3] - b1[1], b2[3] - b2[1]
-    gap = max(4, int(round(bar_h * 0.09)))
-    total_rh = h1 + gap + h2
-    top_y = bar_top + (bar_h - total_rh) // 2
+    gap_r = max(4, int(round(bar_h * 0.09)))
+    top_y = bar_top + (bar_h - (h1 + gap_r + h2)) // 2
 
-    x1 = w - pad_x - (b1[2] - b1[0]) - b1[0]
-    x2 = w - pad_x - (b2[2] - b2[0]) - b2[0]
-    draw.text((x1, top_y - b1[1]), line1, font=right_font, fill=right_color)
-    draw.text((x2, top_y + h1 + gap - b2[1]), line2, font=right_font, fill=right_color)
+    draw.text((w - pad_x - (b1[2] - b1[0]) - b1[0], top_y - b1[1]), line1, font=right_font, fill=right_color)
+    draw.text((w - pad_x - (b2[2] - b2[0]) - b2[0], top_y + h1 + gap_r - b2[1]), line2, font=right_font, fill=right_color)
 
-    merged = Image.alpha_composite(base, overlay)
-    return merged.convert("RGB")
+    return Image.alpha_composite(base, overlay).convert("RGB")
 
 
 class GeminiImageClient:
@@ -313,7 +445,7 @@ class GeminiImageClient:
         from google import genai
 
         if not os.environ.get("GEMINI_API_KEY"):
-            raise RuntimeError("GEMINI_API_KEY 가 비어 있습니다. GitHub Actions secret 을 확인하세요.")
+            raise RuntimeError("GEMINI_API_KEY 가 비어 있습니다.")
         self.client = genai.Client()
         self.model = model
         self.image_size = image_size
@@ -337,9 +469,7 @@ class GeminiImageClient:
                 data = getattr(out_img, "data", None) if out_img is not None else None
                 if not data:
                     raise RuntimeError("Gemini 응답에 output_image.data 가 없습니다.")
-                if isinstance(data, bytes):
-                    return data
-                return base64.b64decode(data)
+                return data if isinstance(data, bytes) else base64.b64decode(data)
             except Exception as exc:  # noqa: BLE001
                 last_exc = exc
                 wait = (20 if "429" in str(exc) else 5) * attempt
@@ -348,79 +478,211 @@ class GeminiImageClient:
         raise RuntimeError(f"Gemini 이미지 생성이 3회 연속 실패했습니다: {last_exc}")
 
 
+class GeminiTextEvaluator:
+    """생성된 카드 이미지 속 한국어 텍스트를 Gemini 로 판독하는 Eval 클라이언트."""
+
+    def __init__(self, model: str = DEFAULT_EVAL_MODEL):
+        from google import genai
+
+        if not os.environ.get("GEMINI_API_KEY"):
+            raise RuntimeError("GEMINI_API_KEY 가 비어 있습니다.")
+        self.client = genai.Client()
+        self.model = model
+
+    def read_card_text(self, image_bytes: bytes, kind: str) -> dict:
+        b64 = base64.b64encode(image_bytes).decode("utf-8")
+        mime = "image/jpeg" if image_bytes[:2] == b"\xff\xd8" else "image/png"
+        instruction = (
+            "이 표지 카드 이미지에서 상단 헤더와 '오늘의 한 줄'(title)을 보이는 그대로 JSON 으로 읽어 주세요. body 는 빈 문자열입니다."
+            if kind == "cover"
+            else "이 뉴스 카드 이미지에서 상단 헤더, 제목(title), 본문 2줄(body)을 오타·중복 글자까지 고치지 말고 보이는 그대로 JSON 으로 읽어 주세요."
+        )
+        last_exc = None
+        for attempt in range(1, 4):
+            try:
+                interaction = self.client.interactions.create(
+                    model=self.model,
+                    system_instruction=OCR_SYSTEM,
+                    input=[
+                        {"type": "text", "text": instruction},
+                        {"type": "image", "data": b64, "mime_type": mime},
+                    ],
+                    response_format={"type": "text", "mime_type": "application/json", "schema": OCR_SCHEMA},
+                    store=False,
+                )
+                return json.loads(interaction.output_text or "{}")
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                wait = (20 if "429" in str(exc) else 5) * attempt
+                print(f"[eval][WARN] OCR 호출 실패 ({attempt}/3): {exc} → {wait}s 후 재시도", file=sys.stderr)
+                time.sleep(wait)
+        raise RuntimeError(f"카드 글자 검사(OCR) 3회 실패: {last_exc}")
+
+
+def _expected_fields(page_spec: dict) -> Dict[str, str]:
+    if page_spec["kind"] == "cover":
+        return {"title": page_spec["cover_line"], "body": ""}
+    it = page_spec["item"]
+    return {"title": it["title"], "body": it["summary"]}
+
+
 def generate_cards(
     card_data: dict,
     out_dir: str,
     image_client,
+    evaluator=None,
     max_cards: int = DEFAULT_MAX_CARDS,
+    max_regen: int = DEFAULT_MAX_REGEN,
     watermark_logo_path: Optional[str] = None,
+    x_logo_path: str = DEFAULT_X_LOGO,
+    threads_logo_path: str = DEFAULT_THREADS_LOGO,
     log=print,
-) -> List[str]:
+) -> Tuple[List[str], List[dict]]:
     date_str = card_data["date"]
     track = card_data["track"]
-    items = card_data["items"]
+    all_items = card_data["items"]
 
-    pages = plan_cards(items, max_cards=max_cards)
+    pages = plan_cards(card_data, max_cards=max_cards)
     total = len(pages)
     os.makedirs(out_dir, exist_ok=True)
-    log(f"[cards:{track}] 총 {len(items)}건 → {total}장 구성 (상한 {max_cards}장)")
+    log(f"[cards:{track}] 표지 1 + 뉴스 {total - 1} = 총 {total}장 구성 (상한 {max_cards}장)")
 
     saved: List[str] = []
-    for idx, page_items in enumerate(pages, 1):
-        prompt = build_card_prompt(track, date_str, idx, total, page_items)
-        log(f"[cards:{track}] {idx}/{total}장 생성 중 ({len(page_items)}건 포함)...")
-        raw_bytes = image_client.generate_image(prompt)
-        img = Image.open(io.BytesIO(raw_bytes))
-        sources_line = format_sources_line(page_items, all_items=items)
+    eval_results: List[dict] = []
+
+    for idx, page_spec in enumerate(pages, 1):
+        fname = f"{idx:02d}.jpg"
+        expected = _expected_fields(page_spec)
+        retry_feedback = None
+        chosen_bytes = None
+        last_ocr: dict = {}
+        last_cmp: dict = {"passed": True, "diffs": []}
+        attempts = 0
+
+        for attempt in range(1, max_regen + 2):  # 1회 기본 + 최대 max_regen(2)회 재생성
+            attempts = attempt
+            prompt = build_card_prompt(track, date_str, idx, total, page_spec, retry_feedback=retry_feedback)
+            log(f"[cards:{track}] {idx}/{total}장 ({page_spec['kind']}) 생성 시도 {attempt}/{max_regen + 1}...")
+            raw_bytes = image_client.generate_image(prompt)
+            chosen_bytes = raw_bytes
+
+            if evaluator is None:
+                break
+
+            last_ocr = evaluator.read_card_text(raw_bytes, page_spec["kind"])
+            last_cmp = compare_card_text(expected, last_ocr)
+            if last_cmp["passed"]:
+                log(f"[eval:{track}] {fname} 글자 검사 통과 (시도 {attempt}회)")
+                break
+            detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
+            log(f"[eval:{track}] {fname} 글자 불일치 (시도 {attempt}/{max_regen + 1}): {detail_str}")
+            retry_feedback = last_cmp["diffs"]
+
+        needs_review = (evaluator is not None) and (not last_cmp["passed"])
+        if needs_review:
+            log(f"[eval:{track}][WARN] {fname} 최대 재생성 후에도 불일치 → needs_review 표시")
+
+        img = Image.open(io.BytesIO(chosen_bytes))
+        sources_line = format_sources_line(page_spec["items"], all_items=all_items)
         final_img = apply_fixed_overlay(
             img,
             date_str=date_str,
             sources_line=sources_line,
             watermark_logo_path=watermark_logo_path,
+            x_logo_path=x_logo_path,
+            threads_logo_path=threads_logo_path,
         )
-        out_path = os.path.join(out_dir, f"{idx:02d}.jpg")
+        out_path = os.path.join(out_dir, fname)
         final_img.save(out_path, format="JPEG", quality=92, optimize=True)
         log(f"[cards:{track}] 저장 완료: {out_path} ({final_img.width}x{final_img.height})")
         saved.append(out_path)
-    return saved
+
+        eval_results.append({
+            "file": fname,
+            "kind": page_spec["kind"],
+            "attempts": attempts,
+            "regenerations": max(0, attempts - 1),
+            "passed": last_cmp["passed"],
+            "needs_review": needs_review,
+            "expected": expected,
+            "ocr": last_ocr,
+            "diffs": last_cmp["diffs"],
+        })
+
+    return saved, eval_results
+
+
+def record_eval_to_factcheck(factcheck_path: str, date_str: str, track: str, eval_results: List[dict]) -> None:
+    """글자 검사(Eval) 결과를 factcheck.json 에 병합 기록합니다."""
+    if os.path.exists(factcheck_path):
+        with open(factcheck_path, encoding="utf-8") as f:
+            data = json.load(f)
+    else:
+        data = {"date": date_str, "track": track, "results": []}
+    data["image_text_eval"] = {
+        "total_cards": len(eval_results),
+        "passed_cards": sum(1 for r in eval_results if r["passed"]),
+        "total_regenerations": sum(r["regenerations"] for r in eval_results),
+        "needs_review_files": [r["file"] for r in eval_results if r["needs_review"]],
+        "cards": eval_results,
+    }
+    os.makedirs(os.path.dirname(factcheck_path) or ".", exist_ok=True)
+    with open(factcheck_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="카드뉴스 JPG 이미지 생성 (Gemini + Pillow 고정 요소 오버레이)")
+    ap = argparse.ArgumentParser(description="카드뉴스 JPG 생성 + 글자 검사(Eval) + Pillow 고정 요소 합성")
     ap.add_argument("--card-json", required=True, help="카드 문구 JSON 경로")
-    ap.add_argument("--out-dir", required=True, help="JPG 저장 디렉토리 (예: cards/world/2026-12-10)")
+    ap.add_argument("--out-dir", required=True, help="JPG 저장 디렉토리")
+    ap.add_argument("--factcheck-json", default="", help="Eval 결과를 기록할 factcheck.json 경로")
     ap.add_argument("--model", default="", help="이미지 모델 (기본 env GEMINI_IMAGE_MODEL 또는 gemini-nano-banana-2.1)")
+    ap.add_argument("--eval-model", default="", help="글자 검사용 모델 (기본 env GEMINI_MODEL 또는 gemini-4-hydrogen)")
     ap.add_argument("--image-size", default="", help="해상도 (기본 env GEMINI_IMAGE_SIZE 또는 2K)")
     ap.add_argument("--aspect-ratio", default="", help="비율 (기본 env GEMINI_IMAGE_ASPECT_RATIO 또는 4:5)")
-    ap.add_argument("--max-cards", type=int, default=0, help="최대 카드 장수 (1~4, 미지정 시 env CARD_MAX_IMAGES 또는 4)")
-    ap.add_argument("--watermark-logo", default="", help="워터마크 PNG 경로 (미지정 시 '@jwka2026' 텍스트)")
+    ap.add_argument("--max-cards", type=int, default=0, help="총 카드 장수 상한 (표지 포함 2~4)")
+    ap.add_argument("--max-regen", type=int, default=DEFAULT_MAX_REGEN, help="글자 불일치 시 최대 재생성 횟수 (기본 2)")
+    ap.add_argument("--no-eval", action="store_true", help="글자 검사 건너뛰기")
+    ap.add_argument("--watermark-logo", default="", help="워터마크 PNG 경로")
     args = ap.parse_args()
 
     with open(args.card_json, encoding="utf-8") as f:
         card_data = json.load(f)
 
     model = args.model.strip() or os.environ.get("GEMINI_IMAGE_MODEL", "").strip() or DEFAULT_IMAGE_MODEL
+    eval_model = args.eval_model.strip() or os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_EVAL_MODEL
     image_size = args.image_size.strip() or os.environ.get("GEMINI_IMAGE_SIZE", "").strip() or DEFAULT_IMAGE_SIZE
     aspect_ratio = args.aspect_ratio.strip() or os.environ.get("GEMINI_IMAGE_ASPECT_RATIO", "").strip() or DEFAULT_ASPECT_RATIO
     env_max = os.environ.get("CARD_MAX_IMAGES", "").strip()
     max_cards = args.max_cards or (int(env_max) if env_max else DEFAULT_MAX_CARDS)
     wm_logo = args.watermark_logo.strip() or os.environ.get("CARD_WATERMARK_LOGO", "").strip() or None
 
-    print(f"[cards] model={model}, size={image_size}, ratio={aspect_ratio}, max_cards={max_cards}")
+    print(f"[cards] model={model}, eval={eval_model}, size={image_size}, ratio={aspect_ratio}, max_cards={max_cards}")
     client = GeminiImageClient(model=model, image_size=image_size, aspect_ratio=aspect_ratio)
-    saved = generate_cards(
+    evaluator = None if args.no_eval else GeminiTextEvaluator(model=eval_model)
+
+    saved, eval_results = generate_cards(
         card_data,
         args.out_dir,
         client,
+        evaluator=evaluator,
         max_cards=max_cards,
+        max_regen=args.max_regen,
         watermark_logo_path=wm_logo,
     )
+
+    fc_path = args.factcheck_json.strip() or re.sub(r"\.json$", ".factcheck.json", args.card_json)
+    record_eval_to_factcheck(fc_path, card_data["date"], card_data["track"], eval_results)
+    print(f"[eval] 결과 기록 완료: {fc_path}")
 
     gh_out = os.environ.get("GITHUB_OUTPUT")
     if gh_out:
         with open(gh_out, "a", encoding="utf-8") as f:
             f.write(f"count={len(saved)}\n")
             f.write(f"out_dir={args.out_dir}\n")
+            f.write(f"regenerations={sum(r['regenerations'] for r in eval_results)}\n")
+            f.write(f"needs_review={','.join(r['file'] for r in eval_results if r['needs_review'])}\n")
     return 0
 
 
