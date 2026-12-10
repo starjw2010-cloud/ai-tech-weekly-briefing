@@ -300,6 +300,7 @@ def apply_fixed_overlay(
     watermark_opacity: float = WATERMARK_OPACITY,
     x_logo_path: str = DEFAULT_X_LOGO,
     threads_logo_path: str = DEFAULT_THREADS_LOGO,
+    fact_caption: Optional[str] = None,
 ) -> Image.Image:
     """생성된 카드 이미지에 고정 하단 정보(어흥 AI + X/Threads 공식 로고·아이디, 출처 2줄)와 가운데 6% 워터마크를 합성합니다."""
     base = img.convert("RGBA")
@@ -326,6 +327,29 @@ def apply_fixed_overlay(
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
+    # 0) (선택) IT 4컷 만화 02.jpg 전용 하단 사실 확인 캡션 바 (정확한 숫자·날짜·출처를 픽셀 선명하게 표시)
+    content_bottom = bar_top
+    if fact_caption and fact_caption.strip():
+        cap_text = fact_caption.strip()
+        cap_h = max(48, int(round(h * 0.042)))
+        cap_top = bar_top - cap_h
+        content_bottom = cap_top
+        draw.rectangle([(0, cap_top), (w, bar_top)], fill=(14, 26, 43, 242))  # #0E1A2B
+        accent_w = max(8, int(round(w * 0.008)))
+        draw.rectangle([(0, cap_top), (accent_w, bar_top)], fill=(242, 140, 40, 255))  # #F28C28
+        cap_size = max(14, int(round(cap_h * 0.38)))
+        cap_font = _load_font(FONT_CANDIDATES_BOLD, cap_size)
+        max_cap_w = w - 2 * pad_x
+        while cap_size > 11:
+            cb = draw.textbbox((0, 0), cap_text, font=cap_font)
+            if (cb[2] - cb[0]) <= max_cap_w:
+                break
+            cap_size -= 2
+            cap_font = _load_font(FONT_CANDIDATES_BOLD, cap_size)
+        cb = draw.textbbox((0, 0), cap_text, font=cap_font)
+        cw, ch = cb[2] - cb[0], cb[3] - cb[1]
+        draw.text(((w - cw) // 2 - cb[0], cap_top + (cap_h - ch) // 2 - cb[1]), cap_text, font=cap_font, fill=(248, 249, 251, 248))
+
     # 1) 가운데 아주 옅은 워터마크 (불투명도 5~7%, 기본 6%)
     op = max(0.05, min(0.07, float(watermark_opacity)))
     center_lum = _avg_luminance(base, (w // 4, h // 4, w * 3 // 4, h * 3 // 4))
@@ -340,14 +364,14 @@ def apply_fixed_overlay(
         r, g, b, a = logo.split()
         a = a.point(lambda px: int(round(px * op)))
         logo = Image.merge("RGBA", (r, g, b, a))
-        overlay.alpha_composite(logo, ((w - target_w) // 2, (bar_top - target_h) // 2))
+        overlay.alpha_composite(logo, ((w - target_w) // 2, (content_bottom - target_h) // 2))
     else:
         wm_size = max(36, int(round(w * 0.095)))
         wm_font = _load_font(FONT_CANDIDATES_BOLD, wm_size)
         wm_rgb = (255, 255, 255) if center_lum < 128 else (14, 26, 43)
         bbox = draw.textbbox((0, 0), WATERMARK_TEXT, font=wm_font)
         tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        draw.text(((w - tw) // 2 - bbox[0], (bar_top - th) // 2 - bbox[1]), WATERMARK_TEXT, font=wm_font, fill=(*wm_rgb, wm_alpha))
+        draw.text(((w - tw) // 2 - bbox[0], (content_bottom - th) // 2 - bbox[1]), WATERMARK_TEXT, font=wm_font, fill=(*wm_rgb, wm_alpha))
 
     # 2) 하단 고정 바 + 구분선
     draw.rectangle([(0, bar_top), (w, h)], fill=bar_fill)
@@ -451,13 +475,25 @@ class GeminiImageClient:
         self.image_size = image_size
         self.aspect_ratio = aspect_ratio
 
-    def generate_image(self, prompt: str) -> bytes:
+    def generate_image(self, prompt: str, reference_image_bytes: Optional[bytes] = None) -> bytes:
+        if reference_image_bytes:
+            mime = "image/jpeg" if reference_image_bytes[:2] == b"\xff\xd8" else "image/png"
+            inp = [
+                {"type": "text", "text": prompt},
+                {
+                    "type": "image",
+                    "data": base64.b64encode(reference_image_bytes).decode("utf-8"),
+                    "mime_type": mime,
+                },
+            ]
+        else:
+            inp = prompt
         last_exc = None
         for attempt in range(1, 4):
             try:
                 interaction = self.client.interactions.create(
                     model=self.model,
-                    input=prompt,
+                    input=inp,
                     response_format={
                         "type": "image",
                         "aspect_ratio": self.aspect_ratio,
@@ -479,7 +515,7 @@ class GeminiImageClient:
 
 
 class GeminiTextEvaluator:
-    """생성된 카드 이미지 속 한국어 텍스트를 Gemini 로 판독하는 Eval 클라이언트."""
+    """생성된 카드 이미지 속 한국어 텍스트 판독(OCR) 및 만화 시나리오 작성/검증 클라이언트."""
 
     def __init__(self, model: str = DEFAULT_EVAL_MODEL):
         from google import genai
@@ -488,6 +524,25 @@ class GeminiTextEvaluator:
             raise RuntimeError("GEMINI_API_KEY 가 비어 있습니다.")
         self.client = genai.Client()
         self.model = model
+
+    def generate_json(self, system: str, prompt: str, schema: dict) -> dict:
+        last_exc = None
+        for attempt in range(1, 4):
+            try:
+                interaction = self.client.interactions.create(
+                    model=self.model,
+                    system_instruction=system,
+                    input=prompt,
+                    response_format={"type": "text", "mime_type": "application/json", "schema": schema},
+                    store=False,
+                )
+                return json.loads(interaction.output_text or "{}")
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                wait = (20 if "429" in str(exc) else 5) * attempt
+                print(f"[text][WARN] 호출 실패 ({attempt}/3): {exc} → {wait}s 후 재시도", file=sys.stderr)
+                time.sleep(wait)
+        raise RuntimeError(f"Gemini 텍스트 호출 3회 실패: {last_exc}")
 
     def read_card_text(self, image_bytes: bytes, kind: str) -> dict:
         b64 = base64.b64encode(image_bytes).decode("utf-8")
@@ -517,6 +572,34 @@ class GeminiTextEvaluator:
                 print(f"[eval][WARN] OCR 호출 실패 ({attempt}/3): {exc} → {wait}s 후 재시도", file=sys.stderr)
                 time.sleep(wait)
         raise RuntimeError(f"카드 글자 검사(OCR) 3회 실패: {last_exc}")
+
+    def read_comic_text(self, image_bytes: bytes, system: str, schema: dict) -> dict:
+        b64 = base64.b64encode(image_bytes).decode("utf-8")
+        mime = "image/jpeg" if image_bytes[:2] == b"\xff\xd8" else "image/png"
+        instruction = (
+            "이 4컷 만화 페이지 이미지에서 상단 메인 제목, 부제 띠, 그리고 위 컷과 아래 컷 순서대로 "
+            "각 컷의 소제목(heading)·말풍선(speech)·하단 캡션(caption)을 오타·중복 글자까지 고치지 말고 그대로 JSON 으로 읽어 주세요."
+        )
+        last_exc = None
+        for attempt in range(1, 4):
+            try:
+                interaction = self.client.interactions.create(
+                    model=self.model,
+                    system_instruction=system,
+                    input=[
+                        {"type": "text", "text": instruction},
+                        {"type": "image", "data": b64, "mime_type": mime},
+                    ],
+                    response_format={"type": "text", "mime_type": "application/json", "schema": schema},
+                    store=False,
+                )
+                return json.loads(interaction.output_text or "{}")
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                wait = (20 if "429" in str(exc) else 5) * attempt
+                print(f"[eval][WARN] 만화 OCR 호출 실패 ({attempt}/3): {exc} → {wait}s 후 재시도", file=sys.stderr)
+                time.sleep(wait)
+        raise RuntimeError(f"만화 글자 검사(OCR) 3회 실패: {last_exc}")
 
 
 def _expected_fields(page_spec: dict) -> Dict[str, str]:
@@ -612,13 +695,122 @@ def generate_cards(
     return saved, eval_results
 
 
-def record_eval_to_factcheck(factcheck_path: str, date_str: str, track: str, eval_results: List[dict]) -> None:
-    """글자 검사(Eval) 결과를 factcheck.json 에 병합 기록합니다."""
+def generate_it_comic_cards(
+    card_data: dict,
+    factcheck_data: Optional[dict],
+    out_dir: str,
+    image_client,
+    evaluator,
+    character_image_path: Optional[str] = None,
+    max_regen: int = DEFAULT_MAX_REGEN,
+    watermark_logo_path: Optional[str] = None,
+    x_logo_path: str = DEFAULT_X_LOGO,
+    threads_logo_path: str = DEFAULT_THREADS_LOGO,
+    run_ocr_eval: bool = True,
+    log=print,
+) -> Tuple[List[str], List[dict], dict]:
+    """IT·AI 트랙 전용: 어흥이 주인공 4컷 만화 2장(01.jpg 1~2컷 / 02.jpg 3~4컷)을 생성합니다."""
+    import comic_pipeline as cp
+
+    date_str = card_data["date"]
+    top_item = card_data["items"][0]
+    char_path = character_image_path or cp.DEFAULT_CHARACTER_IMAGE
+    ref_bytes = cp.load_character_reference_bytes(char_path)
+
+    script, script_fc_report = cp.build_it_comic_script(card_data, factcheck_data, evaluator, log=log)
+    os.makedirs(out_dir, exist_ok=True)
+    log(f"[comic:it] 어흥이 4컷 만화 2장 생성 시작 (주제: {script['main_title']})")
+
+    saved: List[str] = []
+    eval_results: List[dict] = []
+    sources_line = format_sources_line([top_item], all_items=card_data["items"])
+
+    for page_num in (1, 2):
+        fname = f"{page_num:02d}.jpg"
+        retry_feedback = None
+        chosen_bytes = None
+        last_ocr: dict = {}
+        last_cmp: dict = {"passed": True, "diffs": []}
+        attempts = 0
+
+        for attempt in range(1, max_regen + 2):
+            attempts = attempt
+            prompt = cp.build_comic_page_prompt(
+                script,
+                date_str,
+                page_num,
+                exact_korean_instruction=EXACT_KOREAN_INSTRUCTION,
+                retry_feedback=retry_feedback,
+            )
+            log(f"[comic:it] {page_num}/2장 생성 시도 {attempt}/{max_regen + 1} (어흥이 참고 이미지 포함)...")
+            raw_bytes = image_client.generate_image(prompt, reference_image_bytes=ref_bytes)
+            chosen_bytes = raw_bytes
+
+            if not run_ocr_eval or evaluator is None:
+                break
+
+            last_ocr = evaluator.read_comic_text(raw_bytes, cp.COMIC_OCR_SYSTEM, cp.COMIC_OCR_SCHEMA)
+            last_cmp = cp.compare_comic_page_text(script, page_num, last_ocr, normalize_for_char_compare)
+            if last_cmp["passed"]:
+                log(f"[eval:it] {fname} 글자 검사 통과 (시도 {attempt}회)")
+                break
+            detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
+            log(f"[eval:it] {fname} 글자 불일치 (시도 {attempt}/{max_regen + 1}): {detail_str}")
+            retry_feedback = last_cmp["diffs"]
+
+        needs_review = run_ocr_eval and (evaluator is not None) and (not last_cmp["passed"])
+        if needs_review:
+            log(f"[eval:it][WARN] {fname} 최대 재생성 후에도 불일치 → needs_review 표시")
+
+        img = Image.open(io.BytesIO(chosen_bytes))
+        final_img = apply_fixed_overlay(
+            img,
+            date_str=date_str,
+            sources_line=sources_line,
+            watermark_logo_path=watermark_logo_path,
+            x_logo_path=x_logo_path,
+            threads_logo_path=threads_logo_path,
+            fact_caption=script.get("fact_footer") if page_num == 2 else None,
+        )
+        out_path = os.path.join(out_dir, fname)
+        final_img.save(out_path, format="JPEG", quality=92, optimize=True)
+        log(f"[comic:it] 저장 완료: {out_path} ({final_img.width}x{final_img.height})")
+        saved.append(out_path)
+
+        eval_results.append({
+            "file": fname,
+            "kind": f"comic_page_{page_num}",
+            "attempts": attempts,
+            "regenerations": max(0, attempts - 1),
+            "passed": last_cmp["passed"],
+            "needs_review": needs_review,
+            "expected": {
+                "main_title": script.get("main_title", ""),
+                "subtitle": script.get("subtitle", ""),
+                "panels": script["panels"][0:2] if page_num == 1 else script["panels"][2:4],
+            },
+            "ocr": last_ocr,
+            "diffs": last_cmp["diffs"],
+        })
+
+    return saved, eval_results, script_fc_report
+
+
+def record_eval_to_factcheck(
+    factcheck_path: str,
+    date_str: str,
+    track: str,
+    eval_results: List[dict],
+    comic_script_factcheck: Optional[dict] = None,
+) -> None:
+    """글자 검사(Eval) 및 만화 시나리오 팩트체크 결과를 factcheck.json 에 병합 기록합니다."""
     if os.path.exists(factcheck_path):
         with open(factcheck_path, encoding="utf-8") as f:
             data = json.load(f)
     else:
         data = {"date": date_str, "track": track, "results": []}
+    if comic_script_factcheck is not None:
+        data["comic_script_factcheck"] = comic_script_factcheck
     data["image_text_eval"] = {
         "total_cards": len(eval_results),
         "passed_cards": sum(1 for r in eval_results if r["passed"]),
@@ -639,41 +831,66 @@ def main() -> int:
     ap.add_argument("--factcheck-json", default="", help="Eval 결과를 기록할 factcheck.json 경로")
     ap.add_argument("--model", default="", help="이미지 모델 (기본 env GEMINI_IMAGE_MODEL 또는 gemini-nano-banana-2.1)")
     ap.add_argument("--eval-model", default="", help="글자 검사용 모델 (기본 env GEMINI_MODEL 또는 gemini-4-hydrogen)")
-    ap.add_argument("--image-size", default="", help="해상도 (기본 env GEMINI_IMAGE_SIZE 또는 2K)")
+    ap.add_argument("--image-size", default="", help="해상도 (기본 env GEMINI_IMAGE_SIZE 또는 2K; it 트랙은 2K 고정)")
     ap.add_argument("--aspect-ratio", default="", help="비율 (기본 env GEMINI_IMAGE_ASPECT_RATIO 또는 4:5)")
-    ap.add_argument("--max-cards", type=int, default=0, help="총 카드 장수 상한 (표지 포함 2~4)")
+    ap.add_argument("--max-cards", type=int, default=0, help="총 카드 장수 상한 (world 표지 포함 2~4)")
     ap.add_argument("--max-regen", type=int, default=DEFAULT_MAX_REGEN, help="글자 불일치 시 최대 재생성 횟수 (기본 2)")
     ap.add_argument("--no-eval", action="store_true", help="글자 검사 건너뛰기")
     ap.add_argument("--watermark-logo", default="", help="워터마크 PNG 경로")
+    ap.add_argument("--character-image", default="", help="IT 4컷 만화 주인공 어흥이 참고 이미지 경로")
     args = ap.parse_args()
 
     with open(args.card_json, encoding="utf-8") as f:
         card_data = json.load(f)
 
+    fc_path = args.factcheck_json.strip() or re.sub(r"\.json$", ".factcheck.json", args.card_json)
+    factcheck_data = None
+    if os.path.exists(fc_path):
+        with open(fc_path, encoding="utf-8") as f:
+            factcheck_data = json.load(f)
+
+    track = card_data.get("track", "world")
     model = args.model.strip() or os.environ.get("GEMINI_IMAGE_MODEL", "").strip() or DEFAULT_IMAGE_MODEL
     eval_model = args.eval_model.strip() or os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_EVAL_MODEL
-    image_size = args.image_size.strip() or os.environ.get("GEMINI_IMAGE_SIZE", "").strip() or DEFAULT_IMAGE_SIZE
+    # IT 4컷 만화는 작은 말풍선 가독성을 위해 2K 유지
+    if track == "it":
+        image_size = "2K"
+    else:
+        image_size = args.image_size.strip() or os.environ.get("GEMINI_IMAGE_SIZE", "").strip() or DEFAULT_IMAGE_SIZE
     aspect_ratio = args.aspect_ratio.strip() or os.environ.get("GEMINI_IMAGE_ASPECT_RATIO", "").strip() or DEFAULT_ASPECT_RATIO
     env_max = os.environ.get("CARD_MAX_IMAGES", "").strip()
     max_cards = args.max_cards or (int(env_max) if env_max else DEFAULT_MAX_CARDS)
     wm_logo = args.watermark_logo.strip() or os.environ.get("CARD_WATERMARK_LOGO", "").strip() or None
 
-    print(f"[cards] model={model}, eval={eval_model}, size={image_size}, ratio={aspect_ratio}, max_cards={max_cards}")
+    print(f"[cards:{track}] model={model}, eval={eval_model}, size={image_size}, ratio={aspect_ratio}")
     client = GeminiImageClient(model=model, image_size=image_size, aspect_ratio=aspect_ratio)
-    evaluator = None if args.no_eval else GeminiTextEvaluator(model=eval_model)
+    evaluator = GeminiTextEvaluator(model=eval_model)
 
-    saved, eval_results = generate_cards(
-        card_data,
-        args.out_dir,
-        client,
-        evaluator=evaluator,
-        max_cards=max_cards,
-        max_regen=args.max_regen,
-        watermark_logo_path=wm_logo,
-    )
+    script_fc_report = None
+    if track == "it":
+        saved, eval_results, script_fc_report = generate_it_comic_cards(
+            card_data,
+            factcheck_data,
+            args.out_dir,
+            client,
+            evaluator=evaluator,
+            character_image_path=args.character_image.strip() or None,
+            max_regen=args.max_regen,
+            watermark_logo_path=wm_logo,
+            run_ocr_eval=not args.no_eval,
+        )
+    else:
+        saved, eval_results = generate_cards(
+            card_data,
+            args.out_dir,
+            client,
+            evaluator=None if args.no_eval else evaluator,
+            max_cards=max_cards,
+            max_regen=args.max_regen,
+            watermark_logo_path=wm_logo,
+        )
 
-    fc_path = args.factcheck_json.strip() or re.sub(r"\.json$", ".factcheck.json", args.card_json)
-    record_eval_to_factcheck(fc_path, card_data["date"], card_data["track"], eval_results)
+    record_eval_to_factcheck(fc_path, card_data["date"], track, eval_results, comic_script_factcheck=script_fc_report)
     print(f"[eval] 결과 기록 완료: {fc_path}")
 
     gh_out = os.environ.get("GITHUB_OUTPUT")
