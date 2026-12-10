@@ -129,6 +129,31 @@ class Drive:
         files = self._call("GET", f"{API}/files?{params}").get("files", [])
         return files[0] if files else None
 
+    def list_files(self, parent_id: str) -> List[dict]:
+        params = urllib.parse.urlencode(
+            {
+                "q": f"'{parent_id}' in parents and trashed = false",
+                "fields": "files(id,name,mimeType,webViewLink,modifiedTime)",
+                "supportsAllDrives": "true",
+                "includeItemsFromAllDrives": "true",
+                "pageSize": "100",
+            }
+        )
+        return self._call("GET", f"{API}/files?{params}").get("files", [])
+
+    def download_file(self, file_id: str) -> bytes:
+        req = urllib.request.Request(
+            f"{API}/files/{file_id}?alt=media&supportsAllDrives=true",
+            headers={"Authorization": f"Bearer {self.token}"},
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="replace")
+            raise DriveError(f"Drive 파일 다운로드 실패: HTTP {e.code} {detail}") from e
+
     def create_folder(self, parent_id: str, name: str) -> dict:
         meta = json.dumps({"name": name, "mimeType": FOLDER_MIME, "parents": [parent_id]}).encode()
         return self._call("POST", f"{API}/files?supportsAllDrives=true&fields=id,name,webViewLink", meta, "application/json")

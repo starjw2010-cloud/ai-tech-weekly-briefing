@@ -54,6 +54,7 @@ WATERMARK_OPACITY = 0.06  # 5~7% 중앙값
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_X_LOGO = os.path.join(REPO_ROOT, "assets", "x-logo.png")
 DEFAULT_THREADS_LOGO = os.path.join(REPO_ROOT, "assets", "threads-logo.png")
+DEFAULT_WATERMARK_LOGO = os.path.join(REPO_ROOT, "assets", "eoheung_logo.png")
 
 EXACT_KOREAN_INSTRUCTION = (
     "카드 안의 한국어 글자는 아래 문구 그대로, 한 글자도 바꾸지 말고 "
@@ -292,6 +293,15 @@ def _avg_luminance(img: Image.Image, box: Tuple[int, int, int, int]) -> float:
     return sum(i * c for i, c in enumerate(hist)) / total
 
 
+def _edge_bg_color(img: Image.Image) -> Tuple[int, int, int]:
+    """이미지 네 모서리의 중앙값 색상으로 여백 배경색을 자연스럽게 맞춥니다."""
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    pts = [(2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3), (w // 2, 2)]
+    samples = [rgb.getpixel((max(0, min(w - 1, x)), max(0, min(h - 1, y)))) for x, y in pts]
+    return tuple(sorted(c[i] for c in samples)[len(samples) // 2] for i in range(3))
+
+
 def apply_fixed_overlay(
     img: Image.Image,
     date_str: str,
@@ -302,61 +312,55 @@ def apply_fixed_overlay(
     threads_logo_path: str = DEFAULT_THREADS_LOGO,
     fact_caption: Optional[str] = None,
 ) -> Image.Image:
-    """생성된 카드 이미지에 고정 하단 정보(어흥 AI + X/Threads 공식 로고·아이디, 출처 2줄)와 가운데 6% 워터마크를 합성합니다."""
-    base = img.convert("RGBA")
-    w, h = base.size
+    """원본 이미지를 상단 92%에 비율 유지로 축소 배치하고 하단 8%에 고정 바를 합성합니다 (겹침 0%).
+    가운데 6% 투명도 워터마크는 기본으로 assets/eoheung_logo.png 를 사용합니다.
+    """
+    src = img.convert("RGBA")
+    w, h = src.size
 
     bar_h = max(84, int(round(h * 0.08)))
-    bar_top = h - bar_h
+    bar_top = h - bar_h  # 상단 92% 전용 콘텐츠 영역
     pad_x = max(24, int(round(w * 0.04)))
 
-    bottom_lum = _avg_luminance(base, (0, bar_top, w, h))
-    is_dark_bottom = bottom_lum < 128
+    bg_rgb = _edge_bg_color(src)
+    base = Image.new("RGBA", (w, h), (*bg_rgb, 255))
+
+    # 원본 이미지를 상단 92%(w x bar_top) 안에 비율 유지로 축소 배치 -> 하단 8%와 절대 겹치지 않음
+    scale = min(w / max(1, w), bar_top / max(1, h))
+    new_w = max(1, int(round(w * scale)))
+    new_h = max(1, int(round(h * scale)))
+    fitted = src.resize((new_w, new_h), Image.Resampling.LANCZOS)
+    paste_x = (w - new_w) // 2
+    paste_y = (bar_top - new_h) // 2
+    base.alpha_composite(fitted, (paste_x, paste_y))
+
+    bg_lum = 0.299 * bg_rgb[0] + 0.587 * bg_rgb[1] + 0.114 * bg_rgb[2]
+    is_dark_bottom = bg_lum < 128
 
     if is_dark_bottom:
-        bar_fill = (14, 26, 43, 235)  # #0E1A2B
+        bar_fill = (14, 26, 43, 255)  # #0E1A2B
         divider_color = (255, 255, 255, 45)
-        left_color = (242, 245, 250, 240)
-        right_color = (205, 212, 224, 225)
+        left_color = (242, 245, 250, 245)
+        right_color = (205, 212, 224, 230)
     else:
-        bar_fill = (247, 247, 245, 238)
-        divider_color = (14, 26, 43, 35)
-        left_color = (14, 26, 43, 240)  # #0E1A2B
-        right_color = (78, 88, 104, 230)
+        bar_fill = (*bg_rgb, 255)
+        divider_color = (14, 26, 43, 40)
+        left_color = (14, 26, 43, 245)  # #0E1A2B
+        right_color = (78, 88, 104, 235)
 
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    # 0) (선택) IT 4컷 만화 02.jpg 전용 하단 사실 확인 캡션 바 (정확한 숫자·날짜·출처를 픽셀 선명하게 표시)
-    content_bottom = bar_top
-    if fact_caption and fact_caption.strip():
-        cap_text = fact_caption.strip()
-        cap_h = max(48, int(round(h * 0.042)))
-        cap_top = bar_top - cap_h
-        content_bottom = cap_top
-        draw.rectangle([(0, cap_top), (w, bar_top)], fill=(14, 26, 43, 242))  # #0E1A2B
-        accent_w = max(8, int(round(w * 0.008)))
-        draw.rectangle([(0, cap_top), (accent_w, bar_top)], fill=(242, 140, 40, 255))  # #F28C28
-        cap_size = max(14, int(round(cap_h * 0.38)))
-        cap_font = _load_font(FONT_CANDIDATES_BOLD, cap_size)
-        max_cap_w = w - 2 * pad_x
-        while cap_size > 11:
-            cb = draw.textbbox((0, 0), cap_text, font=cap_font)
-            if (cb[2] - cb[0]) <= max_cap_w:
-                break
-            cap_size -= 2
-            cap_font = _load_font(FONT_CANDIDATES_BOLD, cap_size)
-        cb = draw.textbbox((0, 0), cap_text, font=cap_font)
-        cw, ch = cb[2] - cb[0], cb[3] - cb[1]
-        draw.text(((w - cw) // 2 - cb[0], cap_top + (cap_h - ch) // 2 - cb[1]), cap_text, font=cap_font, fill=(248, 249, 251, 248))
-
-    # 1) 가운데 아주 옅은 워터마크 (불투명도 5~7%, 기본 6%)
+    # 1) 가운데 아주 옅은 워터마크 (불투명도 5~7%, 기본 6%, assets/eoheung_logo.png 우선)
     op = max(0.05, min(0.07, float(watermark_opacity)))
-    center_lum = _avg_luminance(base, (w // 4, h // 4, w * 3 // 4, h * 3 // 4))
+    center_lum = _avg_luminance(base, (w // 4, h // 4, w * 3 // 4, bar_top * 3 // 4))
     wm_alpha = int(round(255 * op))
+    wm_path = watermark_logo_path if watermark_logo_path is not None else (
+        DEFAULT_WATERMARK_LOGO if os.path.exists(DEFAULT_WATERMARK_LOGO) else None
+    )
 
-    if watermark_logo_path and os.path.exists(watermark_logo_path):
-        logo = Image.open(watermark_logo_path).convert("RGBA")
+    if wm_path and os.path.exists(wm_path):
+        logo = Image.open(wm_path).convert("RGBA")
         target_w = int(round(w * 0.36))
         ratio = target_w / max(1, logo.width)
         target_h = max(1, int(round(logo.height * ratio)))
@@ -364,16 +368,16 @@ def apply_fixed_overlay(
         r, g, b, a = logo.split()
         a = a.point(lambda px: int(round(px * op)))
         logo = Image.merge("RGBA", (r, g, b, a))
-        overlay.alpha_composite(logo, ((w - target_w) // 2, (content_bottom - target_h) // 2))
+        overlay.alpha_composite(logo, ((w - target_w) // 2, (bar_top - target_h) // 2))
     else:
         wm_size = max(36, int(round(w * 0.095)))
         wm_font = _load_font(FONT_CANDIDATES_BOLD, wm_size)
         wm_rgb = (255, 255, 255) if center_lum < 128 else (14, 26, 43)
         bbox = draw.textbbox((0, 0), WATERMARK_TEXT, font=wm_font)
         tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        draw.text(((w - tw) // 2 - bbox[0], (content_bottom - th) // 2 - bbox[1]), WATERMARK_TEXT, font=wm_font, fill=(*wm_rgb, wm_alpha))
+        draw.text(((w - tw) // 2 - bbox[0], (bar_top - th) // 2 - bbox[1]), WATERMARK_TEXT, font=wm_font, fill=(*wm_rgb, wm_alpha))
 
-    # 2) 하단 고정 바 + 구분선
+    # 2) 하단 고정 바 + 구분선 (전용 하단 8% 영역)
     draw.rectangle([(0, bar_top), (w, h)], fill=bar_fill)
     draw.line([(pad_x, bar_top), (w - pad_x, bar_top)], fill=divider_color, width=max(1, int(round(h / 1000))))
 
@@ -637,10 +641,13 @@ def generate_cards(
     for idx, page_spec in enumerate(pages, 1):
         fname = f"{idx:02d}.jpg"
         expected = _expected_fields(page_spec)
+        sources_line = format_sources_line(page_spec["items"], all_items=all_items)
         retry_feedback = None
-        chosen_bytes = None
+        final_bytes = None
+        final_size = (0, 0)
         last_ocr: dict = {}
         last_cmp: dict = {"passed": True, "diffs": []}
+        final_passed = True
         attempts = 0
 
         for attempt in range(1, max_regen + 2):  # 1회 기본 + 최대 max_regen(2)회 재생성
@@ -648,37 +655,55 @@ def generate_cards(
             prompt = build_card_prompt(track, date_str, idx, total, page_spec, retry_feedback=retry_feedback)
             log(f"[cards:{track}] {idx}/{total}장 ({page_spec['kind']}) 생성 시도 {attempt}/{max_regen + 1}...")
             raw_bytes = image_client.generate_image(prompt)
-            chosen_bytes = raw_bytes
+
+            img = Image.open(io.BytesIO(raw_bytes))
+            final_img = apply_fixed_overlay(
+                img,
+                date_str=date_str,
+                sources_line=sources_line,
+                watermark_logo_path=watermark_logo_path,
+                x_logo_path=x_logo_path,
+                threads_logo_path=threads_logo_path,
+            )
+            buf = io.BytesIO()
+            final_img.save(buf, format="JPEG", quality=92, optimize=True)
+            final_bytes = buf.getvalue()
+            final_size = (final_img.width, final_img.height)
 
             if evaluator is None:
                 break
 
+            # 1차: 원본 글자 검사
             last_ocr = evaluator.read_card_text(raw_bytes, page_spec["kind"])
             last_cmp = compare_card_text(expected, last_ocr)
-            if last_cmp["passed"]:
-                log(f"[eval:{track}] {fname} 글자 검사 통과 (시도 {attempt}회)")
+            if not last_cmp["passed"]:
+                detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
+                log(f"[eval:{track}] {fname} 원본 글자 불일치 (시도 {attempt}/{max_regen + 1}): {detail_str}")
+                retry_feedback = last_cmp["diffs"]
+                final_passed = False
+                continue
+
+            # 2차: 하단 바 합성 후 최종본 검사 (캡션 가림·잘림 확인)
+            final_ocr = evaluator.read_card_text(final_bytes, page_spec["kind"])
+            final_cmp = compare_card_text(expected, final_ocr)
+            last_ocr = final_ocr
+            last_cmp = final_cmp
+            final_passed = final_cmp["passed"]
+            if final_passed:
+                log(f"[eval:{track}] {fname} 원본+최종본 글자 검사 통과 (시도 {attempt}회)")
                 break
-            detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
-            log(f"[eval:{track}] {fname} 글자 불일치 (시도 {attempt}/{max_regen + 1}): {detail_str}")
-            retry_feedback = last_cmp["diffs"]
+            detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in final_cmp["diffs"])
+            log(f"[eval:{track}] {fname} 최종본 가림/잘림 감지 (시도 {attempt}/{max_regen + 1}): {detail_str}")
+            retry_feedback = final_cmp["diffs"]
 
         needs_review = (evaluator is not None) and (not last_cmp["passed"])
         if needs_review:
             log(f"[eval:{track}][WARN] {fname} 최대 재생성 후에도 불일치 → needs_review 표시")
 
-        img = Image.open(io.BytesIO(chosen_bytes))
-        sources_line = format_sources_line(page_spec["items"], all_items=all_items)
-        final_img = apply_fixed_overlay(
-            img,
-            date_str=date_str,
-            sources_line=sources_line,
-            watermark_logo_path=watermark_logo_path,
-            x_logo_path=x_logo_path,
-            threads_logo_path=threads_logo_path,
-        )
         out_path = os.path.join(out_dir, fname)
-        final_img.save(out_path, format="JPEG", quality=92, optimize=True)
-        log(f"[cards:{track}] 저장 완료: {out_path} ({final_img.width}x{final_img.height})")
+        with open(out_path, "wb") as f:
+            f.write(final_bytes)
+        log(f"[cards:{track}] 저장 완료: {out_path} ({final_size[0]}x{final_size[1]})")
         saved.append(out_path)
 
         eval_results.append({
@@ -687,6 +712,7 @@ def generate_cards(
             "attempts": attempts,
             "regenerations": max(0, attempts - 1),
             "passed": last_cmp["passed"],
+            "final_image_passed": final_passed,
             "needs_review": needs_review,
             "expected": expected,
             "ocr": last_ocr,
@@ -729,9 +755,11 @@ def generate_it_comic_cards(
     for page_num in (1, 2):
         fname = f"{page_num:02d}.jpg"
         retry_feedback = None
-        chosen_bytes = None
+        final_bytes = None
+        final_size = (0, 0)
         last_ocr: dict = {}
         last_cmp: dict = {"passed": True, "diffs": []}
+        final_passed = True
         attempts = 0
 
         for attempt in range(1, max_regen + 2):
@@ -745,36 +773,55 @@ def generate_it_comic_cards(
             )
             log(f"[comic:it] {page_num}/2장 생성 시도 {attempt}/{max_regen + 1} (어흥이 참고 이미지 포함)...")
             raw_bytes = image_client.generate_image(prompt, reference_image_bytes=ref_bytes)
-            chosen_bytes = raw_bytes
+
+            img = Image.open(io.BytesIO(raw_bytes))
+            final_img = apply_fixed_overlay(
+                img,
+                date_str=date_str,
+                sources_line=sources_line,
+                watermark_logo_path=watermark_logo_path,
+                x_logo_path=x_logo_path,
+                threads_logo_path=threads_logo_path,
+            )
+            buf = io.BytesIO()
+            final_img.save(buf, format="JPEG", quality=92, optimize=True)
+            final_bytes = buf.getvalue()
+            final_size = (final_img.width, final_img.height)
 
             if not run_ocr_eval or evaluator is None:
                 break
 
+            # 1차: 원본 글자·로고 검사
             last_ocr = evaluator.read_comic_text(raw_bytes, cp.COMIC_OCR_SYSTEM, cp.COMIC_OCR_SCHEMA)
-            last_cmp = cp.compare_comic_page_text(script, page_num, last_ocr, normalize_for_char_compare)
-            if last_cmp["passed"]:
-                log(f"[eval:it] {fname} 글자 검사 통과 (시도 {attempt}회)")
+            last_cmp = cp.compare_comic_page_text(script, page_num, last_ocr, normalize_for_char_compare, is_final=False)
+            if not last_cmp["passed"]:
+                detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
+                log(f"[eval:it] {fname} 원본 글자/로고 불일치 (시도 {attempt}/{max_regen + 1}): {detail_str}")
+                retry_feedback = last_cmp["diffs"]
+                final_passed = False
+                continue
+
+            # 2차: 하단 바 합성 후 최종본 검사 (캡션 가림·잘림 확인)
+            final_ocr = evaluator.read_comic_text(final_bytes, cp.COMIC_OCR_SYSTEM, cp.COMIC_OCR_SCHEMA)
+            final_cmp = cp.compare_comic_page_text(script, page_num, final_ocr, normalize_for_char_compare, is_final=True)
+            last_ocr = final_ocr
+            last_cmp = final_cmp
+            final_passed = final_cmp["passed"]
+            if final_passed:
+                log(f"[eval:it] {fname} 원본+최종본 글자/로고 검사 통과 (시도 {attempt}회)")
                 break
-            detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
-            log(f"[eval:it] {fname} 글자 불일치 (시도 {attempt}/{max_regen + 1}): {detail_str}")
-            retry_feedback = last_cmp["diffs"]
+            detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in final_cmp["diffs"])
+            log(f"[eval:it] {fname} 최종본 가림/잘림 감지 (시도 {attempt}/{max_regen + 1}): {detail_str}")
+            retry_feedback = final_cmp["diffs"]
 
         needs_review = run_ocr_eval and (evaluator is not None) and (not last_cmp["passed"])
         if needs_review:
             log(f"[eval:it][WARN] {fname} 최대 재생성 후에도 불일치 → needs_review 표시")
 
-        img = Image.open(io.BytesIO(chosen_bytes))
-        final_img = apply_fixed_overlay(
-            img,
-            date_str=date_str,
-            sources_line=sources_line,
-            watermark_logo_path=watermark_logo_path,
-            x_logo_path=x_logo_path,
-            threads_logo_path=threads_logo_path,
-        )
         out_path = os.path.join(out_dir, fname)
-        final_img.save(out_path, format="JPEG", quality=92, optimize=True)
-        log(f"[comic:it] 저장 완료: {out_path} ({final_img.width}x{final_img.height})")
+        with open(out_path, "wb") as f:
+            f.write(final_bytes)
+        log(f"[comic:it] 저장 완료: {out_path} ({final_size[0]}x{final_size[1]})")
         saved.append(out_path)
 
         eval_results.append({
@@ -783,6 +830,7 @@ def generate_it_comic_cards(
             "attempts": attempts,
             "regenerations": max(0, attempts - 1),
             "passed": last_cmp["passed"],
+            "final_image_passed": final_passed,
             "needs_review": needs_review,
             "expected": {
                 "main_title": script.get("main_title", ""),

@@ -289,11 +289,12 @@ class CardImagesAndEvalTests(unittest.TestCase):
     def test_eval_regenerates_up_to_two_times_and_marks_needs_review(self):
         data = self._sample_card_data()
         # max_cards=2 -> 표지 1 + 뉴스 1
-        # 표지: 1회 불일치 -> 2회째 통과 (regenerations=1, needs_review=False)
-        # 뉴스: 3회 모두 불일치 (초기 1 + 재생성 2) -> regenerations=2, needs_review=True
+        # 표지: 1회 원본 불일치 -> 2회 원본 통과 + 최종본 통과 (regenerations=1, needs_review=False)
+        # 뉴스: 3회 모두 원본 불일치 -> regenerations=2, needs_review=True
         ev = FakeEvaluator([
             {"header": "세계 정세 브리핑", "title": "오늘의 세계 정세 핵심 오타", "body": ""},
             {"header": "세계 정세 브리핑", "title": "오늘의 세계 정세 핵심 3선", "body": ""},
+            {"header": "세계 정세 브리핑", "title": "오늘의 세계 정세 핵심 3선", "body": ""},  # 최종본 OCR 통과
             {"header": "세계 정세 브리핑", "title": "북한군 5만 파병설…유럽 확전 우려", "body": "오타1"},
             {"header": "세계 정세 브리핑", "title": "북한군 5만 파병설…유럽 확전 우려", "body": "오타2"},
             {"header": "세계 정세 브리핑", "title": "북한군 5만 파병설…유럽 확전 우려", "body": "오타3"},
@@ -302,15 +303,16 @@ class CardImagesAndEvalTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             paths, evals = gci.generate_cards(data, tmp, img_client, evaluator=ev, max_cards=2, max_regen=2, log=quiet)
             self.assertEqual([os.path.basename(p) for p in paths], ["01.jpg", "02.jpg"])
-            self.assertEqual(ev.calls, 5)
+            self.assertEqual(ev.calls, 6)
             self.assertEqual(evals[0]["regenerations"], 1)
             self.assertFalse(evals[0]["needs_review"])
+            self.assertTrue(evals[0]["final_image_passed"])
             self.assertEqual(evals[1]["regenerations"], 2)
             self.assertTrue(evals[1]["needs_review"])
-            # factcheck.json 병합 기록 확인
             fc_path = os.path.join(tmp, "factcheck.json")
             gci.record_eval_to_factcheck(fc_path, "2026-12-10", "world", evals)
-            saved_fc = json.load(open(fc_path, encoding="utf-8"))
+            with open(fc_path, encoding="utf-8") as f:
+                saved_fc = json.load(f)
             self.assertEqual(saved_fc["image_text_eval"]["needs_review_files"], ["02.jpg"])
             self.assertEqual(saved_fc["image_text_eval"]["total_regenerations"], 3)
             with Image.open(paths[0]) as im:
@@ -319,6 +321,7 @@ class CardImagesAndEvalTests(unittest.TestCase):
     def test_brand_logo_assets_exist_and_overlay_runs(self):
         self.assertTrue(os.path.exists(gci.DEFAULT_X_LOGO))
         self.assertTrue(os.path.exists(gci.DEFAULT_THREADS_LOGO))
+        self.assertTrue(os.path.exists(gci.DEFAULT_WATERMARK_LOGO))
         base = Image.new("RGB", (1856, 2304), (247, 247, 245))
         out = gci.apply_fixed_overlay(base, "2026-12-10", "출처: 연합뉴스·YTN 종합")
         self.assertEqual(out.size, (1856, 2304))
@@ -456,14 +459,17 @@ class ComicPipelineTests(unittest.TestCase):
                     {"corrected": True, "corrections": [{"target": "panel1.speech", "before": "오래전", "after": "오늘", "reason": "날짜 보정"}], "script": script},
                 ]
                 self.ocr_resps = [
-                    # 1페이지 1차: 실제 슬랙 로고 + '프리뷰' 오삽입 감지 -> 실패 후 재생성
+                    # 1페이지 1차 원본: 실제 슬랙 로고 + '프리뷰' 오삽입 감지 -> 실패 후 재생성
                     {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][:2]], "extra_texts": ["제미나이", "슬랙", "프리뷰"], "real_logos_detected": ["Slack"]},
-                    # 1페이지 2차: 허용 배지만 있고 로고 없음 -> 통과
+                    # 1페이지 2차 원본: 허용 배지만 있고 로고 없음 -> 통과
                     {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][:2]], "extra_texts": ["제미나이", "슬랙", "지라"], "real_logos_detected": []},
-                    # 2페이지 1차: '클라우드 아이콘' 오삽입 감지 -> 실패 후 재생성
+                    # 1페이지 2차 최종본: 하단 고정 바 텍스트·로고는 예외 처리되고 통과
+                    {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][:2]], "extra_texts": ["제미나이", "슬랙", "지라", "어흥 AI", "@jwka2026"], "real_logos_detected": ["X"]},
+                    # 2페이지 1차 원본: '클라우드 아이콘' 오삽입 감지 -> 실패 후 재생성
                     {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][2:]], "extra_texts": ["클라우드 아이콘"], "real_logos_detected": []},
-                    # 2페이지 2차: 깔끔하게 통과
+                    # 2페이지 2차 원본 + 최종본: 깔끔하게 통과
                     {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][2:]], "extra_texts": [], "real_logos_detected": []},
+                    {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][2:]], "extra_texts": ["어흥 AI"], "real_logos_detected": []},
                 ]
 
             def generate_json(self, system, prompt, schema):

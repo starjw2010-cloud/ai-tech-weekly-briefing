@@ -94,12 +94,17 @@ jobs:
           D="${{ steps.gate.outputs.date }}"
           python3 -u scripts/generate_card_brief.py --track it --date "$D" --raw "raw_cache/daily/${D}_AI_Daily_Cache.json"
 
-      - name: Upload brief.json to Drive (어흥 AI 카드뉴스/IT·AI/YYYY-MM/YYYY-MM-DD/)
+      - name: Upload brief.json & generate caption.txt [it]
         id: upload
         if: steps.card.outcome == 'success'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
           D="${{ steps.gate.outputs.date }}"
           python3 scripts/drive_client.py --track it --date "$D" upload-file --remote-name brief.json "card_brief/it/${D}.json"
+          python3 -u scripts/generate_caption.py --card-json "card_brief/it/${D}.json" --out "card_brief/it/${D}.caption.txt"
+          python3 scripts/drive_client.py --track it --date "$D" upload-file --remote-name caption.txt "card_brief/it/${D}.caption.txt"
 
       - name: Generate card news images [it] with Gemini + OCR Eval + Pillow overlay
         id: cards
@@ -111,13 +116,14 @@ jobs:
           GEMINI_IMAGE_SIZE: ${{ vars.GEMINI_IMAGE_SIZE }}
           GEMINI_IMAGE_ASPECT_RATIO: ${{ vars.GEMINI_IMAGE_ASPECT_RATIO }}
           CARD_MAX_IMAGES: ${{ inputs.max_cards || vars.CARD_MAX_IMAGES }}
-          CARD_WATERMARK_LOGO: ${{ vars.CARD_WATERMARK_LOGO }}
+          CARD_WATERMARK_LOGO: ${{ vars.CARD_WATERMARK_LOGO || 'assets/eoheung_logo.png' }}
         run: |
+          set -o pipefail
           D="${{ steps.gate.outputs.date }}"
           python3 -u scripts/generate_card_images.py \
             --card-json "card_brief/it/${D}.json" \
             --factcheck-json "card_brief/it/${D}.factcheck.json" \
-            --out-dir "cards/it/${D}"
+            --out-dir "cards/it/${D}" 2>&1 | tee /tmp/card_img.log
 
       - name: Upload card images & factcheck.json to Drive
         id: upload_cards
@@ -128,6 +134,33 @@ jobs:
             python3 scripts/drive_client.py --track it --date "$D" upload-file --remote-name factcheck.json "card_brief/it/${D}.factcheck.json"
           fi
           python3 scripts/drive_client.py --track it --date "$D" upload-cards "cards/it/${D}"
+
+      - name: Notify Slack (#어흥-카드알림, 1회 최종 결과)
+        if: always() && steps.gate.outputs.run == 'true'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          D: ${{ steps.gate.outputs.date }}
+          COLLECT_O: ${{ steps.collect.outcome }}
+          CARD_O: ${{ steps.card.outcome }}
+          CARDS_O: ${{ steps.cards.outcome }}
+          UPLOAD_O: ${{ steps.upload_cards.outcome }}
+          CARDS_COUNT: ${{ steps.upload_cards.outputs.count }}
+          CARDS_FOLDER_URL: ${{ steps.upload_cards.outputs.folder_url }}
+          CARDS_REGEN: ${{ steps.cards.outputs.regenerations }}
+          CARDS_REVIEW: ${{ steps.cards.outputs.needs_review }}
+        run: |
+          if [ "$COLLECT_O" = "success" ] && [ "$CARD_O" = "success" ] && [ "$CARDS_O" = "success" ] && [ "$UPLOAD_O" = "success" ]; then
+            REVIEW_TXT="${CARDS_REVIEW:-없음}"
+            EVAL_SUMMARY="${CARDS_COUNT}장 완료 (재생성 ${CARDS_REGEN:-0}회, 검수 필요: ${REVIEW_TXT})"
+            python3 scripts/slack_notify.py ready --track it --date "$D" --count "${CARDS_COUNT:-0}" --eval-summary "$EVAL_SUMMARY" --folder-url "$CARDS_FOLDER_URL"
+          else
+            STAGE="알 수 없음"; ERR="워크플로 실행 실패"
+            if [ "$COLLECT_O" != "success" ]; then STAGE="뉴스 수집"; ERR="수집 단계 실패"
+            elif [ "$CARD_O" != "success" ]; then STAGE="브리프·팩트체크"; ERR="카드 문구 생성 실패"
+            elif [ "$CARDS_O" != "success" ]; then STAGE="이미지 생성·글자 검사"; ERR=$(tail -n 1 /tmp/card_img.log 2>/dev/null || echo "이미지 생성 실패")
+            else STAGE="드라이브 업로드"; ERR="업로드 단계 실패"; fi
+            python3 scripts/slack_notify.py fail --track it --date "$D" --stage "$STAGE" --error "$ERR"
+          fi
 
       - name: Archive to briefing-history branch (date-by-date, no force push)
         if: always() && steps.collect.outcome == 'success'

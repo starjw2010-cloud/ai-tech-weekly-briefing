@@ -303,7 +303,7 @@ def build_comic_page_prompt(
     return "\n".join(lines)
 
 
-def compare_comic_page_text(script: dict, page_num: int, ocr: dict, normalize_fn) -> dict:
+def compare_comic_page_text(script: dict, page_num: int, ocr: dict, normalize_fn, is_final: bool = False) -> dict:
     """만화 한 페이지의 문구 일치 + 실제 로고 부재 + 시나리오 외 글자 부재를 검사합니다."""
     panels = script["panels"][0:2] if page_num == 1 else script["panels"][2:4]
     ocr_panels = ocr.get("panels") or []
@@ -342,8 +342,13 @@ def compare_comic_page_text(script: dict, page_num: int, ocr: dict, normalize_fn
                 "detail": "; ".join(parts[:5]),
             })
 
-    # 1) 실제 회사/앱 로고 감지 시 실패
-    real_logos = [str(x).strip() for x in (ocr.get("real_logos_detected") or []) if str(x).strip()]
+    # 1) 실제 회사/앱 로고 감지 시 실패 (최종본 하단 고정 바의 X/Threads 로고는 예외)
+    footer_logos = {"x", "threads", "스레드"} if is_final else set()
+    real_logos = [
+        str(x).strip()
+        for x in (ocr.get("real_logos_detected") or [])
+        if str(x).strip() and str(x).strip().lower() not in footer_logos
+    ]
     if real_logos:
         diffs.append({
             "field": "real_logos",
@@ -361,8 +366,9 @@ def compare_comic_page_text(script: dict, page_num: int, ocr: dict, normalize_fn
         nt = normalize_fn(t)
         if not nt:
             continue
-        # 페이지 번호(1/2, 2/2)나 상단 헤더('IT·AI 4컷 브리핑')가 실수로 들어온 경우는 제외
         if re.fullmatch(r"[12]/2", nt) or "4컷브리핑" in nt:
+            continue
+        if is_final and any(k in nt for k in ("어흥ai", "@jwka2026", "@jee.sol_2023", "발표·보도기준", "발표보도기준", "출처:")):
             continue
         if nt in allowed_badge_norms:
             continue
