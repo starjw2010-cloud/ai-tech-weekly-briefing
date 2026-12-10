@@ -1,31 +1,35 @@
 {
   "date": "2026-12-10",
   "track": "it",
-  "cover_line": "에이전트 확산 속 커진 규제와 보안 경계",
+  "cover_line": "에이전트 경쟁 속 커진 AI 규제와 보안",
   "items": [
     {
-      "title": "구글 업무용 에이전트 글로벌 확대",
-      "summary": "구글이 제미나이 에이전트를 세계 기업에 배포해 경쟁 모델 연동도 열었다.\n클로드에 이어 다음 주 오픈AI 모델 프리뷰도 지원 예정이다.",
+      "title": "구글 제미나이 에이전트 출시",
+      "summary": "구글이 전 세계 기업에 제미나이 에이전트를 웹과 모바일로 선보였다.\n클로드와 오픈AI 모델까지 허용해 멀티모델 업무 환경 구축에 나섰다.",
       "source_name": "전자신문",
-      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSM2ZXMl9sTHRTZ09ycjkyOHBqS2tDSUpJZVhWcWk0cEhUZ0QyNU5GZkFMNUxxbmdtRFB2eTJHdWpVd19ra1ZNQkpwcVQ5dw?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSM2ZXMl9sTHRTZ09ycjkyOHBqS2tDSUpJZVhWcWk0cEhUZ0QyNU5GZkFMNUxxbmdtRFB2eTJHdWpVd19ra1ZNQkpwcVQ5dw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSM2ZXMl9sTHRTZ09ycjkyOHBqS2tDSUpJZVhWcWk0cEhUZ0QyNU5GZkFMNUxxbmdtRFB2eTJHdWpVd19ra1ZNQkpwcVQ5dw?oc=5"
     },
     {
-      "title": "엔비디아 대만 선적 벌금 경고",
-      "summary": "엔비디아가 대만 칩 선적의 수출 규정 점검과 벌금 가능성을 공시했다.\n중국 우회 유입 의혹과 의회 조사가 맞물려 수출 통제 압박이 커졌다.",
-      "source_name": "The Washington Post",
-      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNlVoNy1hbVdZU2NELTRhTG4zeGFVSGdWeUdhWEtOVi1OdHRtZXlfSWV0S3VKN3puSVJjQ293MVBjRldoYzYwQVZVRkNzcUNlazkxdnh6RWtwcy1yQmJRbkcxTG56TV9LbEdwX3Z6OHEzZXVfREhnRTc5U0dST0h1b3hiX1JJX2NnV2NQMl9RZmZTN0NNb1BBblJRdWlabGhRdHhELTh3b0MyOVY1Y2VjVmxIZk84b2lNSXZzX3l3?oc=5"
+      "title": "엔비디아 벌금 경고·연봉 1달러",
+      "summary": "엔비디아가 젠슨 황 연봉을 1달러로 낮추고 거액 벌금 위험을 공시했다.\n대만 고객사 수출 규제 조사와 중국 밀반출 수사로 법적 부담이 커졌다.",
+      "source_name": "Al Jazeera",
+      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMkNVVGU3UVNjX1owaTVnV2E2X2oyNFRpZkR1M0xRbEd3Qk9hSV9rRk9MLXZMbnpLRlMwTUFHZlNzTEM4QVJpUVFqbUlLT3JMM3dlaGtOSHZuR3VhVV9RQXItb0JmT0lpdDgtbnZCVmJnODU1NVFab2o2bG85TGJJRjlTajIxblQwdi0tOEZ1Z0kxNTREdy0tVjF3VnJjN0NKZUUzWk94STdoMXVHXzB3SDJn0gG3AUFVX3lxTE85U3JncWk4RDFRWGI4a2ZuM3BKdGYwM0xLTnBBUWI4TG52ZlRENnQxMkVRREtyZDFaVnpkcFRjQXJFYjFtb2NNME5xdUp4dktlRUlGbm4wbEVaeUoyVkxGQXBQdVlJNWlROGwzTlU0Vk1rb1ZXMzdfcy1xSGc0R2xJZ3BGWHcySjlRWkZzTG9ab291YkJWaHY1U3lEMUlqd1ZYX0E5X2ZodUlNOXpyZWQtZGx5THhFZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMkNVVGU3UVNjX1owaTVnV2E2X2oyNFRpZkR1M0xRbEd3Qk9hSV9rRk9MLXZMbnpLRlMwTUFHZlNzTEM4QVJpUVFqbUlLT3JMM3dlaGtOSHZuR3VhVV9RQXItb0JmT0lpdDgtbnZCVmJnODU1NVFab2o2bG85TGJJRjlTajIxblQwdi0tOEZ1Z0kxNTREdy0tVjF3VnJjN0NKZUUzWk94STdoMXVHXzB3SDJn0gG3AUFVX3lxTE85U3JncWk4RDFRWGI4a2ZuM3BKdGYwM0xLTnBBUWI4TG52ZlRENnQxMkVRREtyZDFaVnpkcFRjQXJFYjFtb2NNME5xdUp4dktlRUlGbm4wbEVaeUoyVkxGQXBQdVlJNWlROGwzTlU0Vk1rb1ZXMzdfcy1xSGc0R2xJZ3BGWHcySjlRWkZzTG9ab291YkJWaHY1U3lEMUlqd1ZYX0E5X2ZodUlNOXpyZWQtZGx5THhFZw?oc=5"
     },
     {
       "title": "EU, AWS·애저 게이트키퍼 지정",
-      "summary": "EU가 AWS와 애저를 디지털시장법 클라우드 게이트키퍼로 첫 지정했다.\n6개월 내 의무 준수가 요구돼 클라우드 전환 장벽 완화가 기대된다.",
+      "summary": "EU가 AWS·애저를 디지털시장법 첫 클라우드 규제 대상으로 지정했다.\n6개월 내 요건을 맞춰야 해 유럽 클라우드 종속 완화 압박이 커졌다.",
       "source_name": "HPCwire",
-      "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTE53WU9LTnJQRS1NQUQzajNuTTRzT19PR2Zwc0djVFo1R1FPNWdQVEFEVzY2SXBwTXdJZVNsbkhESzUtNlVqNHIxbnp1Q0YydjU3RFFOc1BNalZZR3B4bW43ZVBNenVuaW5XcmtYVTY4NXA3RHF3enFKUVQxMzUyRG84NF93WEd2dzNwRkYya3ZETlREVktuc1pyTV9tTkROWXlEZmRHUmlOTE8yOGFQZW5LQ3QzV3FpTWtpb1RUYVJPZUVGOEJac3FxU2tSM0E?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTE53WU9LTnJQRS1NQUQzajNuTTRzT19PR2Zwc0djVFo1R1FPNWdQVEFEVzY2SXBwTXdJZVNsbkhESzUtNlVqNHIxbnp1Q0YydjU3RFFOc1BNalZZR3B4bW43ZVBNenVuaW5XcmtYVTY4NXA3RHF3enFKUVQxMzUyRG84NF93WEd2dzNwRkYya3ZETlREVktuc1pyTV9tTkROWXlEZmRHUmlOTE8yOGFQZW5LQ3QzV3FpTWtpb1RUYVJPZUVGOEJac3FxU2tSM0E?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTE53WU9LTnJQRS1NQUQzajNuTTRzT19PR2Zwc0djVFo1R1FPNWdQVEFEVzY2SXBwTXdJZVNsbkhESzUtNlVqNHIxbnp1Q0YydjU3RFFOc1BNalZZR3B4bW43ZVBNenVuaW5XcmtYVTY4NXA3RHF3enFKUVQxMzUyRG84NF93WEd2dzNwRkYya3ZETlREVktuc1pyTV9tTkROWXlEZmRHUmlOTE8yOGFQZW5LQ3QzV3FpTWtpb1RUYVJPZUVGOEJac3FxU2tSM0E?oc=5"
     },
     {
       "title": "앤트로픽, 클로드 암호 공격 차단",
-      "summary": "앤트로픽이 표준 암호를 깨는 기법 개발에 클로드 활용을 전면 금지했다.\nAI가 암호 약점을 찾은 뒤 차세대 양자내성암호 전환이 빨라졌다.",
+      "summary": "앤트로픽이 최신 클로드 3종에서 암호 체계를 뚫는 연구 활용을 막았다.\n보안 전문가도 예외 없이 막되 암호화 추가·오류 수정 등은 허용했다.",
       "source_name": "헬로티",
-      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16aWNodkxfUUVlbFE1RkJ5MEtpbWR3ZzNYaHdZWnJUM2V4REhteU9XNjRHNjExc0JtLXJqLUM4WFE4MWtSeUpqOTFWdXBZaWRtWTFPS0ktbm9qMXlYdFNV?oc=5"
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16aWNodkxfUUVlbFE1RkJ5MEtpbWR3ZzNYaHdZWnJUM2V4REhteU9XNjRHNjExc0JtLXJqLUM4WFE4MWtSeUpqOTFWdXBZaWRtWTFPS0ktbm9qMXlYdFNV?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16aWNodkxfUUVlbFE1RkJ5MEtpbWR3ZzNYaHdZWnJUM2V4REhteU9XNjRHNjExc0JtLXJqLUM4WFE4MWtSeUpqOTFWdXBZaWRtWTFPS0ktbm9qMXlYdFNV?oc=5"
     }
   ]
 }

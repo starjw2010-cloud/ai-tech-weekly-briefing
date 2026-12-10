@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generated_at_kst": "2026-12-10 16:30:33 KST",
+  "generated_at_kst": "2026-12-10 17:32:20 KST",
   "pinned_topics": [],
   "deep_dives": [
     {
@@ -40,10 +40,10 @@
           "lang": "en"
         },
         {
-          "title": "How Anthropic’s AI Discovery Ignited a Race to Protect the Internet",
-          "source": "The New York Times",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOc01GZWVoMGl2bHpPOHB6ZzZuSy0zYmFMaTBYNDVHdEd1b2t4T0Y1N01GalZjRWVwU3M0UzlVU0VOeEZlNVQxZWdkems5YmtlZFBqNjcxMnVlWkp1ZDZxRC1EeGh3blg3UkVRWWZkSHp5dFJfMVlLOXVPNGVUYjZQSVZCb2x5VHo4S19Qbg?oc=5",
-          "pub_kst": "12/10 05:08",
+          "title": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work Amid Financing Holdup",
+          "source": "WSJ",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZDhrMjhFVHZBWkVLNVBNQ1lfNUhNNjZlWUN3NjZrWFZqa0dnRHlQOVdQVEpxRl92ZjZnWER5Y2wwNmNrbFV0SlpfZWxTY1BqaVRaZUt1ME1zX2dSVzRfZjhqTG5SX191UmJOcXpCcXhudVFzUTF0cnA2TjhTOEVNcjhKY0UwRUJqVjJ2eGQ2WDVYZW5xQkhZVTdzOVRtS0lHUkdFeWZoMmdzeEQ5QmR5bjRQZw?oc=5",
+          "pub_kst": "12/10 15:20",
           "lang": "en"
         }
       ]
@@ -57,6 +57,13 @@
       "slide_page": "4p 심층분석",
       "articles": [
         {
+          "title": "AI·반도체 전력수요 급증에 탄소중립·녹색성장 기본계획 지연",
+          "source": "기후에너지데이터뱅크",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9zVTk1SkRpSDVmN1hWQlJkTWx1TW53QVljN2V1ZVQ2ejdfRXZmWmdpVmpYUTJtOGJfTFl4UlliXzFYd0ppUUtxWXR6VFZveUh2ckpXdW5WcDJveDZzaUE?oc=5",
+          "pub_kst": "12/10 17:10",
+          "lang": "ko"
+        },
+        {
           "title": "정부, AI 데이터센터 입주 규제 풀고 반도체팹 전력-용수시설 인허가 단축",
           "source": "동아일보",
           "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE55S3ZhOHpJSnYyNENXazFobm0tZU5fMm0xbFloOHU3cVg2d1ZXcEtaZlNsQmloekIyMXl5YXhmTG85ZVkzMXo4WDBEeE5EN2tpNU1makNzX1RDZzVtZkxHNFZMVjE5VUVPaHhQU2dDbm9TSjhvWUHSAWZBVV95cUxOR2hvckRNUFBkREZJMHlGbmNPRjdldFhDWnFRUTNaTE96LTk3aHpHYzdLOXIxeHd3V2RVcGxJU3lmb3NwOUVGbTFtcnU5cWZGWk1ua2w5cm1SWU9pNGdnRjNJT1pBR1E?oc=5",
@@ -64,16 +71,9 @@
           "lang": "ko"
         },
         {
-          "title": "AI·반도체 등 16조 4000억 투자 신속 지원…규제·인프라 걸림돌 푼다",
-          "source": "정책브리핑",
-          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wR25uN1ZsajllMENlREpCWlFpWnpvNFVncldsejFYaF9teG1oOEZtU19ZaVc0Mk9KSlBkM0hhcHFrY3JzTDBEb01VbXpkU09vZ1JtcFBXb2YtVDJTRFVrcFd6VEFneWc4Y2h4eA?oc=5",
-          "pub_kst": "12/09 23:48",
-          "lang": "ko"
-        },
-        {
           "title": "삼성전자 19조 원 투자…AI 반도체 넘어 데이터센터 냉각산업으로 경쟁 확대",
-          "source": "한국AI부동산신문",
-          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9vZnNDdlhDOHlMc1lQdHJHT3BDVHJZT19HTVcwdkF0OS1DaWlxQXh2NXJvX2xhRmtkY1Z6bDRqQ1RrYkZiX1hVYUIwWVQ?oc=5",
+          "source": "한국공공정책신문",
+          "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5YbmwxZUg1Z2hXbDZqY1hVUkU2N0dYMjEwV21YajdmOGtMa0l6MnNoRWtmQWZnZG1zVTFmRzByYzZ5RVk?oc=5",
           "pub_kst": "12/10 14:22",
           "lang": "ko"
         },
@@ -147,17 +147,17 @@
       "slide_page": "6p 심층분석",
       "articles": [
         {
+          "title": "AI와 로봇이 만드는 안전하고 스마트한 건설 현장 속으로",
+          "source": "정책브리핑",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBkS3pmMmZud1Y5ZlVYNUVKSUNpSGVWTTI3d2ZscnlUV1l6R0FZZ0dhUm5BWjZ1OGdmUDMtellJX09mMVM1VndZZG8tcjRyU3h0TUh2ZWhOVHN5VUtGSXlXZFhqSzFHLUlsV2c?oc=5",
+          "pub_kst": "12/10 14:12",
+          "lang": "ko"
+        },
+        {
           "title": "앤트로픽, 클로드의 암호 해독 연구 제한…AI발 사이버 보안 위협 대응",
           "source": "헬로티",
           "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16aWNodkxfUUVlbFE1RkJ5MEtpbWR3ZzNYaHdZWnJUM2V4REhteU9XNjRHNjExc0JtLXJqLUM4WFE4MWtSeUpqOTFWdXBZaWRtWTFPS0ktbm9qMXlYdFNV?oc=5",
           "pub_kst": "12/10 12:32",
-          "lang": "ko"
-        },
-        {
-          "title": "유럽연합, 개정 제조물책임지침 적용 시점 도래...AI·소프트웨어 결함에도 제조물 책임 묻는다",
-          "source": "인공지능신문",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1kTmpmTTJmT3M2Q0xzWnlUMnBudmlKekNCcFhFenllcXF0NUg1aGVpMXVkMVBZc3FySGpuM0ZEeVZqM0dtMHFMV1g4TVlKWjhIem5jRUliV0Y2alBILU1MQ2J0Zlh5ek0?oc=5",
-          "pub_kst": "12/10 11:14",
           "lang": "ko"
         },
         {
@@ -194,7 +194,7 @@
         "title": "2027년 AI 표준 아키텍처",
         "source": "요즘IT",
         "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5namV5T3ptLWh6bWVjOU5YLWRsSEZqRm8wNUs2SV96SmtwZmQ2UmVhazVVZGhzN0QxYmlyaHBmRHpBZDEwN3JBSFJJOHNYbTRfWUk1QnR5ckxfdw?oc=5",
-        "pub_kst": "12/10 11:28",
+        "pub_kst": "12/10 06:13",
         "lang": "ko"
       }
     },
@@ -215,10 +215,10 @@
       "tag": "국내 AI·빅테크",
       "query": "(네이버 AI OR 카카오 AI OR 업스테이지 OR 뤼튼 OR SKT AI OR KT AI)",
       "article": {
-        "title": "네이버클라우드·사이버작전사령부, 군 실전 경험 담은 소버린 보안 AI 개발",
-        "source": "인공지능신문",
-        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5BNWVaY2s5a3d4TmNFOVZjMG0yQ0dXVTJYRHRoQURqaWdzbFJfUkJzMUgxQmNxa2Ewa2FiU2k1TmRCX2FSN21DZ3A1a0VfaEtoN0VsN0hXeWZnZWxIcmd1Z0pFd3RCc28?oc=5",
-        "pub_kst": "12/10 09:09",
+        "title": "1兆 베팅한 네이버…AI·로봇 앞세워 ‘쿠팡’ 아성 도전장",
+        "source": "아시아투데이",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9QS1dEbWpHazh6d3NpZjZKWVJEZFhvZFJmdVhfX3lCendHYUFQUC0ydVI3U1djRGJfdVdycjd2Qk5hVUMzbjNXUjEwR2I2SW9BYWRVOWFSaFNiV3FxM0Q5VUg5S2twQzQ4MW1sM0ZB?oc=5",
+        "pub_kst": "12/10 15:39",
         "lang": "ko"
       }
     },
@@ -239,10 +239,10 @@
       "tag": "클라우드·데이터",
       "query": "(클라우드 장애 OR 데이터센터 투자 OR SaaS AI OR 벡터DB OR 엔터프라이즈 AI)",
       "article": {
-        "title": "엔비디아가 60조 투자한 AI 데이터센터, 자금난에 공사 중단",
-        "source": "조세일보",
-        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9rQjN4d0dkY0c1YWtRNFV5UkM1QVdaRm1NWnp1LTFJQ0RBZm1EbHFSbTFmTmEtZjdVdVQtNm9taFctZUI5bVdYcm4yeF94SGFZUmhzaGh6ZjczTWtoMk14ZkYxb01nS0hrN29Xc05yY1pIRWRF?oc=5",
-        "pub_kst": "12/10 16:23",
+        "title": "삼성에스디에스 | AI 데이터센터 800MW 확대, 보안·클라우드가 2027년 성장 견인",
+        "source": "네이버 프리미엄콘텐츠",
+        "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNOEVNdVZtUVI5SGdOczlBXzhmdnJ2b2x3ZmFkc2o1U0I4dHVQM2hJRlB5WWtnNldFOGRJX1NWeWNjSTgtR2hkV3ZMNzZ3aTFFbldaa1lWNDgtQ1ZteVR1RnROY1dQalFGLWVOVnVpc0RjNVg3Tnl3MUMzNTJfN1ZHelRQT0dOX2JL?oc=5",
+        "pub_kst": "12/10 16:58",
         "lang": "ko"
       }
     },
@@ -251,10 +251,10 @@
       "tag": "사이버보안",
       "query": "(사이버보안 OR 랜섬웨어 OR 해킹 OR AI 보안 위협 OR 제로데이)",
       "article": {
-        "title": "2027년 보안 위협 대응 열쇠 ‘허가된 권한’ 통제...AI 에이전트 노린 공격 증가할 것",
+        "title": "국민성장펀드, AI 보안 6대 주력 투자 분야로 선정…사이버 위협 탐지·산업보안 기업 지원",
         "source": "데일리시큐",
-        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB3djFzVmdjLVBNTEN5T3ZiY1J2bGw3eVFOR3BpWk9FU1hfTGEydDNwOEZqc1lvcmRIN0c5dHAzdWgwZ3B1dWJPaHlDZVlob0tHZzQ4RHBZVnpMUkExdW90eV9xck5qWmFyV0xwdg?oc=5",
-        "pub_kst": "12/10 12:56",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0X25JY3pvWC1VbjBnTjRXN05RdTlNRXFrbUxDRVVEWFpSNlJfVVRwZUpURmtZN204dE9EMHpaOW5XTVMwU2dVYmdhWFNrZnRGN3g3c0lpODJSeHBuRzU4UnVVZjREcndqdUFKWA?oc=5",
+        "pub_kst": "12/10 15:57",
         "lang": "ko"
       }
     },
@@ -306,6 +306,13 @@
       "lang": "en"
     },
     {
+      "title": "Quoting Claude Model 4",
+      "source": "Simon Willison AI",
+      "link": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+      "pub_kst": "2026-12-10",
+      "lang": "en"
+    },
+    {
       "title": "PSF Fundraiser campaign for 2026",
       "source": "Simon Willison AI",
       "link": "https://simonwillison.net/2026/Dec/10/donate/",
@@ -316,13 +323,6 @@
       "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
       "source": "Simon Willison AI",
       "link": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
-      "pub_kst": "2026-12-09",
-      "lang": "en"
-    },
-    {
-      "title": "datasette-llama-server-mac 1.1.1a0",
-      "source": "Simon Willison AI",
-      "link": "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/",
       "pub_kst": "2026-12-09",
       "lang": "en"
     },
