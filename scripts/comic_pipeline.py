@@ -368,7 +368,7 @@ def compare_comic_page_text(script: dict, page_num: int, ocr: dict, normalize_fn
             continue
         if re.fullmatch(r"[12]/2", nt) or "4컷브리핑" in nt:
             continue
-        if is_final and any(k in nt for k in ("어흥ai", "@jwka2026", "@jee.sol_2023", "발표·보도기준", "발표보도기준", "출처:")):
+        if is_final and any(k in nt.lower() for k in ("어흥ai", "@jwka2026", "@jee.sol_2023", "발표·보도기준", "발표보도기준", "출처:")):
             continue
         if nt in allowed_badge_norms:
             continue
