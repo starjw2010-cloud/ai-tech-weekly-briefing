@@ -577,8 +577,9 @@ class GeminiTextEvaluator:
         b64 = base64.b64encode(image_bytes).decode("utf-8")
         mime = "image/jpeg" if image_bytes[:2] == b"\xff\xd8" else "image/png"
         instruction = (
-            "이 4컷 만화 페이지 이미지에서 상단 메인 제목, 부제 띠, 그리고 위 컷과 아래 컷 순서대로 "
-            "각 컷의 소제목(heading)·말풍선(speech)·하단 캡션(caption)을 오타·중복 글자까지 고치지 말고 그대로 JSON 으로 읽어 주세요."
+            "이 4컷 만화 페이지 이미지에서 상단 메인 제목, 부제 띠, 위·아래 컷의 소제목(heading)·말풍선(speech)·하단 캡션(caption)을 "
+            "오타·중복 글자까지 고치지 말고 그대로 읽고, 그 외 그림 안에 적힌 모든 글자는 extra_texts 에, "
+            "실제 기업/앱의 공식 로고·앱 아이콘 모양이 보이면 real_logos_detected 에 빠짐없이 JSON 으로 적어 주세요."
         )
         last_exc = None
         for attempt in range(1, 4):
@@ -770,7 +771,6 @@ def generate_it_comic_cards(
             watermark_logo_path=watermark_logo_path,
             x_logo_path=x_logo_path,
             threads_logo_path=threads_logo_path,
-            fact_caption=script.get("fact_footer") if page_num == 2 else None,
         )
         out_path = os.path.join(out_dir, fname)
         final_img.save(out_path, format="JPEG", quality=92, optimize=True)

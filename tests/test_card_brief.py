@@ -424,12 +424,11 @@ class ComicPipelineTests(unittest.TestCase):
             "main_title": "구글, 멀티모델 업무용 AI 출시",
             "subtitle": "클로드·오픈AI까지 한 곳에서 쓰는 AI 동료",
             "panels": [
-                {"panel_no": 1, "heading": "1. 새 업무용 AI 등장", "scene": "어흥이가 안경을 고쳐 쓰며 설명한다.", "speech": "구글이 새 AI를 냈어!", "caption": "웹·모바일 업무용 에이전트 출시"},
-                {"panel_no": 2, "heading": "2. 타사 모델도 연동", "scene": "이름 배지가 달린 아이콘이 연결된다.", "speech": "다른 AI도 같이 써!", "caption": "클로드와 오픈AI 모델 함께 지원"},
-                {"panel_no": 3, "heading": "3. 기업 업무 통합", "scene": "어흥이와 로봇이 문서를 정리한다.", "speech": "업무가 훨씬 빨라져!", "caption": "전 세계 기업 시장 공략 가속"},
-                {"panel_no": 4, "heading": "4. 앞으로의 변화", "scene": "어흥이가 신문을 들고 마무리한다.", "speech": "AI 동료 시대가 왔어!", "caption": "멀티모델 협업 환경 본격화"},
+                {"panel_no": 1, "heading": "1. 새 업무용 AI 등장", "scene": "어흥이가 안경을 고쳐 쓰며 설명한다.", "badges": ["제미나이"], "speech": "구글이 새 AI를 냈어!", "caption": "웹·모바일 업무용 에이전트 출시"},
+                {"panel_no": 2, "heading": "2. 타사 모델도 연동", "scene": "이름 배지가 달린 아이콘이 연결된다.", "badges": ["슬랙", "지라"], "speech": "다른 AI도 같이 써!", "caption": "클로드와 오픈AI 모델 함께 지원"},
+                {"panel_no": 3, "heading": "3. 기업 업무 통합", "scene": "어흥이와 로봇이 문서를 정리한다.", "badges": [], "speech": "업무가 훨씬 빨라져!", "caption": "전 세계 기업 시장 공략 가속"},
+                {"panel_no": 4, "heading": "4. 앞으로의 변화", "scene": "어흥이가 신문을 들고 마무리한다.", "badges": [], "speech": "AI 동료 시대가 왔어!", "caption": "멀티모델 협업 환경 본격화"},
             ],
-            "fact_footer": "사실 확인: 2026.12.10 보도 · 웹·모바일 출시 · 출처 전자신문",
         }
         card_data = {
             "date": "2026-12-10",
@@ -457,11 +456,14 @@ class ComicPipelineTests(unittest.TestCase):
                     {"corrected": True, "corrections": [{"target": "panel1.speech", "before": "오래전", "after": "오늘", "reason": "날짜 보정"}], "script": script},
                 ]
                 self.ocr_resps = [
-                    # 1페이지: 1차 오타 -> 2차 통과
-                    {"main_title": "구글, 멀티모델 업무용 AI 오타", "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][:2]]},
-                    {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][:2]]},
-                    # 2페이지: 1차 통과
-                    {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][2:]]},
+                    # 1페이지 1차: 실제 슬랙 로고 + '프리뷰' 오삽입 감지 -> 실패 후 재생성
+                    {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][:2]], "extra_texts": ["제미나이", "슬랙", "프리뷰"], "real_logos_detected": ["Slack"]},
+                    # 1페이지 2차: 허용 배지만 있고 로고 없음 -> 통과
+                    {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][:2]], "extra_texts": ["제미나이", "슬랙", "지라"], "real_logos_detected": []},
+                    # 2페이지 1차: '클라우드 아이콘' 오삽입 감지 -> 실패 후 재생성
+                    {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][2:]], "extra_texts": ["클라우드 아이콘"], "real_logos_detected": []},
+                    # 2페이지 2차: 깔끔하게 통과
+                    {"main_title": script["main_title"], "subtitle": script["subtitle"], "panels": [{"heading": p["heading"], "speech": p["speech"], "caption": p["caption"]} for p in script["panels"][2:]], "extra_texts": [], "real_logos_detected": []},
                 ]
 
             def generate_json(self, system, prompt, schema):
@@ -477,15 +479,15 @@ class ComicPipelineTests(unittest.TestCase):
                 card_data, {"results": []}, tmp, img_c, ev, max_regen=2, log=quiet,
             )
             self.assertEqual([os.path.basename(p) for p in paths], ["01.jpg", "02.jpg"])
-            self.assertEqual(len(img_c.calls), 3)  # 1페이지 2회 + 2페이지 1회
-            # 매 호출마다 어흥이 참고 이미지가 전달됐는지 확인
+            self.assertEqual(len(img_c.calls), 4)  # 1페이지 2회 + 2페이지 2회
             self.assertTrue(all(ref is not None and ref[:2] == b"\xff\xd8" for _, ref in img_c.calls))
-            self.assertIn("#0E1A2B", img_c.calls[0][0])
-            self.assertIn("#F28C28", img_c.calls[0][0])
-            self.assertIn("어흥이", img_c.calls[0][0])
+            self.assertIn("Slack", img_c.calls[1][0])
+            self.assertIn("프리뷰", img_c.calls[1][0])
+            self.assertIn("클라우드 아이콘", img_c.calls[3][0])
             self.assertEqual(evals[0]["regenerations"], 1)
             self.assertFalse(evals[0]["needs_review"])
-            self.assertEqual(evals[1]["regenerations"], 0)
+            self.assertEqual(evals[1]["regenerations"], 1)
+            self.assertFalse(evals[1]["needs_review"])
             self.assertTrue(fc_rep["corrected"])
 
 
