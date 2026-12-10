@@ -129,7 +129,8 @@ class CardBriefTests(unittest.TestCase):
         self.assertEqual(len(card["items"]), 3)
         self.assertEqual(len(report), 3)
         first = card["items"][0]
-        self.assertEqual(set(first), {"title", "summary", "source_name", "source_url"})
+        self.assertEqual(set(first), {"title", "summary", "source_name", "source_url", "url"})
+        self.assertEqual(first["url"], first["source_url"])
         self.assertEqual(first["source_name"], "연합뉴스")
         self.assertEqual(first["source_url"], "https://n/1")
         self.assertTrue(llm.calls[0]["use_search"])
@@ -514,6 +515,108 @@ class ComicPipelineTests(unittest.TestCase):
             self.assertEqual(evals[1]["regenerations"], 1)
             self.assertFalse(evals[1]["needs_review"])
             self.assertTrue(fc_rep["corrected"])
+
+    def test_brief_items_include_url_field_for_approval_ui(self):
+        with mock.patch.object(gcb, "hunspell_suspects", return_value=[]):
+            llm = FakeLLM([{"items": GOOD_ITEMS}, fc_pass(GOOD_ITEMS), {"items": GOOD_ITEMS, "corrections": []}])
+            card = gcb.generate_card_brief(RAW, "2026-12-10", llm, log=quiet)
+            for it in card["items"]:
+                self.assertIn("url", it)
+                self.assertEqual(it["url"], it["source_url"])
+                self.assertTrue(it["url"].startswith("https://"))
+
+    def test_numeric_check_catches_ungrounded_and_meaning_mismatch_nvidia_case(self):
+        brief_items = [
+            {
+                "title": "엔비디아 대만 본사 고객 비중 26%",
+                "summary": "엔비디아 연례 보고서에서 대만 본사 고객사 비중이 26%로 집계됐다.\n제품 출하지가 아니라 고객사 본사 소재지 기준 수치다.",
+                "source_name": "로이터",
+                "url": "https://reuters.com/nvda",
+            }
+        ]
+        fc_data = {
+            "results": [
+                {"source_headline": "Nvidia Taiwan-headquartered customers 26%", "evidence": "대만 본사 고객사 비중 26%"}
+            ]
+        }
+
+        # 1) 엔비디아 사례: 숫자는 26%로 같지만 말풍선('대만 고객 매출 26%')과 하단('대만 본사 고객사 비중 26%')의 뜻이 다름
+        ocr_nvidia = {
+            "main_title": "엔비디아 대만 비중",
+            "subtitle": "고객사 본사 기준",
+            "panels": [
+                {"heading": "1. 매출 비중", "speech": "대만 고객 매출 26%래!", "caption": "대만 본사 고객사 비중 26%"},
+                {"heading": "2. 해석 주의", "speech": "출하지와 달라!", "caption": "본사 소재지 기준 집계"},
+            ],
+            "extra_texts": [],
+            "real_logos_detected": [],
+        }
+
+        class FakeSemanticNumericEval:
+            def check_numeric_consistency(self, ocr_text, reference_text):
+                self.last_ocr = ocr_text
+                self.last_ref = reference_text
+                return {
+                    "passed": False,
+                    "issues": [
+                        {
+                            "ocr_claim": "대만 고객 매출 26%",
+                            "source_fact": "대만 본사 고객사 비중 26%",
+                            "reason": "말풍선이 '대만 고객 매출 26%'로 표기해 원문('대만 본사 고객사 비중 26%')과 뜻이 다릅니다",
+                        }
+                    ],
+                }
+
+        sem_eval = FakeSemanticNumericEval()
+        diffs = gci.check_card_numbers_against_brief(
+            ocr_nvidia, "comic_page_1", brief_items, factcheck_data=fc_data, date_str="2026-12-10", evaluator=sem_eval
+        )
+        self.assertEqual(len(diffs), 1)
+        self.assertTrue(diffs[0].startswith("숫자:"))
+        self.assertIn("대만 고객 매출 26%", diffs[0])
+        self.assertIn("대만 본사 고객사 비중 26%", diffs[0])
+
+        # 2) 원문 근거가 없는 숫자(42%)는 LLM 없이도 결정적으로 탐지
+        ocr_ungrounded = {"title": "엔비디아 실적", "body": "매출이 42% 급증했다고 발표했다."}
+        u_diffs = gci.check_card_numbers_against_brief(
+            ocr_ungrounded, "news", brief_items, factcheck_data=fc_data, date_str="2026-12-10", evaluator=None
+        )
+        self.assertTrue(any(d.startswith("숫자:") and "42%" in d for d in u_diffs), u_diffs)
+
+        # 3) generate_cards 통합: 숫자/의미 불일치 시 factcheck.json 에 needs_review: true + final_diffs: ['숫자: ...'] 기록
+        card_data = {"date": "2026-12-10", "track": "world", "cover_line": "엔비디아 대만 비중", "items": brief_items}
+
+        class NumericMismatchCardEval:
+            def __init__(self):
+                self.seq = [
+                    {"header": "세계 정세 브리핑", "title": "엔비디아 대만 비중", "body": ""},
+                    {"header": "세계 정세 브리핑", "title": "엔비디아 대만 비중", "body": ""},
+                    {"header": "세계 정세 브리핑", "title": brief_items[0]["title"], "body": brief_items[0]["summary"]},
+                    {"header": "세계 정세 브리핑", "title": brief_items[0]["title"], "body": brief_items[0]["summary"]},
+                ]
+
+            def read_card_text(self, image_bytes, kind):
+                return self.seq.pop(0)
+
+            def check_numeric_consistency(self, ocr_text, reference_text):
+                return {
+                    "passed": False,
+                    "issues": [{"ocr_claim": "대만 고객 매출 26%", "source_fact": "대만 본사 고객사 비중 26%", "reason": "의미 불일치"}],
+                }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            _, evs = gci.generate_cards(
+                card_data, tmp, FakeImageClient(), evaluator=NumericMismatchCardEval(),
+                max_cards=2, max_regen=0, factcheck_data=fc_data, log=quiet,
+            )
+            fc_path = os.path.join(tmp, "factcheck.json")
+            gci.record_eval_to_factcheck(fc_path, "2026-12-10", "world", evs)
+            with open(fc_path, encoding="utf-8") as f:
+                saved_fc = json.load(f)
+            news_card = saved_fc["image_text_eval"]["cards"][1]
+            self.assertTrue(news_card["needs_review"])
+            self.assertTrue(any(d.startswith("숫자:") for d in news_card["final_diffs"]))
+            self.assertIn("02.jpg", saved_fc["image_text_eval"]["needs_review_files"])
 
 
 if __name__ == "__main__":
