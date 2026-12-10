@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-10",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C1",
+      "headline": "구글, 기업용 AI 에이전트 정식 출시…오픈AI·앤트로픽 모델도 지원",
+      "verdict": "verified",
+      "checks": [
+        "구글 클라우드가 현지시간 2026년 12월 9일 전 세계 기업 고객 대상으로 웹·모바일 환경에서 제미나이 에이전트를 공식 출시함",
+        "제미나이 4 외에도 앤트로픽 클로드 오퍼스 5.5·소네트 5.5 지원 및 다음 주 오픈AI 모델 프리뷰 지원 예정임이 확인됨"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C9",
+      "headline": "Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes",
+      "verdict": "verified",
+      "checks": [
+        "엔비디아가 12월 9일(현지시간) SEC 공시 및 지연 제출된 10-Q 분기 보고서를 통해 젠슨 황 CEO 기본 연봉을 1달러로 삭감했다고 밝힘",
+        "메가스피드의 대중국 칩 밀반입 의혹 관련 미·싱가포르 당국 수사, 주주 소송, 내부통제 취약점 등 법적·경영 리스크가 공시에 상세히 담김"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C15",
+      "headline": "European Commission Designates Amazon and Microsoft as Gatekeepers for AWS and Azure",
+      "verdict": "corrected",
+      "checks": [
+        "EU 집행위원회가 2026년 12월 8일(현지시간) 디지털시장법(DMA)상 클라우드 컴퓨팅 서비스 분야 최초 게이트키퍼로 아마존(AWS)과 마이크로소프트(애저)를 지정함",
+        "두 기업에 6개월 내 DMA 의무 이행 시한을 부여하고 클라우드 전환 장벽 및 종속성 완화를 목표로 제시함"
+      ],
+      "issues": [
+        "초안 1줄의 '디지털시장법 게이트키퍼로 처음 지정했다'는 표현은 아마존·MS나 DMA 전체의 첫 지정으로 오인될 수 있어 '클라우드 첫 디지털시장법 게이트키퍼'로 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C22",
+      "headline": "에이티넘인베스트먼트, 국내 VC 최초 1조원 벤처펀드 결성…기업 성장 전 과정에 투자한다",
+      "verdict": "verified",
+      "checks": [
+        "에이티넘인베스트먼트가 2026년 12월 10일 한국산업은행·국민연금·IBK기업은행 등의 출자로 1조원 규모 '에이티넘성장투자조합2026' 결성을 완료함",
+        "국내 VC 단일 벤처펀드 사상 최대 규모이며 AI·딥테크 등을 중심으로 그로스 펀드 전략 투자를 집행할 계획임"
+      ],
+      "issues": []
+    }
+  ]
+}
