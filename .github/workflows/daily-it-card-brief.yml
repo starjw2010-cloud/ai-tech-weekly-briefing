@@ -3,8 +3,6 @@ name: Daily IT & AI Card Brief [it] (06:00 KST)
 # 카드뉴스 'it' 트랙: 매일 06:00 KST IT·AI 뉴스 일간 수집 → Gemini 카드 문구 → 드라이브 02_Card_Brief/it/YYYY-MM-DD.json
 # 수요일 10:00 KST 주간 브리핑(weekly-ai-briefing.yml)과는 별개로 돌며, 주간 산출물은 건드리지 않습니다.
 on:
-  push:
-    branches: [feat/daily-0600-it-card-brief]
   schedule:
     # GitHub cron 은 정각에 몰려 지연·누락이 잦아 정각을 피한 기본 슬롯 + 백업 슬롯을 둡니다.
     # 이미 오늘 카드가 드라이브에 있으면 백업 슬롯은 바로 종료합니다.
@@ -63,9 +61,6 @@ jobs:
             EXISTS=error
             echo "drive=fail" >> "$GITHUB_OUTPUT"
             echo "::warning::드라이브 확인 실패(비밀값 미설정 등). 중복 방지 없이 계속 진행합니다."
-          fi
-          if [ "${{ github.event_name }}" = "push" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"; echo "temp push test → 실행"; exit 0
           fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"; echo "force=true → 실행"; exit 0
