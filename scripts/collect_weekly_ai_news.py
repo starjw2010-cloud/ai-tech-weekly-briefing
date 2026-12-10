@@ -13,7 +13,13 @@
   2) briefings/YYYY-MM-DD_AI_Weekly_Briefing.md
   3) briefings/YYYY-MM-DD_Slack_Post.txt (Slack 수동 복붙용 3줄 요약 + 4대 헤드라인)
   4) /tmp/latest_ai_issue_body.md (GitHub Issue 알림 본문)
+
+일간 모드 (--mode daily, 매일 06:00 KST 카드뉴스 'it' 트랙용):
+- 같은 4대 영역·단신 8선 쿼리를 최근 1일(when:1d → 2d → 3d) 범위로 수집
+- 글로벌 테크 RSS 는 최근 48시간 기사만, 주간 전용 pinned_topics 는 제외
+- 산출물: raw_cache/daily/YYYY-MM-DD_AI_Daily_Cache.json 만 저장 (주간 리포트·Slack·Issue 파일은 만들지 않음)
 """
+import argparse
 import datetime
 import html
 import json
@@ -100,6 +106,10 @@ GLOBAL_TECH_FEEDS = [
     ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
 ]
 
+# 검색 기간 (mode 에 따라 main() 에서 바꿈). 앞에서부터 시도하고 결과가 없으면 다음 범위로 넓힘
+SEARCH_WINDOWS = [" when:7d", " when:14d", ""]
+FEED_MAX_AGE_HOURS = None  # 일간 모드에서 48
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 }
@@ -116,7 +126,7 @@ def clean_html(raw_text: str) -> str:
 
 def fetch_google_news_rss(base_query: str, lang: str = "ko", max_items: int = 5):
     hl, gl, ceid = ("ko", "KR", "KR:ko") if lang == "ko" else ("en-US", "US", "US:en")
-    for suffix in [" when:7d", " when:14d", ""]:
+    for suffix in SEARCH_WINDOWS:
         query = base_query + suffix
         encoded = urllib.parse.quote(query)
         url = f"https://news.google.com/rss/search?q={encoded}&hl={hl}&gl={gl}&ceid={ceid}"
@@ -185,20 +195,31 @@ def fetch_global_tech_feeds(max_per_feed: int = 4):
 
             count = 0
             for el in entries:
+                pub_dt = None
                 if is_atom:
                     ns = {"atom": "http://www.w3.org/2005/Atom"}
                     title = clean_html(el.findtext("atom:title", "", ns))
                     link_el = el.find("atom:link", ns)
                     link = link_el.attrib.get("href", "") if link_el is not None else ""
-                    pub = el.findtext("atom:updated", "", ns)[:10]
+                    updated = el.findtext("atom:updated", "", ns)
+                    pub = updated[:10]
+                    try:
+                        pub_dt = datetime.datetime.fromisoformat(updated.replace("Z", "+00:00"))
+                    except ValueError:
+                        pub_dt = None
                 else:
                     title = clean_html(el.findtext("title") or "")
                     link = el.findtext("link") or ""
                     pub_raw = el.findtext("pubDate") or ""
                     try:
-                        pub = parsedate_to_datetime(pub_raw).astimezone(KST).strftime("%m/%d %H:%M")
+                        pub_dt = parsedate_to_datetime(pub_raw)
+                        pub = pub_dt.astimezone(KST).strftime("%m/%d %H:%M")
                     except Exception:
                         pub = pub_raw[:16]
+
+                if FEED_MAX_AGE_HOURS and pub_dt is not None and pub_dt.tzinfo is not None:
+                    if NOW_KST - pub_dt > datetime.timedelta(hours=FEED_MAX_AGE_HOURS):
+                        continue
 
                 if title and link:
                     collected.append(
@@ -242,9 +263,9 @@ def load_pinned_topics():
     return active
 
 
-def collect_all():
+def collect_all(daily: bool = False):
     seen_titles = set()
-    pinned_topics = load_pinned_topics()
+    pinned_topics = [] if daily else load_pinned_topics()
     deep_dive_results = []
     for d in DEEP_DIVE_DOMAINS:
         kr_items = fetch_google_news_rss(d["kr_query"], lang="ko", max_items=5)
@@ -405,7 +426,34 @@ def render_markdown(data: dict, slack_text: str) -> str:
     return "\n".join(lines)
 
 
+def main_daily():
+    """일간 모드: 카드뉴스 'it' 트랙용 원문 캐시만 저장합니다."""
+    global SEARCH_WINDOWS, FEED_MAX_AGE_HOURS
+    SEARCH_WINDOWS = [" when:1d", " when:2d", " when:3d"]
+    FEED_MAX_AGE_HOURS = 48
+    out_dir = os.path.join("raw_cache", "daily")
+    os.makedirs(out_dir, exist_ok=True)
+    data = collect_all(daily=True)
+    data["mode"] = "daily"
+    data.pop("week_range", None)
+    raw_path = os.path.join(out_dir, f"{TODAY_STR}_AI_Daily_Cache.json")
+    with open(raw_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    n = sum(len(d["articles"]) for d in data["deep_dives"]) + sum(1 for r in data["quick_radar"] if r.get("article")) + len(data["global_tech_feeds"])
+    print(f"[OK] Saved {raw_path} ({n} articles)")
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        with open(gh_out, "a", encoding="utf-8") as f:
+            f.write(f"raw_path={raw_path}\n")
+
+
 def main():
+    ap = argparse.ArgumentParser(description="IT·AI 뉴스 수집기 (주간/일간)")
+    ap.add_argument("--mode", choices=("weekly", "daily"), default="weekly")
+    if ap.parse_args().mode == "daily":
+        main_daily()
+        return
+
     os.makedirs("raw_cache", exist_ok=True)
     os.makedirs("briefings", exist_ok=True)
 

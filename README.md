@@ -24,6 +24,35 @@
    - `briefings/YYYY-MM-DD_Slack_Post.txt`
 3. **GitHub Issue 자동 발행 → 이메일 알림 발송**
    - 매주 수요일 오전 10시 새 Issue(`🤖 [주간 IT·AI 브리핑] YYYY.MM.DD 4대 핵심 이슈 & 주요 단신 8선`)가 생성됩니다.
+4. **아카이브** → `briefing-history` 브랜치에 날짜별 누적 커밋 (예전 `briefing-archive` 는 매번 force push 로 덮어써져 과거 기록이 사라졌기 때문에 교체)
+
+---
+
+## 🃏 매일 06:00 KST 카드뉴스 'it' 트랙 (`.github/workflows/daily-it-card-brief.yml`)
+주간 브리핑과 별개로 매일 돕니다 (06:04 기본 + 06:34 · 07:09 · 09:09 백업, 오늘 카드가 이미 있으면 백업은 즉시 종료).
+1. `python3 scripts/collect_weekly_ai_news.py --mode daily` → 같은 4대 영역·단신 8선 쿼리를 최근 1일 범위로 수집, 글로벌 테크 RSS 는 48시간 이내만
+   → `raw_cache/daily/YYYY-MM-DD_AI_Daily_Cache.json` (주간 산출물·Issue 는 만들지 않음)
+2. `scripts/generate_card_brief.py --track it` → Gemini가 3~4건을 직접 요약, `hunspell-ko` + Gemini 교열로 맞춤법 검사, 길이·베끼기·중복 검증
+3. `scripts/drive_client.py --track it upload` → 구글 드라이브 **`Worldwide News/02_Card_Brief/it/YYYY-MM-DD.json`**
+   (세계 정세 트랙 `02_Card_Brief/world/` 와 같은 부모 폴더. 다음 단계 OpenAI 파이프라인이 두 폴더를 읽어 카드 이미지·X 게시)
+
+출력 형식은 `worldwide-morning-briefing` 의 world 트랙과 동일하며 `track` 값만 다릅니다.
+```json
+{"date": "2026-12-10", "track": "it", "items": [{"title": "≤20자", "summary": "1줄(≤40자)\n2줄(≤40자)", "source_name": "…", "source_url": "https://…"}]}
+```
+> `generate_card_brief.py`, `drive_client.py`, `archive_to_history.sh`, `restore_archive_history.sh` 는 두 저장소에 같은 파일로 들어 있습니다. 한쪽을 고치면 다른 쪽도 맞춰 주세요.
+
+### 🔐 필요한 비밀값 / 변수 (Settings → Secrets and variables → Actions)
+| 종류 | 이름 | 내용 |
+| :---: | :--- | :--- |
+| Secret | `GEMINI_API_KEY` | Gemini API 키 |
+| Secret | `GDRIVE_OAUTH_CLIENT_ID` | Google Cloud OAuth 클라이언트 ID (데스크톱 앱) |
+| Secret | `GDRIVE_OAUTH_CLIENT_SECRET` | 위 클라이언트 secret |
+| Secret | `GDRIVE_OAUTH_REFRESH_TOKEN` | Worldwide News 폴더 소유 계정의 refresh token (scope `https://www.googleapis.com/auth/drive`, 동의 화면 *In production*) |
+| Variable (선택) | `DRIVE_CARD_FOLDER_ID` | `02_Card_Brief` 폴더 ID (비우면 Worldwide News 아래에서 찾거나 생성) |
+| Variable (선택) | `GEMINI_MODEL` | 기본 `gemini-4-hydrogen` |
+
+테스트: `python3 -m unittest discover -s tests -v` (네트워크·API 키 불필요)
 
 ---
 
