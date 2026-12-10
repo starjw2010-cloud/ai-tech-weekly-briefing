@@ -1,29 +1,29 @@
 {
   "date": "2026-12-10",
   "track": "it",
-  "cover_line": "AI 에이전트 확산과 빅테크 규제·보안",
+  "cover_line": "에이전트 확산 속 커진 규제와 보안 경계",
   "items": [
     {
-      "title": "구글, 제미나이 업무 에이전트 확대",
-      "summary": "구글이 제미나이 기업 에이전트를 글로벌 출시하고 타사 모델도 열었다.\n외부 업무 도구와 복수 모델을 묶어 기업용 AI 생태계 확장에 나섰다.",
+      "title": "구글 업무용 에이전트 글로벌 확대",
+      "summary": "구글이 제미나이 에이전트를 세계 기업에 배포해 경쟁 모델 연동도 열었다.\n클로드에 이어 다음 주 오픈AI 모델 프리뷰도 지원 예정이다.",
       "source_name": "전자신문",
       "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSM2ZXMl9sTHRTZ09ycjkyOHBqS2tDSUpJZVhWcWk0cEhUZ0QyNU5GZkFMNUxxbmdtRFB2eTJHdWpVd19ra1ZNQkpwcVQ5dw?oc=5"
     },
     {
-      "title": "엔비디아 법적 위기·황 연봉 1달러",
-      "summary": "엔비디아는 황 급여 1달러 삭감과 대만 수출 규제 벌금 위험을 공시했다.\n중국 칩 밀반출 수사와 내부 통제 결함 탓에 경영 불확실성이 커졌다.",
-      "source_name": "Reuters",
-      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUDZCY2lJcjQ2ckh0RWRMaS1LZU1xSG5lX2JwQjk4VE1XWjk3WFNkNFREc2VTWHlrOXNNOW4zS3lMdG1IQmtTcEQtUTllX09CZHZLaHZJdHV4YlpaaHpSWHN6ZnBWd1VhZFloS25EVy1YVThfS09FbDFiMEJsSjU1bDFlRkhCUGZrSk5lZkRUZk5xeUFsVFhQRWNwcVo3bGJjWGM3emhlU0N0N3ktQlVnS0FXSWo5OFluMi1sc2EycUI?oc=5"
+      "title": "엔비디아 대만 선적 벌금 경고",
+      "summary": "엔비디아가 대만 칩 선적의 수출 규정 점검과 벌금 가능성을 공시했다.\n중국 우회 유입 의혹과 의회 조사가 맞물려 수출 통제 압박이 커졌다.",
+      "source_name": "The Washington Post",
+      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNlVoNy1hbVdZU2NELTRhTG4zeGFVSGdWeUdhWEtOVi1OdHRtZXlfSWV0S3VKN3puSVJjQ293MVBjRldoYzYwQVZVRkNzcUNlazkxdnh6RWtwcy1yQmJRbkcxTG56TV9LbEdwX3Z6OHEzZXVfREhnRTc5U0dST0h1b3hiX1JJX2NnV2NQMl9RZmZTN0NNb1BBblJRdWlabGhRdHhELTh3b0MyOVY1Y2VjVmxIZk84b2lNSXZzX3l3?oc=5"
     },
     {
       "title": "EU, AWS·애저 게이트키퍼 지정",
-      "summary": "EU가 디지털시장법 첫 클라우드 게이트키퍼로 AWS·애저를 지정했다.\n양사는 6개월 내 클라우드 종속을 줄이는 DMA 의무를 이행해야 한다.",
+      "summary": "EU가 AWS와 애저를 디지털시장법 클라우드 게이트키퍼로 첫 지정했다.\n6개월 내 의무 준수가 요구돼 클라우드 전환 장벽 완화가 기대된다.",
       "source_name": "HPCwire",
       "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTE53WU9LTnJQRS1NQUQzajNuTTRzT19PR2Zwc0djVFo1R1FPNWdQVEFEVzY2SXBwTXdJZVNsbkhESzUtNlVqNHIxbnp1Q0YydjU3RFFOc1BNalZZR3B4bW43ZVBNenVuaW5XcmtYVTY4NXA3RHF3enFKUVQxMzUyRG84NF93WEd2dzNwRkYya3ZETlREVktuc1pyTV9tTkROWXlEZmRHUmlOTE8yOGFQZW5LQ3QzV3FpTWtpb1RUYVJPZUVGOEJac3FxU2tSM0E?oc=5"
     },
     {
-      "title": "클로드 암호 해독 금지한 앤트로픽",
-      "summary": "앤트로픽이 최신 클로드의 암호 해독과 관련 수학 풀이를 차단했다.\n보안 전문가까지 예외 없이 막으며 AI발 암호 공격 방어에 나섰다.",
+      "title": "앤트로픽, 클로드 암호 공격 차단",
+      "summary": "앤트로픽이 표준 암호를 깨는 기법 개발에 클로드 활용을 전면 금지했다.\nAI가 암호 약점을 찾은 뒤 차세대 양자내성암호 전환이 빨라졌다.",
       "source_name": "헬로티",
       "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16aWNodkxfUUVlbFE1RkJ5MEtpbWR3ZzNYaHdZWnJUM2V4REhteU9XNjRHNjExc0JtLXJqLUM4WFE4MWtSeUpqOTFWdXBZaWRtWTFPS0ktbm9qMXlYdFNV?oc=5"
     }

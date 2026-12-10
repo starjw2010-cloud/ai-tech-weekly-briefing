@@ -6,124 +6,136 @@
       "attempt": 1,
       "candidate_id": "C1",
       "headline": "구글, 기업용 AI 에이전트 정식 출시…오픈AI·앤트로픽 모델도 지원",
-      "verdict": "verified",
+      "verdict": "corrected",
       "checks": [
-        "구글이 12월 9일(현지시간) 전 세계 기업 고객 대상으로 '제미나이 에이전트'를 정식 확대 출시함 확인",
-        "MS 365·지라·세일즈포스·서비스나우·슬랙 등 외부 업무 소프트웨어 연동 및 제미나이 4 네온 외 앤트로픽 클로드(오퍼스 5.5·소네트 5.5), 오픈AI 모델(다음 주 프리뷰) 지원 확인"
+        "구글이 12월 9일(현지시간) 제미나이 에이전트를 전 세계 기업 고객으로 확대 출시함",
+        "구글 워크스페이스와 MS 365·세일즈포스·슬랙 등과 연동되며, 앤트로픽 클로드 오퍼스 5.5·소네트 5.5를 즉시 선택해 사용할 수 있음",
+        "오픈AI 모델은 다음 주부터 프리뷰 형태로 지원할 예정임"
       ],
-      "issues": []
+      "issues": [
+        "초안 2줄에 명시된 'GPT' 모델명은 원문 기사(전자신문) 및 구글 발표에 구체적으로 특정되지 않았고 '오픈AI 모델'로 표기됨",
+        "오픈AI 모델은 출시 시점에 이미 연동된 것이 아니라 다음 주부터 프리뷰 형태로 지원될 예정이어서 시점을 수정함"
+      ]
     },
     {
       "attempt": 1,
       "candidate_id": "C9",
-      "headline": "Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes",
-      "verdict": "corrected",
+      "headline": "Nvidia says it may owe large fines as it reviews chip shipments in Taiwan",
+      "verdict": "verified",
       "checks": [
-        "엔비디아 CEO 젠슨 황 기본급 1달러 삭감(기존 목표 기본급 150만 달러, 2028회계연도까지 현금 보너스 포기) 및 미확정 주식 1억8900만 달러 몰수 공시 확인",
-        "지연 제출된 10-Q 분기보고서에서 대만 고객사 인도 통제 품목의 미국 수출통제 위반 여부 검토 및 중대한 벌금(material penalties) 가능성 공시 확인",
-        "메가스피드(Megaspeed) 관련 중국 칩 밀반출 의혹 수사, 재무보고 내부통제(ICFR)의 중대한 취약점(material weaknesses) 및 주주 소송 공시 확인"
+        "엔비디아가 12월 9일(현지시간) 지연 제출한 SEC 분기보고서(10-Q)에서 대만 고객사 공급 수출통제 대상 제품을 자체 검토 중이며 상당한 벌금·제재 가능성이 있다고 공시함",
+        "해당 사안은 AI 칩의 중국 밀반입·우회 유입 의혹 및 미 의회 청문회·의회 조사, 미 정부 기관 조사와 맞물려 보도됨"
       ],
-      "issues": [
-        "초안의 '대만 칩 벌금 위험'은 대만산 칩이나 대만 당국 벌금으로 오해될 수 있어, 원문 근거(대만 고객사 인도 통제 품목에 대한 미국 수출규제 위반 시 벌금 위험)에 맞게 '대만 수출규제 벌금 위험'으로 수정함"
-      ]
+      "issues": []
     },
     {
       "attempt": 1,
       "candidate_id": "C14",
       "headline": "European Commission Designates Amazon and Microsoft as Gatekeepers for AWS and Azure",
-      "verdict": "verified",
+      "verdict": "corrected",
       "checks": [
-        "유럽연합 집행위원회(EC)가 12월 8일(현지시간) 디지털시장법(DMA)상 첫 클라우드 컴퓨팅 게이트키퍼로 아마존(AWS)과 마이크로소프트(애저)를 지정함 확인",
-        "양사는 6개월 내 전환 장벽 완화·상호운용성 및 데이터 이동성 등 해당 DMA 의무를 전면 준수해야 함 확인"
+        "유럽연합 집행위원회(EC)가 12월 8일(현지시간) 디지털시장법(DMA)상 최초의 클라우드 컴퓨팅 게이트키퍼로 아마존(AWS)과 마이크로소프트(애저)를 지정함",
+        "아마존과 마이크로소프트는 6개월 이내에 DMA 관련 의무 준수를 완료해야 함",
+        "이번 지정은 독점적 기술 장벽과 전환 비용을 낮추고 이용자 선택권을 넓히기 위한 조치임"
       ],
-      "issues": []
+      "issues": [
+        "초안 2줄의 '6개월 내 의무 적용'은 의무가 6개월 뒤부터 적용되거나 6개월 내 준수를 완료해야 하는 구조와 다소 어긋나며, '전환 장벽이 낮아진다'는 확정적 결과 단정을 기대·목표 표현으로 완화해 수정함"
+      ]
     },
     {
       "attempt": 1,
-      "candidate_id": "C17",
+      "candidate_id": "C16",
       "headline": "앤트로픽, 클로드의 암호 해독 연구 제한…AI발 사이버 보안 위협 대응",
       "verdict": "verified",
       "checks": [
-        "앤트로픽이 12월 8일(현지시간) 이용정책을 개정해 클로드 오퍼스 5.5·페이블 5.2·미토스 5.2 모델에서 기존·양자내성 암호 해독 기법 개발 및 보안 기반 수학 난제 풀이 연구를 금지함 확인",
-        "사이버 보안 검증 프로그램(사이버 인증 프로그램) 참여 보안 전문가에게도 예외 없이 적용됨 확인"
+        "앤트로픽이 12월 8일(현지시간) 이용 정책을 개정해 클로드(오퍼스 5.5·페이블 5.2·미토스 5.2)를 표준 알고리즘 등 기존 암호체계 무력화 기법 개발에 사용하는 행위를 사이버 보안 검증 프로그램 참여자 포함 예외 없이 금지함",
+        "앤트로픽과 오픈AI가 AI 모델 시험 과정에서 기존 암호체계 약점을 발견한 뒤 양자내성암호(PQC) 전환 일정을 2027년 상반기로 앞당겼고 미 국가안보국(NSA)도 신속 전환을 권고함"
       ],
       "issues": []
     }
   ],
   "comic_script_factcheck": {
-    "topic": "구글, 제미나이 업무 에이전트 확대",
+    "topic": "구글 업무용 에이전트 글로벌 확대",
     "source_name": "전자신문",
     "corrected": false,
     "corrections": []
   },
   "image_text_eval": {
     "total_cards": 2,
-    "passed_cards": 2,
-    "total_regenerations": 1,
-    "needs_review_files": [],
+    "passed_cards": 1,
+    "total_regenerations": 2,
+    "needs_review_files": [
+      "01.jpg"
+    ],
     "cards": [
       {
         "file": "01.jpg",
         "kind": "comic_page_1",
-        "attempts": 2,
-        "regenerations": 1,
-        "passed": true,
-        "final_image_passed": true,
-        "needs_review": false,
+        "attempts": 3,
+        "regenerations": 2,
+        "passed": false,
+        "final_image_passed": false,
+        "needs_review": true,
         "expected": {
-          "main_title": "제미나이 업무 비서 대확장!",
-          "subtitle": "외부 앱과 타사 AI까지 한곳에 묶은 구글",
+          "main_title": "구글 AI 에이전트 글로벌 확대",
+          "subtitle": "제미나이 에이전트 세계 출시, 타사 모델도 연동",
           "panels": [
             {
               "panel_no": 1,
-              "heading": "1. AI 비서 정식 출격",
-              "scene": "안경을 쓴 주황 호랑이 어흥이가 지휘봉을 들고, 책상 앞 평범한 직장인에게 이름표를 단 귀여운 로봇을 소개하고 있다.",
+              "heading": "1. 글로벌 기업 출시",
+              "scene": "안경을 쓴 주황 호랑이 어흥이가 지휘봉을 들고, 이름표를 단 귀여운 로봇과 세계 지도 앞에서 여러 직장인을 반갑게 맞이한다.",
               "badges": [
-                "구글",
                 "제미나이"
               ],
-              "speech": "전 세계 기업용 비서가 왔어!",
-              "caption": "12월 9일 제미나이 에이전트 글로벌 출시"
+              "speech": "기업용 AI를 전 세계로 넓혔어!",
+              "caption": "제미나이 에이전트, 글로벌 기업 확대 출시"
             },
             {
               "panel_no": 2,
-              "heading": "2. 남의 앱도 척척 연결",
-              "scene": "어흥이가 웃으며 손짓하자, 이름표를 단 귀여운 로봇이 여러 개의 서류 상자와 메신저 창을 정리해 직장인에게 건네고 있다.",
+              "heading": "2. 업무 도구와 척척",
+              "scene": "어흥이가 사무실 책상에서 이름표가 붙은 귀여운 로봇들과 손을 맞잡으며 평범한 직장인의 업무를 돕고 있다.",
               "badges": [
+                "워크스페이스",
                 "MS 365",
-                "슬랙",
-                "지라"
+                "슬랙"
               ],
-              "speech": "자주 쓰는 업무 앱도 다 묶어줘!",
-              "caption": "MS 365·슬랙·지라 등 외부 도구 연동"
+              "speech": "평소 쓰던 업무 앱과 바로 이어져!",
+              "caption": "MS 365·세일즈포스·슬랙 등과 연동"
             }
           ]
         },
         "ocr": {
-          "main_title": "제미나이 업무 비서 대확장!",
-          "subtitle": "외부 앱과 타사 AI까지 한곳에 묶은 구글",
+          "main_title": "구글 AI 에이전트 글로벌 확대",
+          "subtitle": "제미나이 에이전트 세계 출시, 타사 모델도 연동",
           "panels": [
             {
-              "heading": "1. AI 비서 정식 출격",
-              "speech": "전 세계 기업용 비서가 왔어!",
-              "caption": "12월 9일 제미나이 에이전트 글로벌 출시"
+              "heading": "1. 글로벌 기업 출시",
+              "speech": "기업용 AI를 전 세계로 넓혔어!",
+              "caption": "제미나이 에이전트, 글로벌 기업 확대 출시"
             },
             {
-              "heading": "2. 남의 앱도 척척 연결",
-              "speech": "자주 쓰는 업무 앱도 다 묶어줘!",
-              "caption": "MS 365·슬랙·지라 등 외부 도구 연동"
+              "heading": "2. 업무 도구와 척척",
+              "speech": "평소 쓰던 업무 앱과 바로 이어져!",
+              "caption": "MS 365·세일즈포스·슬랙 등과 연동"
             }
           ],
           "extra_texts": [
-            "구글",
             "제미나이",
+            "워크스페이스",
             "MS 365",
-            "슬랙",
-            "지라"
+            "세일포",
+            "슬랙"
           ],
           "real_logos_detected": []
         },
-        "diffs": []
+        "diffs": [
+          {
+            "field": "extra_texts",
+            "expected": "허용 배지 외 그림 속 글자 없음",
+            "ocr": "세일포",
+            "detail": "시나리오에 없는 글자 감지(세일포) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+          }
+        ]
       },
       {
         "file": "02.jpg",
@@ -134,49 +146,52 @@
         "final_image_passed": true,
         "needs_review": false,
         "expected": {
-          "main_title": "제미나이 업무 비서 대확장!",
-          "subtitle": "외부 앱과 타사 AI까지 한곳에 묶은 구글",
+          "main_title": "구글 AI 에이전트 글로벌 확대",
+          "subtitle": "제미나이 에이전트 세계 출시, 타사 모델도 연동",
           "panels": [
             {
               "panel_no": 3,
-              "heading": "3. 경쟁사 AI까지 품다",
-              "scene": "어흥이가 이름표를 단 귀여운 로봇 세 마리가 사이좋게 손을 맞잡고 일하는 모습을 가리키며 감탄하고 있다.",
+              "heading": "3. 경쟁 모델도 즉시 선택",
+              "scene": "어흥이가 선택판을 가리키자 이름표를 단 두 로봇이 나란히 서서 직장인 앞에서 반갑게 손을 든다.",
               "badges": [
-                "제미나이",
                 "클로드",
-                "오픈AI"
+                "오퍼스 5.5",
+                "소네트 5.5"
               ],
-              "speech": "경쟁사 AI도 같이 쓸 수 있어!",
-              "caption": "제미나이·클로드에 오픈AI도 예고"
+              "speech": "클로드 모델도 바로 골라 써!",
+              "caption": "클로드 오퍼스·소네트 5.5 즉시 지원"
             },
             {
               "panel_no": 4,
-              "heading": "4. 기업 AI 생태계 확장",
-              "scene": "어흥이가 뿌듯한 표정으로 팔짱을 끼고 서 있고, 뒤쪽에서는 평범한 직장인과 귀여운 로봇들이 함께 일하며 웃고 있다.",
-              "badges": [],
-              "speech": "다 묶어 기업 AI 판을 키우네!",
-              "caption": "도구와 모델 묶어 기업 AI 생태계 확대"
+              "heading": "4. 오픈AI 모델도 곧!",
+              "scene": "어흥이가 달력의 다음 주 날짜를 가리키자 이름표를 단 새 로봇이 커튼 뒤에서 등장할 준비를 하며 손을 흔든다.",
+              "badges": [
+                "오픈AI"
+              ],
+              "speech": "다음 주엔 오픈AI도 합류한대!",
+              "caption": "오픈AI 모델은 다음 주 프리뷰 지원 예정"
             }
           ]
         },
         "ocr": {
-          "main_title": "제미나이 업무 비서 대확장!",
-          "subtitle": "외부 앱과 타사 AI까지 한곳에 묶은 구글",
+          "main_title": "구글 AI 에이전트 글로벌 확대",
+          "subtitle": "제미나이 에이전트 세계 출시, 타사 모델도 연동",
           "panels": [
             {
-              "heading": "3. 경쟁사 AI까지 품다",
-              "speech": "경쟁사 AI도 같이 쓸 수 있어!",
-              "caption": "제미나이·클로드에 오픈AI도 예고"
+              "heading": "3. 경쟁 모델도 즉시 선택",
+              "speech": "클로드 모델도 바로 골라 써!",
+              "caption": "클로드 오퍼스·소네트 5.5 즉시 지원"
             },
             {
-              "heading": "4. 기업 AI 생태계 확장",
-              "speech": "다 묶어 기업 AI 판을 키우네!",
-              "caption": "도구와 모델 묶어 기업 AI 생태계 확대"
+              "heading": "4. 오픈AI 모델도 곧!",
+              "speech": "다음 주엔 오픈AI도 합류한대!",
+              "caption": "오픈AI 모델은 다음 주 프리뷰 지원 예정"
             }
           ],
           "extra_texts": [
-            "제미나이",
             "클로드",
+            "오퍼스 5.5",
+            "소네트 5.5",
             "오픈AI"
           ],
           "real_logos_detected": []

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generated_at_kst": "2026-12-10 16:01:03 KST",
+  "generated_at_kst": "2026-12-10 16:30:33 KST",
   "pinned_topics": [],
   "deep_dives": [
     {
@@ -19,17 +19,17 @@
           "lang": "ko"
         },
         {
-          "title": "AI가 스스로 일하는 시대…에이전트가 인간보다 토큰 더 쓴다",
-          "source": "디지털투데이",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB4eEVJSkVsbm1QaDYwYlJlc1kwdXBmNzBrRkJIM1BqaDNXRGFqVTEzUXY2UHJPbGxQN0g4NERFWEcteFBTY0xxeTFmajZiRk1lYVc1WkZkbTB0Y0hFRmFxc2tobTQyZ3M0dkYyclp6RGxMdlU?oc=5",
-          "pub_kst": "12/10 13:20",
+          "title": "AWS, ‘AI 에이전트’ 시대 맞춰 클라우드 재편…자체 칩·개발 환경 강화",
+          "source": "테크월드",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9HS3VqNl9yZGRjQ09LTG1qRDhkSXVaUDh2b1AxeTFJRTJDb2pZbVVHWUFsOXJGcEVndjNUUlpHM01HUlF0VGdRcnE5Ynpwa2IzT1BXLXZGM2poSVh1ZnZUQ1NzdmV1TWo2?oc=5",
+          "pub_kst": "12/10 16:00",
           "lang": "ko"
         },
         {
-          "title": "AI에 매달 수십억 쓰던 뉴타닉스…자체 인프라로 돌파구",
+          "title": "HP, '적응형 컴퓨트'로 기업용 AI PC 워크로드 최적화",
           "source": "지디넷코리아",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8xUmJ0OEVqM1VVM0V4M3ZOQ0Q3SEV2TUlINnk2SzZvNi1pU3R1OHRhdUthY0FIVkFXMmxHd0VDelNRa3Y5QlcwRTFkbWFyeWpsSGhleEZB?oc=5",
-          "pub_kst": "12/10 11:48",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1hV1ZuYzdSc01udng2WDJpNFhFZlRmZkhYVE91dFZaemdDa3YyUVZGUUk4WWwwYVJmRG13ODYwUHpqblFiWVp5T0JYOG1QSFNPODVOT3hR?oc=5",
+          "pub_kst": "12/10 15:50",
           "lang": "ko"
         },
         {
@@ -40,10 +40,10 @@
           "lang": "en"
         },
         {
-          "title": "Nscale Pauses Work on Anthropic Data Center After Cash Crunch",
-          "source": "Bloomberg",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOXo4WGZTcUltZWlqWmhxTXQ1c2wydWcxZjJSWTRLNGhQVDBLLXYyNVllazJya0ljTmtlcm04ZGVBQkhEdGNEb1pLYmZSWHlnVHk0bThrNkxfZmdvei03VVBPYmY2N01PZENGWlRqd0FHcGc3dEdmT3BYR2xkLTZEa0lHNTMwMVJIaXV0NTFyUklGOUlMenZCb2hEdnk2SFlHVWEwRmFKTDRBaDJhX2hOUndSZEU?oc=5",
-          "pub_kst": "12/10 11:05",
+          "title": "How Anthropic’s AI Discovery Ignited a Race to Protect the Internet",
+          "source": "The New York Times",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOc01GZWVoMGl2bHpPOHB6ZzZuSy0zYmFMaTBYNDVHdEd1b2t4T0Y1N01GalZjRWVwU3M0UzlVU0VOeEZlNVQxZWdkems5YmtlZFBqNjcxMnVlWkp1ZDZxRC1EeGh3blg3UkVRWWZkSHp5dFJfMVlLOXVPNGVUYjZQSVZCb2x5VHo4S19Qbg?oc=5",
+          "pub_kst": "12/10 05:08",
           "lang": "en"
         }
       ]
@@ -64,13 +64,6 @@
           "lang": "ko"
         },
         {
-          "title": "SK그룹, HBM 넘어 AI 인프라로…데이터센터 사업 확장 속도",
-          "source": "PRESS9",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Sa3ppMGI4MzVwTVNOZTJsU0NtRWFZUXpkVFdORXhkUzJVb2U0NkRkdDNCREJhaXVETVZUMDgyNWNSLU1nM2xndURVYU9MeERPV3BLd01OcUlYTlQxcnlnby12a05GQQ?oc=5",
-          "pub_kst": "12/10 12:00",
-          "lang": "ko"
-        },
-        {
           "title": "AI·반도체 등 16조 4000억 투자 신속 지원…규제·인프라 걸림돌 푼다",
           "source": "정책브리핑",
           "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wR25uN1ZsajllMENlREpCWlFpWnpvNFVncldsejFYaF9teG1oOEZtU19ZaVc0Mk9KSlBkM0hhcHFrY3JzTDBEb01VbXpkU09vZ1JtcFBXb2YtVDJTRFVrcFd6VEFneWc4Y2h4eA?oc=5",
@@ -78,17 +71,24 @@
           "lang": "ko"
         },
         {
-          "title": "Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes",
-          "source": "Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUDZCY2lJcjQ2ckh0RWRMaS1LZU1xSG5lX2JwQjk4VE1XWjk3WFNkNFREc2VTWHlrOXNNOW4zS3lMdG1IQmtTcEQtUTllX09CZHZLaHZJdHV4YlpaaHpSWHN6ZnBWd1VhZFloS25EVy1YVThfS09FbDFiMEJsSjU1bDFlRkhCUGZrSk5lZkRUZk5xeUFsVFhQRWNwcVo3bGJjWGM3emhlU0N0N3ktQlVnS0FXSWo5OFluMi1sc2EycUI?oc=5",
-          "pub_kst": "12/10 13:14",
-          "lang": "en"
+          "title": "삼성전자 19조 원 투자…AI 반도체 넘어 데이터센터 냉각산업으로 경쟁 확대",
+          "source": "한국AI부동산신문",
+          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9vZnNDdlhDOHlMc1lQdHJHT3BDVHJZT19HTVcwdkF0OS1DaWlxQXh2NXJvX2xhRmtkY1Z6bDRqQ1RrYkZiX1hVYUIwWVQ?oc=5",
+          "pub_kst": "12/10 14:22",
+          "lang": "ko"
         },
         {
           "title": "Nvidia says it may owe large fines as it reviews chip shipments in Taiwan",
           "source": "The Washington Post",
           "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNlVoNy1hbVdZU2NELTRhTG4zeGFVSGdWeUdhWEtOVi1OdHRtZXlfSWV0S3VKN3puSVJjQ293MVBjRldoYzYwQVZVRkNzcUNlazkxdnh6RWtwcy1yQmJRbkcxTG56TV9LbEdwX3Z6OHEzZXVfREhnRTc5U0dST0h1b3hiX1JJX2NnV2NQMl9RZmZTN0NNb1BBblJRdWlabGhRdHhELTh3b0MyOVY1Y2VjVmxIZk84b2lNSXZzX3l3?oc=5",
-          "pub_kst": "12/10 14:45",
+          "pub_kst": "12/10 15:13",
+          "lang": "en"
+        },
+        {
+          "title": "Nvidia cuts Jensen Huang’s pay to $1, warns of ‘material’ penalties risk",
+          "source": "Al Jazeera",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMkNVVGU3UVNjX1owaTVnV2E2X2oyNFRpZkR1M0xRbEd3Qk9hSV9rRk9MLXZMbnpLRlMwTUFHZlNzTEM4QVJpUVFqbUlLT3JMM3dlaGtOSHZuR3VhVV9RQXItb0JmT0lpdDgtbnZCVmJnODU1NVFab2o2bG85TGJJRjlTajIxblQwdi0tOEZ1Z0kxNTREdy0tVjF3VnJjN0NKZUUzWk94STdoMXVHXzB3SDJn0gG3AUFVX3lxTE85U3JncWk4RDFRWGI4a2ZuM3BKdGYwM0xLTnBBUWI4TG52ZlRENnQxMkVRREtyZDFaVnpkcFRjQXJFYjFtb2NNME5xdUp4dktlRUlGbm4wbEVaeUoyVkxGQXBQdVlJNWlROGwzTlU0Vk1rb1ZXMzdfcy1xSGc0R2xJZ3BGWHcySjlRWkZzTG9ab291YkJWaHY1U3lEMUlqd1ZYX0E5X2ZodUlNOXpyZWQtZGx5THhFZw?oc=5",
+          "pub_kst": "12/10 14:29",
           "lang": "en"
         }
       ]
@@ -147,13 +147,6 @@
       "slide_page": "6p 심층분석",
       "articles": [
         {
-          "title": "유럽연합, 개정 제조물책임지침 적용 시점 도래...AI·소프트웨어 결함에도 제조물 책임 묻는다",
-          "source": "인공지능신문",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1kTmpmTTJmT3M2Q0xzWnlUMnBudmlKekNCcFhFenllcXF0NUg1aGVpMXVkMVBZc3FySGpuM0ZEeVZqM0dtMHFMV1g4TVlKWjhIem5jRUliV0Y2alBILU1MQ2J0Zlh5ek0?oc=5",
-          "pub_kst": "12/10 11:14",
-          "lang": "ko"
-        },
-        {
           "title": "앤트로픽, 클로드의 암호 해독 연구 제한…AI발 사이버 보안 위협 대응",
           "source": "헬로티",
           "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16aWNodkxfUUVlbFE1RkJ5MEtpbWR3ZzNYaHdZWnJUM2V4REhteU9XNjRHNjExc0JtLXJqLUM4WFE4MWtSeUpqOTFWdXBZaWRtWTFPS0ktbm9qMXlYdFNV?oc=5",
@@ -161,10 +154,17 @@
           "lang": "ko"
         },
         {
-          "title": "딥엑스, CES서 로봇 개발 플랫폼·5W급 AI반도체 로드맵 공개",
-          "source": "연합뉴스",
-          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBRbjZ1M2tiSjROdkd3bWpiRGtGVHR2V1I4YjB5X2Y0WDMyb3diMEtldEJBbUZiUjRqdUZqa0JqSHNpaXY3Q1JPWnNqNFkxaUtoTXlmeS14YXdpQUXSAWBBVV95cUxNXy1NNUJ2dldsX1lHSG9nak9FUjZHc1BnVmlNcVUyQ2htMkZWXzlkT3hzODh6WjB6XzZCR2dERWhJX3J5WkFlN19rX2ItbF80YnBhM3VJSVpZdHMyb05tYl8?oc=5",
-          "pub_kst": "12/10 10:46",
+          "title": "유럽연합, 개정 제조물책임지침 적용 시점 도래...AI·소프트웨어 결함에도 제조물 책임 묻는다",
+          "source": "인공지능신문",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1kTmpmTTJmT3M2Q0xzWnlUMnBudmlKekNCcFhFenllcXF0NUg1aGVpMXVkMVBZc3FySGpuM0ZEeVZqM0dtMHFMV1g4TVlKWjhIem5jRUliV0Y2alBILU1MQ2J0Zlh5ek0?oc=5",
+          "pub_kst": "12/10 11:14",
+          "lang": "ko"
+        },
+        {
+          "title": "딥엑스, CES서 로봇 AI 플랫폼 'DX-뉴턴' 첫 선",
+          "source": "디일렉",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1lOTRyVzdwM3AtNHgyUzJ2M1RGLTBGMHJHMVB1MkxMYjhCejhiaU9aVTFtblFjdGsyRFVZTUJiLVdGbThaYkFuUXJPcExNeV85ZXBYZDBxdzhvMnNuQ1RvTUV1WlpIdw?oc=5",
+          "pub_kst": "12/10 13:56",
           "lang": "ko"
         },
         {
@@ -191,10 +191,10 @@
       "query": "(오픈 웨이트 OR 허깅페이스 OR 파인튜닝 OR RLHF OR vLLM OR SGLang OR Ollama OR 로컬 LLM OR 깃허브 AI)",
       "en_query": "(\"open weights\" OR \"Hugging Face\" OR \"fine-tuning\" OR \"Looped Transformer\" OR vLLM OR SGLang OR Ollama OR \"Apache 2.0\" LLM)",
       "article": {
-        "title": "대규모 AI 모델 로컬 구동의 새 해법, 미니 데스크톱",
-        "source": "www.itworld.co.kr",
-        "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxPQ1ZTTlYzOF9IWEZMb1oyUnF1bVBQeWJ5U0xnTTVYdnN6QW0zSHVxZzFFN3NLc285SjJCOTlMTEF6LUZYTDNVRWJEUHIyajlWcE1WeFpCaHFwQTJpOFlDbFpldFMzbUMxVFdGdThPakM3S0d2RFFOdXBGVy1xY0xKY2ZtSmFmWW02VnQwUzNMbnBCVUJLc0dMVG95QUJhd05jTElEYk9BYkJQeUFXajdiYkYzNml0WHNnSVA1cEpLc2tQLUFpTnM0UXJkWnBmSlpkc1A1TVQ5QmM3dGVFamtfV3VWdDdNcnpfY194X1o2RVdPdE1sTjV2NHlKcFdOZml6QmNDTlp2VDNoNWRhOGJiY09LTDUtak1MLV9NMDRDSFRTYTk1OHZSQjVheWV5OTg5RnF3SjRfZFc3YS1uRjF0VXZoYno3RW1fdFNpNQ?oc=5",
-        "pub_kst": "12/08 16:47",
+        "title": "2027년 AI 표준 아키텍처",
+        "source": "요즘IT",
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5namV5T3ptLWh6bWVjOU5YLWRsSEZqRm8wNUs2SV96SmtwZmQ2UmVhazVVZGhzN0QxYmlyaHBmRHpBZDEwN3JBSFJJOHNYbTRfWUk1QnR5ckxfdw?oc=5",
+        "pub_kst": "12/10 11:28",
         "lang": "ko"
       }
     },
@@ -239,10 +239,10 @@
       "tag": "클라우드·데이터",
       "query": "(클라우드 장애 OR 데이터센터 투자 OR SaaS AI OR 벡터DB OR 엔터프라이즈 AI)",
       "article": {
-        "title": "네이버·카카오·KT, AI 인프라 경쟁 본격화···데이터센터 규제 완화가 변수",
-        "source": "폴리뉴스 Polinews",
-        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1fQ1g0V09QRFJpVlBLd3FRdTd4RDQ3T05OdFliaWo1Y0syaE1UNHY2R09BaE1sU3NNV3ozTGNxOUhFcjRzeTd4NUdBX1FRWFVkN01ycTk3TGFaclAwLWwxUDVoU29nY21Gb3pUREl3?oc=5",
-        "pub_kst": "12/10 13:45",
+        "title": "엔비디아가 60조 투자한 AI 데이터센터, 자금난에 공사 중단",
+        "source": "조세일보",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9rQjN4d0dkY0c1YWtRNFV5UkM1QVdaRm1NWnp1LTFJQ0RBZm1EbHFSbTFmTmEtZjdVdVQtNm9taFctZUI5bVdYcm4yeF94SGFZUmhzaGh6ZjczTWtoMk14ZkYxb01nS0hrN29Xc05yY1pIRWRF?oc=5",
+        "pub_kst": "12/10 16:23",
         "lang": "ko"
       }
     },
