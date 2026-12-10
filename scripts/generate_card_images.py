@@ -602,6 +602,175 @@ class GeminiTextEvaluator:
         raise RuntimeError(f"만화 글자 검사(OCR) 3회 실패: {last_exc}")
 
 
+    def check_numeric_consistency(self, ocr_text: str, reference_text: str) -> dict:
+        prompt = (
+            "[카드 최종 이미지 OCR 텍스트]\n"
+            f"{ocr_text}\n\n"
+            "[기사 요약 및 팩트체크 원문 근거]\n"
+            f"{reference_text}\n\n"
+            "위 카드 이미지 속 모든 숫자·퍼센트·금액·날짜 표현을 뽑아 기사 요약·원문 근거와 대조하세요. "
+            "원문에 없는 수치이거나, 숫자는 같더라도 주어·범위·뜻이 다르면(예: '대만 고객 매출 26%' vs '대만 본사 고객사 비중 26%') "
+            "issues 에 빠짐없이 기록하고 passed=false 로 답하세요."
+        )
+        return self.generate_json(NUMERIC_CHECK_SYSTEM, prompt, NUMERIC_CHECK_SCHEMA)
+
+
+NUMERIC_CHECK_SYSTEM = """당신은 카드뉴스 최종 이미지의 숫자·사실 정밀 검수자입니다.
+카드 이미지(말풍선·제목·본문·캡션)에서 읽힌 숫자·퍼센트·금액·날짜 표현이 기사 요약·원문 근거와 정확히 일치하는지 검사합니다.
+단순히 숫자 문자열만 같은지 보지 말고, 그 숫자가 가리키는 대상·주어·단위·범위·의미가 원문과 일치하는지 반드시 확인하세요.
+예: 원문이 '대만 본사 고객사 비중 26%'인데 말풍선이 '대만 고객 매출 26%'로 썼다면 의미가 다르므로 불일치(passed=false)입니다.
+카드 상단 날짜(YYYY.MM.DD), 페이지 번호(1/2), 컷 번호(1., 2., 3., 4.), '4컷' 표현은 검사 대상에서 제외하세요.
+모든 수치와 의미가 원문 근거에 부합하면 passed=true, issues=[] 로 답하세요."""
+
+NUMERIC_CHECK_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "passed": {"type": "boolean"},
+        "issues": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "ocr_claim": {"type": "string"},
+                    "source_fact": {"type": "string"},
+                    "reason": {"type": "string"},
+                },
+                "required": ["ocr_claim", "source_fact", "reason"],
+            },
+        },
+    },
+    "required": ["passed", "issues"],
+}
+
+NUMERIC_TOKEN_RE = re.compile(
+    r"(?:\$|₩|€|£)?\d+(?:[.,]\d+)*(?:\s*(?:%p|%|조\s*원|억\s*달러|만\s*달러|억\s*원|만\s*원|조|억|만|천|원|달러|유로|엔|배|명|건|개|위|년|월|일|분기|시간|분|초|GB|TB|MB|nm|GW|MW))?",
+    re.IGNORECASE,
+)
+
+
+def _ocr_to_plain_text(ocr_dict: dict, kind: str) -> str:
+    """OCR 결과 딕셔너리에서 카드/만화 본문 텍스트를 평문으로 모읍니다."""
+    if not isinstance(ocr_dict, dict):
+        return ""
+    parts: List[str] = []
+    if kind.startswith("comic_"):
+        for k in ("main_title", "subtitle"):
+            if ocr_dict.get(k):
+                parts.append(f"{k}: {ocr_dict[k]}")
+        for idx, p in enumerate(ocr_dict.get("panels") or [], 1):
+            if not isinstance(p, dict):
+                continue
+            for pk, label in (("heading", "컷제목"), ("speech", "말풍선"), ("caption", "하단캡션")):
+                if p.get(pk):
+                    parts.append(f"컷{idx} {label}: {p[pk]}")
+        for ex in ocr_dict.get("extra_texts") or []:
+            if ex:
+                parts.append(f"그림내글자: {ex}")
+    else:
+        for k, label in (("title", "제목"), ("body", "본문")):
+            if ocr_dict.get(k):
+                parts.append(f"{label}: {ocr_dict[k]}")
+    return "\n".join(parts)
+
+
+def extract_numeric_tokens(text: str, date_str: str = "") -> List[str]:
+    """텍스트에서 의미 있는 숫자·퍼센트·금액·날짜 토큰을 추출합니다 (컷 번호·카드 날짜·SNS 핸들 제외)."""
+    cleaned = text or ""
+    if date_str:
+        cleaned = cleaned.replace(date_str, " ").replace(date_str.replace("-", "."), " ")
+    # SNS 핸들(@jwka2026, @jee.sol_2023 등) 및 컷/페이지 번호, '4컷' 제외
+    cleaned = re.sub(r"@[A-Za-z0-9._-]+", " ", cleaned)
+    cleaned = re.sub(r"\b\d+\s*/\s*\d+\b", " ", cleaned)
+    cleaned = re.sub(r"(?:^|\n)\s*컷?\d+\s*(?:[.:]|컷제목|말풍선|하단캡션)", "\n", cleaned)
+    cleaned = re.sub(r"\b4컷\b", " ", cleaned)
+
+    tokens: List[str] = []
+    for m in NUMERIC_TOKEN_RE.finditer(cleaned):
+        tok = m.group(0).strip()
+        if not tok:
+            continue
+        bare = re.sub(r"[^0-9.]", "", tok)
+        # 단위 없는 1자리 단순 숫자(예: '1', '2', '3')는 컷/목록 번호 오탐 방지를 위해 제외
+        if tok == bare and len(bare) == 1:
+            continue
+        if tok not in tokens:
+            tokens.append(tok)
+    return tokens
+
+
+def _build_numeric_reference_text(brief_items: List[dict], factcheck_data: Optional[dict]) -> str:
+    lines: List[str] = []
+    for it in brief_items or []:
+        if not isinstance(it, dict):
+            continue
+        title = it.get("title", "")
+        summary = it.get("summary", "")
+        src = it.get("source_name", "")
+        lines.append(f"[기사요약] {title} | {summary} (출처: {src})")
+    if isinstance(factcheck_data, dict):
+        for r in factcheck_data.get("results") or []:
+            if not isinstance(r, dict):
+                continue
+            ev = r.get("evidence") or r.get("verified_summary") or r.get("reason") or ""
+            hl = r.get("source_headline") or r.get("title") or ""
+            if hl or ev:
+                lines.append(f"[팩트체크원문] {hl} | {ev}")
+    return "\n".join(lines)
+
+
+def check_card_numbers_against_brief(
+    ocr_dict: dict,
+    kind: str,
+    brief_items: List[dict],
+    factcheck_data: Optional[dict] = None,
+    date_str: str = "",
+    evaluator=None,
+) -> List[str]:
+    """최종 이미지 OCR 속 숫자·퍼센트·금액·날짜를 brief.json·원문과 대조합니다.
+    원문 근거가 없거나 뜻이 다르면 ['숫자: ...', ...] 목록을 반환합니다.
+    """
+    ocr_text = _ocr_to_plain_text(ocr_dict, kind)
+    tokens = extract_numeric_tokens(ocr_text, date_str=date_str)
+    if not tokens:
+        return []
+
+    ref_text = _build_numeric_reference_text(brief_items, factcheck_data)
+    ref_compact = re.sub(r"[\s,]+", "", ref_text)
+    issues: List[str] = []
+
+    # 1) 결정적 수치 근거 검사 (brief.json / factcheck.json 에 숫자 자체가 없는 경우)
+    for tok in tokens:
+        bare = re.sub(r"[^0-9.]", "", tok)
+        if not bare:
+            continue
+        if bare not in ref_compact:
+            msg = f"숫자: '{tok}' — 기사 요약·원문에 근거 없음"
+            if msg not in issues:
+                issues.append(msg)
+
+    # 2) 의미·주어·범위 일치 LLM 검사 (예: '대만 고객 매출 26%' vs '대만 본사 고객사 비중 26%')
+    if evaluator is not None and hasattr(evaluator, "check_numeric_consistency"):
+        try:
+            res = evaluator.check_numeric_consistency(ocr_text, ref_text)
+            if isinstance(res, dict) and not res.get("passed", True):
+                for item in res.get("issues") or []:
+                    if not isinstance(item, dict):
+                        continue
+                    claim = (item.get("ocr_claim") or "").strip()
+                    reason = (item.get("reason") or "").strip()
+                    src_fact = (item.get("source_fact") or "").strip()
+                    if src_fact:
+                        msg = f"숫자: '{claim}' — {reason} (원문: {src_fact})"
+                    else:
+                        msg = f"숫자: '{claim}' — {reason}"
+                    if msg not in issues:
+                        issues.append(msg)
+        except Exception as exc:  # noqa: BLE001
+            issues.append(f"숫자: 대조 검사 오류 ({type(exc).__name__})")
+
+    return issues
+
+
 def _expected_fields(page_spec: dict) -> Dict[str, str]:
     if page_spec["kind"] == "cover":
         return {"title": page_spec["cover_line"], "body": ""}
@@ -619,6 +788,7 @@ def generate_cards(
     watermark_logo_path: Optional[str] = None,
     x_logo_path: str = DEFAULT_X_LOGO,
     threads_logo_path: str = DEFAULT_THREADS_LOGO,
+    factcheck_data: Optional[dict] = None,
     log=print,
 ) -> Tuple[List[str], List[dict]]:
     date_str = card_data["date"]
@@ -643,6 +813,7 @@ def generate_cards(
         last_ocr: dict = {}
         last_cmp: dict = {"passed": True, "diffs": []}
         final_passed = True
+        final_diffs: List[str] = []
         attempts = 0
 
         for attempt in range(1, max_regen + 2):  # 1회 기본 + 최대 max_regen(2)회 재생성
@@ -691,9 +862,28 @@ def generate_cards(
             log(f"[eval:{track}] {fname} 최종본 가림/잘림 감지 (시도 {attempt}/{max_regen + 1}): {detail_str}")
             retry_feedback = final_cmp["diffs"]
 
-        needs_review = (evaluator is not None) and (not last_cmp["passed"])
+        if evaluator is not None and not final_passed and last_cmp.get("diffs"):
+            final_diffs.extend(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
+
+        # 3차: 그림 속 숫자·퍼센트·금액·날짜 대조 (brief.json 기사 요약·원문)
+        if evaluator is not None and page_spec["kind"] != "cover":
+            num_diffs = check_card_numbers_against_brief(
+                last_ocr,
+                page_spec["kind"],
+                page_spec["items"] or all_items,
+                factcheck_data=factcheck_data,
+                date_str=date_str,
+                evaluator=evaluator,
+            )
+            if num_diffs:
+                log(f"[eval:{track}][WARN] {fname} 숫자/의미 대조 불일치: {' | '.join(num_diffs)}")
+                final_diffs.extend(num_diffs)
+                final_passed = False
+
+        passed_all = last_cmp["passed"] and final_passed and (not final_diffs)
+        needs_review = (evaluator is not None) and (not passed_all)
         if needs_review:
-            log(f"[eval:{track}][WARN] {fname} 최대 재생성 후에도 불일치 → needs_review 표시")
+            log(f"[eval:{track}][WARN] {fname} 검수 필요 → needs_review 표시")
 
         out_path = os.path.join(out_dir, fname)
         with open(out_path, "wb") as f:
@@ -706,12 +896,13 @@ def generate_cards(
             "kind": page_spec["kind"],
             "attempts": attempts,
             "regenerations": max(0, attempts - 1),
-            "passed": last_cmp["passed"],
+            "passed": passed_all,
             "final_image_passed": final_passed,
             "needs_review": needs_review,
             "expected": expected,
             "ocr": last_ocr,
             "diffs": last_cmp["diffs"],
+            "final_diffs": final_diffs,
         })
 
     return saved, eval_results
@@ -809,9 +1000,29 @@ def generate_it_comic_cards(
             log(f"[eval:it] {fname} 최종본 가림/잘림 감지 (시도 {attempt}/{max_regen + 1}): {detail_str}")
             retry_feedback = final_cmp["diffs"]
 
-        needs_review = run_ocr_eval and (evaluator is not None) and (not last_cmp["passed"])
+        final_diffs: List[str] = []
+        if run_ocr_eval and evaluator is not None and not final_passed and last_cmp.get("diffs"):
+            final_diffs.extend(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
+
+        # 3차: 그림 속 숫자·퍼센트·금액·날짜 대조 (brief.json 기사 요약·원문)
+        if run_ocr_eval and evaluator is not None:
+            num_diffs = check_card_numbers_against_brief(
+                last_ocr,
+                f"comic_page_{page_num}",
+                [top_item],
+                factcheck_data=factcheck_data,
+                date_str=date_str,
+                evaluator=evaluator,
+            )
+            if num_diffs:
+                log(f"[eval:it][WARN] {fname} 숫자/의미 대조 불일치: {' | '.join(num_diffs)}")
+                final_diffs.extend(num_diffs)
+                final_passed = False
+
+        passed_all = last_cmp["passed"] and final_passed and (not final_diffs)
+        needs_review = run_ocr_eval and (evaluator is not None) and (not passed_all)
         if needs_review:
-            log(f"[eval:it][WARN] {fname} 최대 재생성 후에도 불일치 → needs_review 표시")
+            log(f"[eval:it][WARN] {fname} 검수 필요 → needs_review 표시")
 
         out_path = os.path.join(out_dir, fname)
         with open(out_path, "wb") as f:
@@ -824,7 +1035,7 @@ def generate_it_comic_cards(
             "kind": f"comic_page_{page_num}",
             "attempts": attempts,
             "regenerations": max(0, attempts - 1),
-            "passed": last_cmp["passed"],
+            "passed": passed_all,
             "final_image_passed": final_passed,
             "needs_review": needs_review,
             "expected": {
@@ -834,6 +1045,7 @@ def generate_it_comic_cards(
             },
             "ocr": last_ocr,
             "diffs": last_cmp["diffs"],
+            "final_diffs": final_diffs,
         })
 
     return saved, eval_results, script_fc_report
@@ -931,6 +1143,7 @@ def main() -> int:
             max_cards=max_cards,
             max_regen=args.max_regen,
             watermark_logo_path=wm_logo,
+            factcheck_data=factcheck_data,
         )
 
     record_eval_to_factcheck(fc_path, card_data["date"], track, eval_results, comic_script_factcheck=script_fc_report)

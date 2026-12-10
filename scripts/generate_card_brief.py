@@ -620,6 +620,7 @@ def generate_card_brief(raw: dict, date_str: str, llm, track: str = "world", use
                     "summary": nfc(it["summary_line1"]) + "\n" + nfc(it["summary_line2"]),
                     "source_name": cand_by_id[it["candidate_id"]]["source_name"],
                     "source_url": cand_by_id[it["candidate_id"]]["source_url"],
+                    "url": cand_by_id[it["candidate_id"]]["source_url"],
                 }
                 for it in p_items
             ],
