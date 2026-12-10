@@ -346,7 +346,7 @@ class GeminiClient:
                 return json.loads(text)
             except Exception as exc:  # noqa: BLE001 - API/파싱 오류 모두 재시도
                 last_exc = exc
-                wait = 5 * attempt
+                wait = (20 if "429" in str(exc) else 5) * attempt
                 print(f"[gemini][WARN] 호출 실패 ({attempt}/3): {exc} → {wait}s 후 재시도", file=sys.stderr)
                 time.sleep(wait)
         raise RuntimeError(f"Gemini 호출이 3회 연속 실패했습니다: {last_exc}")
