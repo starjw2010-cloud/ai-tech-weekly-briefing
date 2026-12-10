@@ -404,6 +404,38 @@ class DriveClientTests(unittest.TestCase):
             ],
         )
 
+    def test_has_day_cards_is_read_only_and_requires_jpg(self):
+        # 1) 날짜 폴더가 없을 때: False 반환 & 절대 폴더를 생성하지 않음
+        d_missing = mock.Mock()
+        d_missing.find.return_value = None
+        with mock.patch.dict(os.environ, {"DRIVE_CARD_ROOT_ID": "CARDROOT"}, clear=True):
+            found, fid = drive_client.has_day_cards(d_missing, "world", "2026-12-11")
+        self.assertFalse(found)
+        self.assertIsNone(fid)
+        d_missing.create_folder.assert_not_called()
+
+        # 2) 폴더에 brief.json 만 있고 JPG가 0장일 때: False 반환 (백업 슬롯 재시도 가능)
+        d_brief_only = mock.Mock()
+        d_brief_only.find.side_effect = [{"id": "TR"}, {"id": "MO"}, {"id": "DAY"}]
+        d_brief_only.list_files.return_value = [{"id": "B1", "name": "brief.json"}]
+        with mock.patch.dict(os.environ, {"DRIVE_CARD_ROOT_ID": "CARDROOT"}, clear=True):
+            found, fid = drive_client.has_day_cards(d_brief_only, "it", "2026-12-11")
+        self.assertFalse(found)
+        self.assertEqual(fid, "DAY")
+        d_brief_only.create_folder.assert_not_called()
+
+        # 3) 폴더에 01.jpg 가 1장 이상 있을 때: True 반환
+        d_ok = mock.Mock()
+        d_ok.find.side_effect = [{"id": "TR"}, {"id": "MO"}, {"id": "DAY"}]
+        d_ok.list_files.return_value = [
+            {"id": "B1", "name": "brief.json"},
+            {"id": "I1", "name": "01.jpg"},
+        ]
+        with mock.patch.dict(os.environ, {"DRIVE_CARD_ROOT_ID": "CARDROOT"}, clear=True):
+            found, fid = drive_client.has_day_cards(d_ok, "it", "2026-12-11")
+        self.assertTrue(found)
+        self.assertEqual(fid, "DAY")
+
     def test_upsert_creates_then_updates(self):
         calls = []
 

@@ -6,10 +6,10 @@ on:
   schedule:
     # GitHub cron 은 정각에 몰려 지연·누락이 잦아 정각을 피한 기본 슬롯 + 백업 슬롯을 둡니다.
     # 이미 오늘 카드가 드라이브에 있으면 백업 슬롯은 바로 종료합니다.
-    - cron: '9 21 * * *'   # 기본: 매일 06:09 KST
-    - cron: '39 21 * * *'  # 백업: 06:39 KST
-    - cron: '17 22 * * *'  # 백업: 07:17 KST
-    - cron: '17 0 * * *'   # 백업: 09:17 KST
+    - cron: '9 21 * * 0-4'   # 기본: 평일(KST 월~금) 06:09
+    - cron: '39 21 * * 0-4'  # 백업: 평일(KST 월~금) 06:39
+    - cron: '17 22 * * 0-4'  # 백업: 평일(KST 월~금) 07:17
+    - cron: '17 0 * * 1-5'   # 백업: 평일(KST 월~금) 09:17
   workflow_dispatch:
     inputs:
       force:
@@ -50,11 +50,18 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Resolve KST date and skip if today's card already exists
+      - name: Resolve KST date and skip if weekend or today's card JPGs already exist
         id: gate
         run: |
           KST_DATE=$(TZ=Asia/Seoul date +%Y-%m-%d)
+          KST_DOW=$(TZ=Asia/Seoul date +%u)  # 1=월 ... 5=금, 6=토, 7=일
           echo "date=${KST_DATE}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$KST_DOW" -ge 6 ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::주말(KST 토·일, ${KST_DATE}) 예약 실행은 건너뜁니다."
+            exit 0
+          fi
+          # 드라이브 읽기 전용 확인 (빈 날짜 폴더를 만들지 않고 카드 JPG 존재 여부만 확인)
           if EXISTS=$(python3 scripts/drive_client.py --track it --date "${KST_DATE}" exists 2>/tmp/drive_gate.log); then
             echo "drive=ok" >> "$GITHUB_OUTPUT"
           else
@@ -67,7 +74,7 @@ jobs:
           fi
           if [ "$EXISTS" = "true" ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::오늘(${KST_DATE}) it 카드 문구가 이미 드라이브에 있어 이번 슬롯은 건너뜁니다."
+            echo "::notice::오늘(${KST_DATE}) it 카드 이미지(JPG)가 이미 드라이브에 있어 이번 슬롯은 건너뜁니다."
             exit 0
           fi
           echo "run=true" >> "$GITHUB_OUTPUT"

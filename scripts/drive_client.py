@@ -158,6 +158,16 @@ class Drive:
         meta = json.dumps({"name": name, "mimeType": FOLDER_MIME, "parents": [parent_id]}).encode()
         return self._call("POST", f"{API}/files?supportsAllDrives=true&fields=id,name,webViewLink", meta, "application/json")
 
+    def grant_anyone_read(self, file_id: str) -> str:
+        """파일을 '링크가 있는 모든 사용자 보기'로 임시 공개하고 permission ID를 반환합니다."""
+        meta = json.dumps({"role": "reader", "type": "anyone"}).encode()
+        res = self._call("POST", f"{API}/files/{file_id}/permissions?supportsAllDrives=true&fields=id", meta, "application/json")
+        return str(res.get("id") or "anyoneWithLink")
+
+    def revoke_permission(self, file_id: str, permission_id: str) -> None:
+        """임시 공개 권한을 즉시 회수합니다."""
+        self._call("DELETE", f"{API}/files/{file_id}/permissions/{permission_id}?supportsAllDrives=true")
+
     def upsert_file(self, parent_id: str, name: str, content: bytes, mime_type: str) -> dict:
         """같은 이름의 파일이 있으면 내용만 갱신(파일 ID 유지), 없으면 새로 만듭니다."""
         existing = self.find(parent_id, name)
@@ -220,6 +230,36 @@ def resolve_day_folder(drive: Drive, track: str, date_str: str) -> str:
     return cur_id
 
 
+def find_day_folder(drive: Drive, track: str, date_str: str) -> Optional[str]:
+    """어흥 AI 카드뉴스/<분류>/<YYYY-MM>/<YYYY-MM-DD> 폴더 ID를 읽기 전용으로 조회합니다 (없으면 None 반환, 생성 안 함)."""
+    segments = build_day_folder_path(track, date_str)
+    base_id = os.environ.get("DRIVE_CARD_ROOT_ID", "").strip()
+    if base_id:
+        cur_id = base_id
+        walk = segments[1:]
+    else:
+        cur_id = os.environ.get("DRIVE_ROOT_FOLDER_ID", "").strip() or DRIVE_LAYOUT["root_folder_id"]
+        walk = segments
+    for seg in walk:
+        folder = drive.find(cur_id, seg, FOLDER_MIME)
+        if not folder:
+            return None
+        cur_id = folder["id"]
+    return cur_id
+
+
+def has_day_cards(drive: Drive, track: str, date_str: str, remote_name: str = "") -> tuple:
+    """읽기 전용으로 오늘 날짜 폴더와 카드 이미지(JPG 1장 이상) 존재 여부를 확인합니다 (빈 폴더 생성 금지)."""
+    folder_id = find_day_folder(drive, track, date_str)
+    if not folder_id:
+        return False, None
+    if remote_name:
+        return drive.find(folder_id, remote_name) is not None, folder_id
+    files = drive.list_files(folder_id)
+    has_jpg = any(str(f.get("name") or "").lower().endswith(".jpg") for f in files)
+    return has_jpg, folder_id
+
+
 def _set_output(key: str, value: str) -> None:
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
@@ -249,18 +289,19 @@ def main(argv) -> int:
     args = ap.parse_args(argv[1:])
 
     drive = Drive(get_access_token())
+
+    if args.action == "exists":
+        found, folder_id = has_day_cards(drive, args.track, args.date, remote_name=args.remote_name.strip())
+        print("true" if found else "false")
+        _set_output("exists", "true" if found else "false")
+        if folder_id:
+            _set_output("folder_id", folder_id)
+            _set_output("folder_url", f"https://drive.google.com/drive/folders/{folder_id}")
+        return 0
+
     folder_id = resolve_day_folder(drive, args.track, args.date)
     folder_url = f"https://drive.google.com/drive/folders/{folder_id}"
     rel_path = "/".join(build_day_folder_path(args.track, args.date))
-
-    if args.action == "exists":
-        target_name = args.remote_name.strip() or DRIVE_LAYOUT["brief_filename"]
-        found = drive.find(folder_id, target_name) is not None
-        print("true" if found else "false")
-        _set_output("exists", "true" if found else "false")
-        _set_output("folder_id", folder_id)
-        _set_output("folder_url", folder_url)
-        return 0
 
     if args.action == "upload-file":
         if not args.target:
