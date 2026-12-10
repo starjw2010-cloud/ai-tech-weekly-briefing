@@ -17,10 +17,12 @@ GitHub Actions에서 사용자 계정의 OAuth refresh token 으로 Drive v3 RES
 ※ 이 파일은 worldwide-morning-briefing / ai-tech-weekly-briefing 두 저장소에 똑같이 들어 있습니다.
 
 CLI:
-  python3 scripts/drive_client.py --track world exists 2026-12-10.json             # stdout: true / false
-  python3 scripts/drive_client.py --track world upload card_brief/world/2026-12-10.json   # 같은 이름이 있으면 덮어쓰기
+  python3 scripts/drive_client.py --track world exists 2026-12-10.json
+  python3 scripts/drive_client.py --track world upload card_brief/world/2026-12-10.json
+  python3 scripts/drive_client.py --track world upload-cards --date 2026-12-10 cards/world/2026-12-10
 """
 import argparse
+import glob
 import json
 import os
 import sys
@@ -35,6 +37,7 @@ UPLOAD_API = "https://www.googleapis.com/upload/drive/v3"
 FOLDER_MIME = "application/vnd.google-apps.folder"
 DEFAULT_ROOT_FOLDER_ID = "1bnn8QqcDy-9U5un_ckk4T3X1QJF-rcGM"  # Worldwide News
 CARD_FOLDER_NAME = "02_Card_Brief"
+CARDS_IMAGE_FOLDER_NAME = "03_Cards"
 
 
 class DriveError(RuntimeError):
@@ -151,6 +154,16 @@ def resolve_card_folder(drive: Drive, track: str) -> str:
     return find_or_create_folder(drive, base_id, track)
 
 
+def resolve_cards_image_folder(drive: Drive, track: str, date_str: str) -> str:
+    """03_Cards/<track>/<YYYY-MM-DD> 폴더 ID를 돌려줍니다 (없으면 생성)."""
+    base_id = os.environ.get("DRIVE_CARDS_IMAGE_FOLDER_ID", "").strip()
+    if not base_id:
+        root_id = os.environ.get("DRIVE_ROOT_FOLDER_ID", "").strip() or DEFAULT_ROOT_FOLDER_ID
+        base_id = find_or_create_folder(drive, root_id, CARDS_IMAGE_FOLDER_NAME)
+    track_id = find_or_create_folder(drive, base_id, track)
+    return find_or_create_folder(drive, track_id, date_str)
+
+
 def _set_output(key: str, value: str) -> None:
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
@@ -159,13 +172,43 @@ def _set_output(key: str, value: str) -> None:
 
 
 def main(argv) -> int:
-    ap = argparse.ArgumentParser(description="02_Card_Brief/<track> 드라이브 도우미")
+    ap = argparse.ArgumentParser(description="02_Card_Brief / 03_Cards 드라이브 도우미")
     ap.add_argument("--track", required=True, choices=("world", "it"))
-    ap.add_argument("action", choices=("exists", "upload"))
-    ap.add_argument("target", help="exists: 파일 이름 / upload: 로컬 파일 경로")
+    ap.add_argument("--date", default="", help="upload-cards 용 날짜 폴더명 (YYYY-MM-DD)")
+    ap.add_argument("--result-json", default="", help="upload-cards 결과 메타데이터 JSON 저장 경로")
+    ap.add_argument("action", choices=("exists", "upload", "upload-cards"))
+    ap.add_argument("target", help="exists: 파일 이름 / upload: JSON 경로 / upload-cards: JPG 디렉토리")
     args = ap.parse_args(argv[1:])
 
     drive = Drive(get_access_token())
+
+    if args.action == "upload-cards":
+        date_str = args.date.strip() or os.path.basename(os.path.normpath(args.target))
+        if not date_str:
+            raise DriveError("upload-cards 에는 --date YYYY-MM-DD 가 필요합니다.")
+        jpgs = sorted(glob.glob(os.path.join(args.target, "*.jpg")))
+        if not jpgs:
+            raise DriveError(f"업로드할 JPG 파일이 없습니다: {args.target}")
+        folder_id = resolve_cards_image_folder(drive, args.track, date_str)
+        folder_url = f"https://drive.google.com/drive/folders/{folder_id}"
+        uploaded = []
+        for path in jpgs:
+            name = os.path.basename(path)
+            with open(path, "rb") as f:
+                content = f.read()
+            res = drive.upsert_file(folder_id, name, content, "image/jpeg")
+            link = res.get("webViewLink", "")
+            print(f"[drive] 카드 업로드 완료: {CARDS_IMAGE_FOLDER_NAME}/{args.track}/{date_str}/{name} (id={res.get('id')}) {link}")
+            uploaded.append({"name": name, "id": res.get("id", ""), "url": link})
+        payload = {"folder_id": folder_id, "folder_url": folder_url, "files": uploaded}
+        if args.result_json:
+            with open(args.result_json, "w", encoding="utf-8") as f:
+                json.dump(payload, f, ensure_ascii=False, indent=2)
+        _set_output("folder_id", folder_id)
+        _set_output("folder_url", folder_url)
+        _set_output("count", str(len(uploaded)))
+        return 0
+
     folder_id = resolve_card_folder(drive, args.track)
 
     if args.action == "exists":

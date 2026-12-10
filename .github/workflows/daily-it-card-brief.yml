@@ -16,6 +16,10 @@ on:
         description: '오늘 카드가 이미 있어도 다시 수집·생성(덮어쓰기)'
         type: boolean
         default: false
+      max_cards:
+        description: '최대 카드 장수 제한 (비워두면 기본값 4장, 테스트 시 2 입력)'
+        type: string
+        default: ''
 
 concurrency:
   group: daily-it-card-brief
@@ -27,13 +31,14 @@ permissions:
 jobs:
   daily-it-card-brief:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       TZ: Asia/Seoul
       GDRIVE_OAUTH_CLIENT_ID: ${{ secrets.GDRIVE_OAUTH_CLIENT_ID }}
       GDRIVE_OAUTH_CLIENT_SECRET: ${{ secrets.GDRIVE_OAUTH_CLIENT_SECRET }}
       GDRIVE_OAUTH_REFRESH_TOKEN: ${{ secrets.GDRIVE_OAUTH_REFRESH_TOKEN }}
       DRIVE_CARD_FOLDER_ID: ${{ vars.DRIVE_CARD_FOLDER_ID }}
+      DRIVE_CARDS_IMAGE_FOLDER_ID: ${{ vars.DRIVE_CARDS_IMAGE_FOLDER_ID }}
       DRIVE_ROOT_FOLDER_ID: ${{ vars.DRIVE_ROOT_FOLDER_ID }}
     steps:
       - name: Checkout repository
@@ -51,33 +56,36 @@ jobs:
         run: |
           KST_DATE=$(TZ=Asia/Seoul date +%Y-%m-%d)
           echo "date=${KST_DATE}" >> "$GITHUB_OUTPUT"
+          if EXISTS=$(python3 scripts/drive_client.py --track it exists "${KST_DATE}.json" 2>/tmp/drive_gate.log); then
+            echo "drive=ok" >> "$GITHUB_OUTPUT"
+          else
+            EXISTS=error
+            echo "drive=fail" >> "$GITHUB_OUTPUT"
+            echo "::warning::드라이브 확인 실패(비밀값 미설정 등). 중복 방지 없이 계속 진행합니다."
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"; echo "force=true → 실행"; exit 0
           fi
-          if EXISTS=$(python3 scripts/drive_client.py --track it exists "${KST_DATE}.json"); then
-            if [ "$EXISTS" = "true" ]; then
-              echo "run=false" >> "$GITHUB_OUTPUT"
-              echo "::notice::오늘(${KST_DATE}) it 카드 문구가 이미 드라이브에 있어 이번 슬롯은 건너뜁니다."
-              exit 0
-            fi
-          else
-            echo "::warning::드라이브 확인 실패(비밀값 미설정 등). 중복 방지 없이 계속 진행합니다."
+          if [ "$EXISTS" = "true" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::오늘(${KST_DATE}) it 카드 문구가 이미 드라이브에 있어 이번 슬롯은 건너뜁니다."
+            exit 0
           fi
           echo "run=true" >> "$GITHUB_OUTPUT"
 
-      - name: Install dependencies (google-genai, hunspell-ko)
+      - name: Install dependencies (google-genai, Pillow, hunspell-ko, fonts-noto-cjk)
         if: steps.gate.outputs.run == 'true'
         run: |
           python3 -m pip install --quiet -r requirements.txt
           sudo apt-get update -qq
-          sudo apt-get install -y -qq hunspell hunspell-ko
+          sudo apt-get install -y -qq hunspell hunspell-ko fonts-noto-cjk
 
       - name: Collect daily IT & AI news (last 24h)
         id: collect
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/collect_weekly_ai_news.py --mode daily
 
-      - name: Generate today's card brief [it] with Gemini (spell-checked)
+      - name: Generate today's card brief [it] with Gemini (fact-checked, spell-checked)
         id: card
         if: steps.collect.outcome == 'success'
         env:
@@ -85,12 +93,35 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
           D="${{ steps.gate.outputs.date }}"
-          python3 scripts/generate_card_brief.py --track it --date "$D" --raw "raw_cache/daily/${D}_AI_Daily_Cache.json"
+          python3 -u scripts/generate_card_brief.py --track it --date "$D" --raw "raw_cache/daily/${D}_AI_Daily_Cache.json"
 
       - name: Upload card brief to Drive (02_Card_Brief/it/YYYY-MM-DD.json)
         id: upload
         if: steps.card.outcome == 'success'
         run: python3 scripts/drive_client.py --track it upload "card_brief/it/${{ steps.gate.outputs.date }}.json"
+
+      - name: Generate card news images [it] with Gemini + Pillow overlay
+        id: cards
+        if: steps.card.outcome == 'success'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          GEMINI_IMAGE_SIZE: ${{ vars.GEMINI_IMAGE_SIZE }}
+          GEMINI_IMAGE_ASPECT_RATIO: ${{ vars.GEMINI_IMAGE_ASPECT_RATIO }}
+          CARD_MAX_IMAGES: ${{ inputs.max_cards || vars.CARD_MAX_IMAGES }}
+          CARD_WATERMARK_LOGO: ${{ vars.CARD_WATERMARK_LOGO }}
+        run: |
+          D="${{ steps.gate.outputs.date }}"
+          python3 -u scripts/generate_card_images.py \
+            --card-json "card_brief/it/${D}.json" \
+            --out-dir "cards/it/${D}"
+
+      - name: Upload card images to Drive (03_Cards/it/YYYY-MM-DD/)
+        id: upload_cards
+        if: steps.cards.outcome == 'success'
+        run: |
+          D="${{ steps.gate.outputs.date }}"
+          python3 scripts/drive_client.py --track it upload-cards --date "$D" "cards/it/${D}"
 
       - name: Archive to briefing-history branch (date-by-date, no force push)
         if: always() && steps.collect.outcome == 'success'
