@@ -4,59 +4,55 @@
   "results": [
     {
       "attempt": 1,
-      "candidate_id": "C9",
-      "headline": "Nvidia says it may owe large fines as it reviews chip shipments in Taiwan",
-      "verdict": "corrected",
-      "checks": [
-        "원문(The Washington Post, 2026-12-09 EST) 및 SEC 10-Q 지연 공시에서 대만 내 특정 고객사 칩 선적의 미 수출통제 준수 여부 조사와 거액 벌금 가능성 언급 확인",
-        "3분기(10월 25일 종료) 대만 본사 고객사 매출이 303억 달러로 분기 매출의 약 26%를 차지함을 확인"
-      ],
-      "issues": [
-        "초안의 대만 칩 수출 표현은 대만향·대만 내 칩 선적(shipments in Taiwan)이 원문 취지에 부합해 수정함",
-        "매출 26%는 특정 조사 대상 거래 단일 규모가 아니라 대만 본사 고객사 전체의 3분기 매출 비중이므로 오독 방지를 위해 수정함"
-      ]
-    },
-    {
-      "attempt": 1,
-      "candidate_id": "C5",
-      "headline": "Nscale Pauses Work on Anthropic Data Center After Cash Crunch",
+      "candidate_id": "C1",
+      "headline": "구글, 기업용 AI 에이전트 정식 출시…오픈AI·앤트로픽 모델도 지원",
       "verdict": "verified",
       "checks": [
-        "Bloomberg 등 보도에서 영국 AI 인프라 기업 엔스케일(Nscale)이 자금난·파이낸싱 지연으로 미 웨스트버지니아 모나크 컴퓨트 캠퍼스 공사를 일시 중단했음을 확인",
-        "해당 캠퍼스가 앤트로픽(Anthropic)과의 약 450억 달러(446억 달러) 규모 계약용 데이터센터이며 2027년 1분기 자금 조달 완료 후 재개 예정임을 확인",
-        "AI 인프라 투자 확충이 수요가 아닌 자금 조달 병목에 직면했다는 분석 일치"
+        "구글이 12월 9일(현지시간) 전 세계 기업 고객 대상으로 '제미나이 에이전트'를 정식 확대 출시함 확인",
+        "MS 365·지라·세일즈포스·서비스나우·슬랙 등 외부 업무 소프트웨어 연동 및 제미나이 4 네온 외 앤트로픽 클로드(오퍼스 5.5·소네트 5.5), 오픈AI 모델(다음 주 프리뷰) 지원 확인"
       ],
       "issues": []
     },
     {
       "attempt": 1,
-      "candidate_id": "C15",
-      "headline": "European Commission Designates Amazon and Microsoft as Gatekeepers for AWS and Azure",
+      "candidate_id": "C9",
+      "headline": "Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes",
       "verdict": "corrected",
       "checks": [
-        "EU 집행위원회 공식 발표(2026-12-08, IP/26/2704)에서 아마존(AWS)과 마이크로소프트(Azure)를 디지털시장법(DMA)상 첫 클라우드 게이트키퍼로 지정하고 6개월 준수 기한을 부여했음을 확인",
-        "즉시 적용되는 6개월 DMA 의무는 데이터 접근·이동성 보장, 데이터 사일로 금지, 계약 해지 제한 완화 등이며 아마존은 법원 소송 예고, MS는 비판 입장을 밝힘"
+        "엔비디아 CEO 젠슨 황 기본급 1달러 삭감(기존 목표 기본급 150만 달러, 2028회계연도까지 현금 보너스 포기) 및 미확정 주식 1억8900만 달러 몰수 공시 확인",
+        "지연 제출된 10-Q 분기보고서에서 대만 고객사 인도 통제 품목의 미국 수출통제 위반 여부 검토 및 중대한 벌금(material penalties) 가능성 공시 확인",
+        "메가스피드(Megaspeed) 관련 중국 칩 밀반출 의혹 수사, 재무보고 내부통제(ICFR)의 중대한 취약점(material weaknesses) 및 주주 소송 공시 확인"
       ],
       "issues": [
-        "초안의 6개월 내 호환성 의무 적용 서술은 리베라 EU 경쟁담당 집행위원이 상호운용성(호환성) 요건은 향후 별도 조사 후 부과될 수 있다고 밝힌 내용과 어긋나 데이터 이동성 등 DMA 의무로 수정함"
+        "초안의 '대만 칩 벌금 위험'은 대만산 칩이나 대만 당국 벌금으로 오해될 수 있어, 원문 근거(대만 고객사 인도 통제 품목에 대한 미국 수출규제 위반 시 벌금 위험)에 맞게 '대만 수출규제 벌금 위험'으로 수정함"
       ]
     },
     {
       "attempt": 1,
-      "candidate_id": "C22",
-      "headline": "에이티넘인베스트먼트, 국내 VC 최초 1조원 벤처펀드 결성…기업 성장 전 과정에 투자한다",
+      "candidate_id": "C14",
+      "headline": "European Commission Designates Amazon and Microsoft as Gatekeepers for AWS and Azure",
       "verdict": "verified",
       "checks": [
-        "에이티넘인베스트먼트가 2026-12-10 약정액 1조원 규모 에이티넘성장투자조합2026 결성을 완료했으며 국내 VC 최초 1조원 단일 펀드임을 확인",
-        "한국산업은행, 국민연금, IBK기업은행 등이 주요 출자자(LP)로 참여했음을 확인",
-        "AI·딥테크, 바이오·헬스케어 등 성장 단계 기업에 수백억원대 연속 스케일업 투자를 집행할 계획임을 확인"
+        "유럽연합 집행위원회(EC)가 12월 8일(현지시간) 디지털시장법(DMA)상 첫 클라우드 컴퓨팅 게이트키퍼로 아마존(AWS)과 마이크로소프트(애저)를 지정함 확인",
+        "양사는 6개월 내 전환 장벽 완화·상호운용성 및 데이터 이동성 등 해당 DMA 의무를 전면 준수해야 함 확인"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C17",
+      "headline": "앤트로픽, 클로드의 암호 해독 연구 제한…AI발 사이버 보안 위협 대응",
+      "verdict": "verified",
+      "checks": [
+        "앤트로픽이 12월 8일(현지시간) 이용정책을 개정해 클로드 오퍼스 5.5·페이블 5.2·미토스 5.2 모델에서 기존·양자내성 암호 해독 기법 개발 및 보안 기반 수학 난제 풀이 연구를 금지함 확인",
+        "사이버 보안 검증 프로그램(사이버 인증 프로그램) 참여 보안 전문가에게도 예외 없이 적용됨 확인"
       ],
       "issues": []
     }
   ],
   "comic_script_factcheck": {
-    "topic": "엔비디아, 대만 칩 선적 벌금 경고",
-    "source_name": "The Washington Post",
+    "topic": "구글, 제미나이 업무 에이전트 확대",
+    "source_name": "전자신문",
     "corrected": false,
     "corrections": []
   },
@@ -72,54 +68,58 @@
         "attempts": 2,
         "regenerations": 1,
         "passed": true,
+        "final_image_passed": true,
         "needs_review": false,
         "expected": {
-          "main_title": "엔비디아 칩 선적 벌금 경고",
-          "subtitle": "미 수출통제 조사 공시에 대만 매출 리스크 부각",
+          "main_title": "제미나이 업무 비서 대확장!",
+          "subtitle": "외부 앱과 타사 AI까지 한곳에 묶은 구글",
           "panels": [
             {
               "panel_no": 1,
-              "heading": "1. 깜짝 공시 발표",
-              "scene": "안경을 쓴 주황 호랑이 어흥이가 놀란 표정으로 태블릿을 가리키고, 옆의 귀여운 로봇이 공시 서류 뭉치를 들어 올린다.",
+              "heading": "1. AI 비서 정식 출격",
+              "scene": "안경을 쓴 주황 호랑이 어흥이가 지휘봉을 들고, 책상 앞 평범한 직장인에게 이름표를 단 귀여운 로봇을 소개하고 있다.",
               "badges": [
-                "엔비디아",
-                "대만"
+                "구글",
+                "제미나이"
               ],
-              "speech": "대만 칩 선적을 조사 중이래요!",
-              "caption": "대만 내 특정 고객 선적 조사 공시"
+              "speech": "전 세계 기업용 비서가 왔어!",
+              "caption": "12월 9일 제미나이 에이전트 글로벌 출시"
             },
             {
               "panel_no": 2,
-              "heading": "2. 커진 벌금 걱정",
-              "scene": "어흥이가 안경을 고쳐 쓰며 수출 규정 점검표를 살피고, 옆의 평범한 직장인이 벌금 경고 문서를 보며 식은땀을 흘린다.",
+              "heading": "2. 남의 앱도 척척 연결",
+              "scene": "어흥이가 웃으며 손짓하자, 이름표를 단 귀여운 로봇이 여러 개의 서류 상자와 메신저 창을 정리해 직장인에게 건네고 있다.",
               "badges": [
-                "수출통제"
+                "MS 365",
+                "슬랙",
+                "지라"
               ],
-              "speech": "어기면 거액 벌금도 낼 수 있대요.",
-              "caption": "미 수출통제 위반 시 거액 벌금 우려"
+              "speech": "자주 쓰는 업무 앱도 다 묶어줘!",
+              "caption": "MS 365·슬랙·지라 등 외부 도구 연동"
             }
           ]
         },
         "ocr": {
-          "main_title": "엔비디아 칩 선적 벌금 경고",
-          "subtitle": "미 수출통제 조사 공시에 대만 매출 리스크 부각",
+          "main_title": "제미나이 업무 비서 대확장!",
+          "subtitle": "외부 앱과 타사 AI까지 한곳에 묶은 구글",
           "panels": [
             {
-              "heading": "1. 깜짝 공시 발표",
-              "speech": "대만 칩 선적을 조사 중이래요!",
-              "caption": "대만 내 특정 고객 선적 조사 공시"
+              "heading": "1. AI 비서 정식 출격",
+              "speech": "전 세계 기업용 비서가 왔어!",
+              "caption": "12월 9일 제미나이 에이전트 글로벌 출시"
             },
             {
-              "heading": "2. 커진 벌금 걱정",
-              "speech": "어기면 거액 벌금도 낼 수 있대요.",
-              "caption": "미 수출통제 위반 시 거액 벌금 우려"
+              "heading": "2. 남의 앱도 척척 연결",
+              "speech": "자주 쓰는 업무 앱도 다 묶어줘!",
+              "caption": "MS 365·슬랙·지라 등 외부 도구 연동"
             }
           ],
           "extra_texts": [
-            "엔비디아",
-            "대만",
-            "수출통제",
-            "수출통제"
+            "구글",
+            "제미나이",
+            "MS 365",
+            "슬랙",
+            "지라"
           ],
           "real_logos_detected": []
         },
@@ -131,54 +131,53 @@
         "attempts": 1,
         "regenerations": 0,
         "passed": true,
+        "final_image_passed": true,
         "needs_review": false,
         "expected": {
-          "main_title": "엔비디아 칩 선적 벌금 경고",
-          "subtitle": "미 수출통제 조사 공시에 대만 매출 리스크 부각",
+          "main_title": "제미나이 업무 비서 대확장!",
+          "subtitle": "외부 앱과 타사 AI까지 한곳에 묶은 구글",
           "panels": [
             {
               "panel_no": 3,
-              "heading": "3. 큰손 대만 비중",
-              "scene": "어흥이가 약 사분의 일 조각이 칠해진 원형 그래프 판 앞을 지시봉으로 가리키고, 계산기를 든 로봇이 눈을 크게 뜬다.",
+              "heading": "3. 경쟁사 AI까지 품다",
+              "scene": "어흥이가 이름표를 단 귀여운 로봇 세 마리가 사이좋게 손을 맞잡고 일하는 모습을 가리키며 감탄하고 있다.",
               "badges": [
-                "대만"
+                "제미나이",
+                "클로드",
+                "오픈AI"
               ],
-              "speech": "대만 고객 매출이 26%나 된대요!",
-              "caption": "3분기 대만 본사 고객사 비중 26%"
+              "speech": "경쟁사 AI도 같이 쓸 수 있어!",
+              "caption": "제미나이·클로드에 오픈AI도 예고"
             },
             {
               "panel_no": 4,
-              "heading": "4. 지켜볼 규제 변수",
-              "scene": "어흥이가 망원경으로 칩 상자가 실린 화물선을 살피고, 귀여운 로봇이 수첩에 꼼꼼히 메모한다.",
-              "badges": [
-                "엔비디아",
-                "대만"
-              ],
-              "speech": "규제 대응 결과를 꼭 지켜봐요.",
-              "caption": "수출 통제 리스크 향방에 쏠린 눈"
+              "heading": "4. 기업 AI 생태계 확장",
+              "scene": "어흥이가 뿌듯한 표정으로 팔짱을 끼고 서 있고, 뒤쪽에서는 평범한 직장인과 귀여운 로봇들이 함께 일하며 웃고 있다.",
+              "badges": [],
+              "speech": "다 묶어 기업 AI 판을 키우네!",
+              "caption": "도구와 모델 묶어 기업 AI 생태계 확대"
             }
           ]
         },
         "ocr": {
-          "main_title": "엔비디아 칩 선적 벌금 경고",
-          "subtitle": "미 수출통제 조사 공시에 대만 매출 리스크 부각",
+          "main_title": "제미나이 업무 비서 대확장!",
+          "subtitle": "외부 앱과 타사 AI까지 한곳에 묶은 구글",
           "panels": [
             {
-              "heading": "3. 큰손 대만 비중",
-              "speech": "대만 고객 매출이 26%나 된대요!",
-              "caption": "3분기 대만 본사 고객사 비중 26%"
+              "heading": "3. 경쟁사 AI까지 품다",
+              "speech": "경쟁사 AI도 같이 쓸 수 있어!",
+              "caption": "제미나이·클로드에 오픈AI도 예고"
             },
             {
-              "heading": "4. 지켜볼 규제 변수",
-              "speech": "규제 대응 결과를 꼭 지켜봐요.",
-              "caption": "수출 통제 리스크 향방에 쏠린 눈"
+              "heading": "4. 기업 AI 생태계 확장",
+              "speech": "다 묶어 기업 AI 판을 키우네!",
+              "caption": "도구와 모델 묶어 기업 AI 생태계 확대"
             }
           ],
           "extra_texts": [
-            "대만",
-            "엔비디아",
-            "대만",
-            "대만"
+            "제미나이",
+            "클로드",
+            "오픈AI"
           ],
           "real_logos_detected": []
         },

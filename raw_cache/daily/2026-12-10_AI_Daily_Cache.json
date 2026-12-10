@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generated_at_kst": "2026-12-10 15:29:19 KST",
+  "generated_at_kst": "2026-12-10 16:01:03 KST",
   "pinned_topics": [],
   "deep_dives": [
     {
@@ -12,10 +12,10 @@
       "slide_page": "3p 심층분석",
       "articles": [
         {
-          "title": "[뉴스줌인] 뮤즈, 무료·인스타로 韓 시장 공략…네이버·카카오·통신사와 AI 에이전트 대전",
+          "title": "구글, 기업용 AI 에이전트 정식 출시…오픈AI·앤트로픽 모델도 지원",
           "source": "전자신문",
-          "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ma2oyQ1N6c2VMMFpxa3dNbnBhcWRteTdxUmhmcUhGUHFOYXhfdWZaWDFMVTBtclpZUjJXNFBNZmlXTlp2VnlmVmlINVdZUQ?oc=5",
-          "pub_kst": "12/10 13:53",
+          "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSM2ZXMl9sTHRTZ09ycjkyOHBqS2tDSUpJZVhWcWk0cEhUZ0QyNU5GZkFMNUxxbmdtRFB2eTJHdWpVd19ra1ZNQkpwcVQ5dw?oc=5",
+          "pub_kst": "12/10 07:22",
           "lang": "ko"
         },
         {
@@ -64,13 +64,6 @@
           "lang": "ko"
         },
         {
-          "title": "AI·반도체 등 16조 4000억 투자 신속 지원…규제·인프라 걸림돌 푼다",
-          "source": "정책브리핑",
-          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wR25uN1ZsajllMENlREpCWlFpWnpvNFVncldsejFYaF9teG1oOEZtU19ZaVc0Mk9KSlBkM0hhcHFrY3JzTDBEb01VbXpkU09vZ1JtcFBXb2YtVDJTRFVrcFd6VEFneWc4Y2h4eA?oc=5",
-          "pub_kst": "12/09 23:48",
-          "lang": "ko"
-        },
-        {
           "title": "SK그룹, HBM 넘어 AI 인프라로…데이터센터 사업 확장 속도",
           "source": "PRESS9",
           "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Sa3ppMGI4MzVwTVNOZTJsU0NtRWFZUXpkVFdORXhkUzJVb2U0NkRkdDNCREJhaXVETVZUMDgyNWNSLU1nM2xndURVYU9MeERPV3BLd01OcUlYTlQxcnlnby12a05GQQ?oc=5",
@@ -78,17 +71,24 @@
           "lang": "ko"
         },
         {
+          "title": "AI·반도체 등 16조 4000억 투자 신속 지원…규제·인프라 걸림돌 푼다",
+          "source": "정책브리핑",
+          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wR25uN1ZsajllMENlREpCWlFpWnpvNFVncldsejFYaF9teG1oOEZtU19ZaVc0Mk9KSlBkM0hhcHFrY3JzTDBEb01VbXpkU09vZ1JtcFBXb2YtVDJTRFVrcFd6VEFneWc4Y2h4eA?oc=5",
+          "pub_kst": "12/09 23:48",
+          "lang": "ko"
+        },
+        {
+          "title": "Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes",
+          "source": "Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUDZCY2lJcjQ2ckh0RWRMaS1LZU1xSG5lX2JwQjk4VE1XWjk3WFNkNFREc2VTWHlrOXNNOW4zS3lMdG1IQmtTcEQtUTllX09CZHZLaHZJdHV4YlpaaHpSWHN6ZnBWd1VhZFloS25EVy1YVThfS09FbDFiMEJsSjU1bDFlRkhCUGZrSk5lZkRUZk5xeUFsVFhQRWNwcVo3bGJjWGM3emhlU0N0N3ktQlVnS0FXSWo5OFluMi1sc2EycUI?oc=5",
+          "pub_kst": "12/10 13:14",
+          "lang": "en"
+        },
+        {
           "title": "Nvidia says it may owe large fines as it reviews chip shipments in Taiwan",
           "source": "The Washington Post",
           "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNlVoNy1hbVdZU2NELTRhTG4zeGFVSGdWeUdhWEtOVi1OdHRtZXlfSWV0S3VKN3puSVJjQ293MVBjRldoYzYwQVZVRkNzcUNlazkxdnh6RWtwcy1yQmJRbkcxTG56TV9LbEdwX3Z6OHEzZXVfREhnRTc5U0dST0h1b3hiX1JJX2NnV2NQMl9RZmZTN0NNb1BBblJRdWlabGhRdHhELTh3b0MyOVY1Y2VjVmxIZk84b2lNSXZzX3l3?oc=5",
           "pub_kst": "12/10 14:45",
-          "lang": "en"
-        },
-        {
-          "title": "Nvidia cuts Jensen Huang’s pay to $1, warns of ‘material’ penalties risk",
-          "source": "Al Jazeera",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMkNVVGU3UVNjX1owaTVnV2E2X2oyNFRpZkR1M0xRbEd3Qk9hSV9rRk9MLXZMbnpLRlMwTUFHZlNzTEM4QVJpUVFqbUlLT3JMM3dlaGtOSHZuR3VhVV9RQXItb0JmT0lpdDgtbnZCVmJnODU1NVFab2o2bG85TGJJRjlTajIxblQwdi0tOEZ1Z0kxNTREdy0tVjF3VnJjN0NKZUUzWk94STdoMXVHXzB3SDJn0gG3AUFVX3lxTE85U3JncWk4RDFRWGI4a2ZuM3BKdGYwM0xLTnBBUWI4TG52ZlRENnQxMkVRREtyZDFaVnpkcFRjQXJFYjFtb2NNME5xdUp4dktlRUlGbm4wbEVaeUoyVkxGQXBQdVlJNWlROGwzTlU0Vk1rb1ZXMzdfcy1xSGc0R2xJZ3BGWHcySjlRWkZzTG9ab291YkJWaHY1U3lEMUlqd1ZYX0E5X2ZodUlNOXpyZWQtZGx5THhFZw?oc=5",
-          "pub_kst": "12/10 14:26",
           "lang": "en"
         }
       ]
@@ -123,17 +123,17 @@
           "lang": "ko"
         },
         {
-          "title": "Whats new with the Gemini agent",
-          "source": "Google Cloud",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcDA4cXkzajMyekJXaXJtaDF3VkZSYUtYVkVoMG5SZWk1VWpjVk91UERfLUVLY1ZCdmNBZktDSnNfcWFzc0R0OTd6RGp4NEhfc0lVYVBkZ1Z4YXBIMmRBdlBjdTJ4cEw4eUtVM1IxTUQ1dTV0Q2E5bUtGLXlmYllpR25nT05Db2M1?oc=5",
-          "pub_kst": "12/10 00:03",
-          "lang": "en"
-        },
-        {
           "title": "European Commission Designates Amazon and Microsoft as Gatekeepers for AWS and Azure",
           "source": "HPCwire",
           "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTE53WU9LTnJQRS1NQUQzajNuTTRzT19PR2Zwc0djVFo1R1FPNWdQVEFEVzY2SXBwTXdJZVNsbkhESzUtNlVqNHIxbnp1Q0YydjU3RFFOc1BNalZZR3B4bW43ZVBNenVuaW5XcmtYVTY4NXA3RHF3enFKUVQxMzUyRG84NF93WEd2dzNwRkYya3ZETlREVktuc1pyTV9tTkROWXlEZmRHUmlOTE8yOGFQZW5LQ3QzV3FpTWtpb1RUYVJPZUVGOEJac3FxU2tSM0E?oc=5",
           "pub_kst": "12/10 08:36",
+          "lang": "en"
+        },
+        {
+          "title": "Whats new with the Gemini agent",
+          "source": "Google Cloud",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcDA4cXkzajMyekJXaXJtaDF3VkZSYUtYVkVoMG5SZWk1VWpjVk91UERfLUVLY1ZCdmNBZktDSnNfcWFzc0R0OTd6RGp4NEhfc0lVYVBkZ1Z4YXBIMmRBdlBjdTJ4cEw4eUtVM1IxTUQ1dTV0Q2E5bUtGLXlmYllpR25nT05Db2M1?oc=5",
+          "pub_kst": "12/10 00:03",
           "lang": "en"
         }
       ]
@@ -168,17 +168,17 @@
           "lang": "ko"
         },
         {
+          "title": "Humanoid robot soldier wows China air show, but combat use may be years away",
+          "source": "Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRnNleXp6SnNDUXhqQmVMaHVkMG00TjJwb2JtXzJ6YzRNTDJoakFNMlFnVDVCNmg2TElrU2doSDdEYjE3LTNXdW0tdU1CWUxvUWxGcGR3X19tcjRfN3B1RVQxX3FaNURPaXpxZHRMMEs5S3VZY1RKRzBYMWhzVzNpWGczenNYYTZEbHg2WDFLWHB6bmZvZ2VyeGYwQkRpWUVLZExtUGgzeHh4c0lxZ2x2amVpRnQ2SW5hLWdJ?oc=5",
+          "pub_kst": "12/10 10:57",
+          "lang": "en"
+        },
+        {
           "title": "Turkish engineers build world's tallest AI-driven humanoid robot",
           "source": "US Muslims",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPakRuRHFpQjhycDR1b2xEQTF6TGxEQjZ4c1RvT0tkb3pELVFpazh2MTZHSUc3Q2l0bXNDTDIxemduTzlET2xJbzZ4TXNfLVFSZ3ZkNEpsVGpHMHlTNnhjclZuZFpva2JKZThYMEFkcVFPRGVGSHIzZFFvN0dKRHFMYWRDd0ozSVVPRFBFbTI3WnZwMEZraW5HVGQxNzhIbVd4NGpLUjk2OE9WbDFnN1k4b25NVdIBswFBVV95cUxPakRuRHFpQjhycDR1b2xEQTF6TGxEQjZ4c1RvT0tkb3pELVFpazh2MTZHSUc3Q2l0bXNDTDIxemduTzlET2xJbzZ4TXNfLVFSZ3ZkNEpsVGpHMHlTNnhjclZuZFpva2JKZThYMEFkcVFPRGVGSHIzZFFvN0dKRHFMYWRDd0ozSVVPRFBFbTI3WnZwMEZraW5HVGQxNzhIbVd4NGpLUjk2OE9WbDFnN1k4b25NVQ?oc=5",
           "pub_kst": "12/10 10:53",
-          "lang": "en"
-        },
-        {
-          "title": "AI parenting tools spark debate over outsourcing family life",
-          "source": "Mashable",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5oYUhiUkpKMnhqblQwbldGdDhBaDVOWHlRSm5wVW1RME1RbHluNlNuLTl3aHFwaGQ5XzhScGxLTjR4WU9FQlpjcWNmMk1yVVlPa0tlVWpHY1JBQnhzUjRSRlJNYTA4RzZEWGlObGhJRUV4c2Y0cHI0?oc=5",
-          "pub_kst": "12/10 13:10",
           "lang": "en"
         }
       ]
@@ -191,10 +191,10 @@
       "query": "(오픈 웨이트 OR 허깅페이스 OR 파인튜닝 OR RLHF OR vLLM OR SGLang OR Ollama OR 로컬 LLM OR 깃허브 AI)",
       "en_query": "(\"open weights\" OR \"Hugging Face\" OR \"fine-tuning\" OR \"Looped Transformer\" OR vLLM OR SGLang OR Ollama OR \"Apache 2.0\" LLM)",
       "article": {
-        "title": "2027년 AI 표준 아키텍처",
-        "source": "요즘IT",
-        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5namV5T3ptLWh6bWVjOU5YLWRsSEZqRm8wNUs2SV96SmtwZmQ2UmVhazVVZGhzN0QxYmlyaHBmRHpBZDEwN3JBSFJJOHNYbTRfWUk1QnR5ckxfdw?oc=5",
-        "pub_kst": "12/10 06:13",
+        "title": "대규모 AI 모델 로컬 구동의 새 해법, 미니 데스크톱",
+        "source": "www.itworld.co.kr",
+        "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxPQ1ZTTlYzOF9IWEZMb1oyUnF1bVBQeWJ5U0xnTTVYdnN6QW0zSHVxZzFFN3NLc285SjJCOTlMTEF6LUZYTDNVRWJEUHIyajlWcE1WeFpCaHFwQTJpOFlDbFpldFMzbUMxVFdGdThPakM3S0d2RFFOdXBGVy1xY0xKY2ZtSmFmWW02VnQwUzNMbnBCVUJLc0dMVG95QUJhd05jTElEYk9BYkJQeUFXajdiYkYzNml0WHNnSVA1cEpLc2tQLUFpTnM0UXJkWnBmSlpkc1A1TVQ5QmM3dGVFamtfV3VWdDdNcnpfY194X1o2RVdPdE1sTjV2NHlKcFdOZml6QmNDTlp2VDNoNWRhOGJiY09LTDUtak1MLV9NMDRDSFRTYTk1OHZSQjVheWV5OTg5RnF3SjRfZFc3YS1uRjF0VXZoYno3RW1fdFNpNQ?oc=5",
+        "pub_kst": "12/08 16:47",
         "lang": "ko"
       }
     },
