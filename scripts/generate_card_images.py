@@ -711,10 +711,17 @@ def _build_numeric_reference_text(brief_items: List[dict], factcheck_data: Optio
         for r in factcheck_data.get("results") or []:
             if not isinstance(r, dict):
                 continue
+            verdict = str(r.get("verdict") or "").strip().lower()
+            if verdict and verdict not in ("verified", "corrected"):
+                continue
+            hl = r.get("headline") or r.get("source_headline") or r.get("title") or ""
+            checks = r.get("checks") or []
+            check_parts = [str(c).strip() for c in checks if str(c).strip()] if isinstance(checks, list) else []
             ev = r.get("evidence") or r.get("verified_summary") or r.get("reason") or ""
-            hl = r.get("source_headline") or r.get("title") or ""
-            if hl or ev:
-                lines.append(f"[팩트체크원문] {hl} | {ev}")
+            if ev and ev not in check_parts:
+                check_parts.append(str(ev).strip())
+            if hl or check_parts:
+                lines.append(f"[팩트체크원문] {hl} | {' / '.join(check_parts)}")
     return "\n".join(lines)
 
 

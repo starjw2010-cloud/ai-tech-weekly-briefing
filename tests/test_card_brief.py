@@ -618,6 +618,59 @@ class ComicPipelineTests(unittest.TestCase):
             self.assertTrue(any(d.startswith("숫자:") for d in news_card["final_diffs"]))
             self.assertIn("02.jpg", saved_fc["image_text_eval"]["needs_review_files"])
 
+    def test_numeric_check_uses_verified_and_corrected_factcheck_checks_opus_5_5_case(self):
+        """2026-12-10 IT 01.jpg '오퍼스·소넷 5.5' 회귀 테스트: brief 요약에 없어도 factcheck.json results[].checks(verified/corrected)에 근거가 있으면 통과."""
+        brief_items = [
+            {
+                "title": "구글 제미나이 에이전트 출시",
+                "summary": "구글이 기업용 AI 에이전트를 출시했다.\n클로드와 오픈AI 모델까지 허용해 멀티모델 업무 환경 구축에 나섰다.",
+                "source_name": "전자신문",
+                "url": "https://etnews.com/1",
+            }
+        ]
+        fc_data = {
+            "results": [
+                {
+                    "attempt": 1,
+                    "candidate_id": "C1",
+                    "headline": "구글, 기업용 AI 에이전트 정식 출시…오픈AI·앤트로픽 모델도 지원",
+                    "verdict": "verified",
+                    "checks": [
+                        "기업 관리자가 앤트로픽의 '클로드 오퍼스 5.5'와 '클로드 소넷 5.5'를 선택해 사용할 수 있으며, 다음 주부터 오픈AI 모델도 프리뷰 형태로 지원할 예정임을 확인함",
+                    ],
+                },
+                {
+                    "attempt": 1,
+                    "candidate_id": "C2",
+                    "headline": "미확인 루머",
+                    "verdict": "unverified",
+                    "checks": ["미확인 수치 99% 포함"],
+                },
+            ]
+        }
+        ocr_comic = {
+            "main_title": "구글 제미나이 에이전트 출시",
+            "subtitle": "클로드·오픈AI까지 품은 기업용 멀티모델",
+            "panels": [
+                {"heading": "1. 기업용 AI 출시", "speech": "구글 새 AI가 기업에 왔어!", "caption": "웹·모바일 기업용 에이전트 출시"},
+                {"heading": "2. 클로드도 선택 가능", "speech": "관리자가 클로드도 고를 수 있어!", "caption": "오퍼스·소넷 5.5 모델 선택 지원"},
+            ],
+            "extra_texts": ["제미나이", "클로드", "오퍼스 5.5", "소넷 5.5"],
+            "real_logos_detected": [],
+        }
+        # verified checks 에 5.5 근거가 있으므로 오탐 없이 통과
+        diffs = gci.check_card_numbers_against_brief(
+            ocr_comic, "comic_page_1", brief_items, factcheck_data=fc_data, date_str="2026-12-10", evaluator=None
+        )
+        self.assertEqual(diffs, [])
+
+        # 반대로 unverified 항목에만 있는 99% 는 근거로 인정되지 않아 탐지되어야 함
+        ocr_unverified_num = {"title": "루머", "body": "점유율 99%를 기록했다."}
+        u_diffs = gci.check_card_numbers_against_brief(
+            ocr_unverified_num, "news", brief_items, factcheck_data=fc_data, date_str="2026-12-10", evaluator=None
+        )
+        self.assertTrue(any("99%" in d for d in u_diffs), u_diffs)
+
 
 if __name__ == "__main__":
     unittest.main()
