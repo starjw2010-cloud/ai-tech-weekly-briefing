@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-11",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C10",
+      "headline": "Jensen Huang Pledges to Remake Nvidia’s Chip Business to Prevent Smuggling",
+      "verdict": "corrected",
+      "checks": [
+        "고유명사·발표 주체: 엔비디아(Nvidia) 젠슨 황(Jensen Huang) CEO가 2026년 12월 10일(현지시간) 미 하원 정보위 청문회 서면 발언에서 해외 지역 클라우드 업체 대상 사업 모델 개편을 약속(Pledges to Remake)",
+        "세부 내용: 시스템 소유권 유지(임대 방식 전환), 정기 현장 점검, 위치 검증 기술 도입을 최신 베라 루빈(Vera Rubin)부터 적용 예정"
+      ],
+      "issues": [
+        "초안의 '도입했다', '한층 강화됐다'는 표현이 이미 완료된 조치와 결과처럼 서술돼 있어, 원문의 '개편 약속·계획' 시제에 맞게 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C2",
+      "headline": "中 AI스타트업 딥시크, 기업가치 2,500억 달러 목표 IPO 추진",
+      "verdict": "corrected",
+      "checks": [
+        "숫자·가치: IPO 목표 기업가치 약 2,500억 달러(약 330조~332조 원), 2026년 10월 투자 유치 당시 가치(6,000억 위안 이상, 약 860억~900억 달러) 대비 약 3배",
+        "날짜·일정: 2027년 2월 초(2월 6일 춘제 전) 상하이 증시(커촹판) 상장 신청 서류 제출 목표, 실제 상장은 2027년 중반 전망",
+        "배경: 미국의 대중국 AI 칩 수출 규제 및 글로벌·중국 AI 밸류에이션 우려 속에서 추진"
+      ],
+      "issues": [
+        "초안의 '내년 2월 상하이 상장'은 실제 상장 시점이 아니라 '상장 신청 서류 제출 목표 시점(2월 초)'이므로 '상장 신청 추진'으로 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C24",
+      "headline": "카카오, 온디바이스 옴니모달 AI 모델 오픈소스 공개…기기에서 텍스트·이미지·음성 이해",
+      "verdict": "verified",
+      "checks": [
+        "고유명사·일정: 카카오가 2026년 12월 11일 온디바이스 옴니모달 AI 모델 'Kanana-2-o-1.3b'를 허깅페이스에 오픈소스 공개",
+        "숫자·기능: 1.3B(13억 매개변수) 경량 모델로 기기 내에서 외부 서버 전송 없이 텍스트·이미지·음성 처리",
+        "라이선스: '카나나 오픈 라이선스(Kanana Open License)' 적용으로 조건에 따른 상업적 활용 지원 및 AI 활용 문턱 완화"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C41",
+      "headline": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
+      "verdict": "corrected",
+      "checks": [
+        "고유명사·수치: CVE-2026-142748('NemesIIS'), Windows IIS 환경의 .NET Framework(ASP.NET) 원격 코드 실행 결함, CVSS 9.8점",
+        "피해 현황: 12월 9일 이후 다수 공격자에 의해 대규모 악용 발생(Huntress 기준 3,200여 개 서버 침해 관측)",
+        "패치·권고: 마이크로소프트(MS)는 2026년 12월 8일 정기 패치 화요일에 .NET Framework 보안 패치 배포, 미 CISA는 12월 9일 KEV 등록 및 10일 즉시 업데이트 촉구"
+      ],
+      "issues": [
+        "초안의 '긴급 패치'는 12월 10일 배포된 별개 IIS 취약점(CVE-2026-105519) 패치와 혼동한 표현으로, CVE-2026-142748은 12월 8일 정기 보안 패치로 배포되어 '보안 패치'로 수정함"
+      ]
+    }
+  ],
+  "comic_script_factcheck": {
+    "topic": "엔비디아 해외 칩 임대 전환 추진",
+    "source_name": "The New York Times",
+    "corrected": false,
+    "corrections": []
+  },
+  "image_text_eval": {
+    "total_cards": 2,
+    "passed_cards": 2,
+    "total_regenerations": 1,
+    "needs_review_files": [],
+    "cards": [
+      {
+        "file": "01.jpg",
+        "kind": "comic_page_1",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "main_title": "엔비디아 AI 칩 임대 전환 추진",
+          "subtitle": "밀반출 막으려 해외 클라우드 공급 방식 개편 계획",
+          "panels": [
+            {
+              "panel_no": 1,
+              "heading": "1. 밀반출 막을 새 계획",
+              "scene": "안경을 쓴 주황 호랑이 어흥이가 뉴스 화면을 가리키며 걱정스러운 표정으로 말한다. 화면 옆에는 어두운 망토를 쓴 수상한 로봇이 AI 칩 상자를 몰래 옮기려다 멈춰 서 있다.",
+              "badges": [
+                "엔비디아"
+              ],
+              "speech": "칩 밀반출을 막으려 방식을 바꾼대요.",
+              "caption": "엔비디아, 해외 공급 개편 약속"
+            },
+            {
+              "panel_no": 2,
+              "heading": "2. 팔지 않고 빌려준다",
+              "scene": "어흥이가 커다란 서버 장비를 가리키며 설명한다. 옆에서는 이름표를 단 귀여운 로봇이 고개를 끄덕이며 서류를 받아 들고 있다.",
+              "badges": [
+                "해외 클라우드"
+              ],
+              "speech": "소유권은 지키고 칩을 빌려줄 거래요.",
+              "caption": "해외 클라우드용 임대 방식 전환"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "엔비디아 AI 칩 임대 전환 추진",
+          "subtitle": "밀반출 막으려 해외 클라우드 공급 방식 개편 계획",
+          "panels": [
+            {
+              "heading": "1. 밀반출 막을 새 계획",
+              "speech": "칩 밀반출을 막으려 방식을 바꾼대요.",
+              "caption": "엔비디아, 해외 공급 개편 약속"
+            },
+            {
+              "heading": "2. 팔지 않고 빌려준다",
+              "speech": "소유권은 지키고 칩을 빌려줄 거래요.",
+              "caption": "해외 클라우드용 임대 방식 전환"
+            }
+          ],
+          "extra_texts": [
+            "엔비디아",
+            "해외 클라우드"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "02.jpg",
+        "kind": "comic_page_2",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "main_title": "엔비디아 AI 칩 임대 전환 추진",
+          "subtitle": "밀반출 막으려 해외 클라우드 공급 방식 개편 계획",
+          "panels": [
+            {
+              "panel_no": 3,
+              "heading": "3. 현장 점검과 위치 확인",
+              "scene": "어흥이가 탐정 모자를 쓰고 돋보기로 데이터센터 안의 서버 칩을 꼼꼼히 살피고 있다. 옆에서는 점검표와 지도 핀을 든 로봇이 위치를 확인하는 시늉을 한다.",
+              "badges": [],
+              "speech": "현장 점검과 위치 검증도 할 거래요.",
+              "caption": "정기 현장 점검·위치 검증 도입 예정"
+            },
+            {
+              "panel_no": 4,
+              "heading": "4. 최신 칩부터 적용 예정",
+              "scene": "어흥이가 반짝이는 차세대 칩 모형을 손에 들고 활짝 웃으며 엄지를 치켜세운다. 옆에 선 평범한 직장인이 방패 그림을 들고 고개를 끄덕인다.",
+              "badges": [
+                "베라 루빈"
+              ],
+              "speech": "베라 루빈부터 적용할 계획이에요!",
+              "caption": "베라 루빈부터 공급망 통제 강화 계획"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "엔비디아 AI 칩 임대 전환 추진",
+          "subtitle": "밀반출 막으려 해외 클라우드 공급 방식 개편 계획",
+          "panels": [
+            {
+              "heading": "3. 현장 점검과 위치 확인",
+              "speech": "현장 점검과 위치 검증도 할 거래요.",
+              "caption": "정기 현장 점검·위치 검증 도입 예정"
+            },
+            {
+              "heading": "4. 최신 칩부터 적용 예정",
+              "speech": "베라 루빈부터 적용할 계획이에요!",
+              "caption": "베라 루빈부터 공급망 통제 강화 계획"
+            }
+          ],
+          "extra_texts": [
+            "베라 루빈"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      }
+    ]
+  }
+}

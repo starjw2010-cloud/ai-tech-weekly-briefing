@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-11",
+  "generated_at_kst": "2026-12-11 09:25:54 KST",
+  "pinned_topics": [],
+  "deep_dives": [
+    {
+      "code": "01",
+      "domain": "AI 모델 · 에이전트 · 오픈 웨이트",
+      "region_tag": "실리콘밸리 · 글로벌 AI 랩 · 오픈소스",
+      "kr_query": "(오픈AI OR 앤스로픽 OR 구글 딥마인드 OR 오픈 웨이트 OR 허깅페이스 OR 파인튜닝 OR 로컬 LLM OR AI 에이전트)",
+      "en_query": "(OpenAI OR Anthropic OR \"Google DeepMind\" OR \"Thinking Machines\" OR \"open weights\" OR \"Hugging Face\" OR DeepSeek OR Qwen OR \"fine-tuning\" OR \"AI agent\")",
+      "slide_page": "3p 심층분석",
+      "articles": [
+        {
+          "title": "AI 에이전트 시대, 클라우드 인프라 전면 재편...성능·비용·신뢰성 확보 경쟁",
+          "source": "지티티코리아",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAzcFhVclAzeHc1SlViOW9jMjc1Y3FBQlgzb0x2dnR4UE10MFdfaHRpaV9PaktIUjc4dHlBMVhOcUptUzZxQWE1NzIzRDBNSWFaaFp4ZU1lRTQyQ0h1SV9xT0lhLW5SRU9raVE?oc=5",
+          "pub_kst": "12/11 00:40",
+          "lang": "ko"
+        },
+        {
+          "title": "中 AI스타트업 딥시크, 기업가치 2,500억 달러 목표 IPO 추진",
+          "source": "IT비즈뉴스",
+          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UdVFaRmFlWTVHcGNybUZia0E2c1VlUFJ6dVU0dWZBNGdmNEtKd1hKZEpsbXFBZGhudTNPaXNNRTIzZlVBWFZjSTd2RnBNUkVVeFh4WDMwRl9Sa3F4LURmZm56MTJjUXR2VVk2SQ?oc=5",
+          "pub_kst": "12/11 09:00",
+          "lang": "ko"
+        },
+        {
+          "title": "[기술·오픈모델] 책 여러 권 한 번에…미니맥스 ‘M4’ 100만 토큰",
+          "source": "코인리더스",
+          "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBpVEw0ZktoOXNPSEU0aHVteDhMem5wYzhjMW96dVNoT0FGNVhId0F0WWNUcWlGQzZzQmJaNk9OX0xZVnhQRzRTU3lR?oc=5",
+          "pub_kst": "12/10 19:31",
+          "lang": "ko"
+        },
+        {
+          "title": "Understanding the acceleration in AI capabilities",
+          "source": "Anthropic",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE51QTRxWnJTTHRGM29tMWU3Q3BGX1p6S0JUNzVfSmRZa19WcTJqMjZ2U2Y0UnkybkExQk5CbVRNTHdUQWx0RC1qYlp0TFk5MU16b1lRUTdzT3pJeTlIeDQtekd6RWN6X09iaU1adUtLNHU0STFR?oc=5",
+          "pub_kst": "12/11 07:05",
+          "lang": "en"
+        },
+        {
+          "title": "Reconstructing molecular structures with AI",
+          "source": "OpenAI",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB5YmVKS01iUlNfRFU4OFAzM1U2aVB1OVJTNTJuejZvdnR6ak1Hdm5pbjBvb2Fja29mbnN0eUlPbmJOOWs5ejBiWGx3QWJpbm9FUzFtQW9CV0x2V2ZTZjl5MTV1UTNoZ1lkYmJtMm9Mc1c2aUtHTjBRRg?oc=5",
+          "pub_kst": "12/11 05:31",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "domain": "AI 반도체 · 인프라",
+      "region_tag": "미국 · 대만 · 한국",
+      "kr_query": "(엔비디아 OR TSMC OR HBM OR AI 반도체 OR SK하이닉스 AI OR 데이터센터 전력)",
+      "en_query": "(NVIDIA OR TSMC OR HBM OR \"AI chip\" OR \"data center\" OR Rubin OR Blackwell)",
+      "slide_page": "4p 심층분석",
+      "articles": [
+        {
+          "title": "빅테크 AI칩 직구·추적 시대 개막… 이수페타시스·LS ELECTRIC 수주 랠리 시동?",
+          "source": "핀포인트뉴스",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9IeW8yNjFmT1RiZ1VOUWVBOVJBQWs4d0ota3dsV0VlS1A1MUlRTkpNN2E0QldXc3laX0RLMTZTeTMybldCMlBtMU42NlZYTVd5aFlMRklWS0tGbm84TE82WmlOM2hsUmNVa2RmMkxUcVpxc09YQWNB0gF3QVVfeXFMT0h5bzI2MWZPVGJnVU5RZUE5UkFBazh3Si1rd2xXRWVLUDUxSVFOSk03YTRCV1dzeVpfREsxNlN5MzJuV0IyUG0xTjY2VlhNV3loWUxGSVZLS0ZubzhMTzZaaU4zaGxSY1VrZGYyTFRxWnFzT1hBY0E?oc=5",
+          "pub_kst": "12/11 06:51",
+          "lang": "ko"
+        },
+        {
+          "title": "첨단산업 전력수요 급증에 탄소중립·녹색성장 기본계획 수립 지연",
+          "source": "기후에너지데이터뱅크",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9zVTk1SkRpSDVmN1hWQlJkTWx1TW53QVljN2V1ZVQ2ejdfRXZmWmdpVmpYUTJtOGJfTFl4UlliXzFYd0ppUUtxWXR6VFZveUh2ckpXdW5WcDJveDZzaUE?oc=5",
+          "pub_kst": "12/10 17:10",
+          "lang": "ko"
+        },
+        {
+          "title": "AI 추론 비용·전력 절감...GPU·데이터플로 칩으로 연산 분리",
+          "source": "지티티코리아",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pNmxZWmxDYUVjX0tpQ2RQLVZ6Z1B2aG53VmhhcU9fZlp4Tmgwb196S2haZXI0VkRQejFYZTlvNkZFZ1lFUmdpcHdfUlZRamJsZndMQVU2VVV3R2dxbVB1Rk84QUFTNTRQdlE?oc=5",
+          "pub_kst": "12/11 06:00",
+          "lang": "ko"
+        },
+        {
+          "title": "Jensen Huang tells lawmakers Nvidia will overhaul chip sales outside the U.S.",
+          "source": "NPR",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWU1WYVZOaENsbTJEN1FkMy1fbjNXVk9JY2hnUmkyaGc4UTB4OWF3MnVMeXI0RnBEU0JET0w5dExOM2QzNHo0UWoyRlV2UXFxdUlrSFhkVFpFRU9iS3JTTmcwSDFOOGkxNVMzbHZNREtaRTA1NnNvZE1hcWVpYVlVQWJQc2hoQXliX1ZRSjRPbUN0RHFUTnc?oc=5",
+          "pub_kst": "12/11 05:19",
+          "lang": "en"
+        },
+        {
+          "title": "Jensen Huang Pledges to Remake Nvidia’s Chip Business to Prevent Smuggling",
+          "source": "The New York Times",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQN0lMSFRXWHBQNk8tZ0dfM0JCeDM3dXh6bTJGTUFvYldkenc3N19VZ2gxM1VGWXRpMmJLbFdIenY0cFB5N3hSRU9DZzFEUmNVeEdJYmhBb1J0RkpPTVM2dV9IcTZWcENCMHphTlJsN2tZRXZKNDJ0NDVVYVRSUnBCT0h4bXFLR1NVMWc?oc=5",
+          "pub_kst": "12/11 08:03",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "domain": "빅테크 · 클라우드 · SaaS",
+      "region_tag": "북미 빅테크 · 엔터프라이즈",
+      "kr_query": "(마이크로소프트 AI OR AWS OR 구글 클라우드 OR 애플 AI OR 메타 AI OR 빅테크 설비투자)",
+      "en_query": "(Microsoft Azure OR AWS OR \"Google Cloud\" OR \"Big Tech\" AI OR Apple AI OR Meta AI)",
+      "slide_page": "5p 심층분석",
+      "articles": [
+        {
+          "title": "다올투자증권 “AI 데이터센터 수요 견조…자금조달 경쟁력에 기업별 희비 갈릴 것”",
+          "source": "이투데이",
+          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5BOGRqNDk2RERMWUFYZmFFTEYzZno3NHE5Y3E3cjVvc3p4QlVkQ2hydVpldkRqZmIxRVI2OGdYQ3N5U2ZBUk1BSng3MElUclJIZFkyUA?oc=5",
+          "pub_kst": "12/11 07:44",
+          "lang": "ko"
+        },
+        {
+          "title": "Microsoft Corp (MSFT) 주식 움직였습니다 하락 3.24%에 12월10일: 변동 원인",
+          "source": "TradingKey",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMktmTnVrYzhtcXZjeDRIaWRiU1E3TVNLR0c4SkEyZUJTLWpqWHVERTlvTFhJRDctbVd2dTE5WXo2bHRPWXpmTG1pWHppb0ZnVW84M2FJVkxpOGNRVHNJUVdoMlZoYTA4T0lMbkdZQnNCMS1lVjJWSjRhdFN5QlMzd1NvWGVWdTJiUVJUcmpxUQ?oc=5",
+          "pub_kst": "12/11 04:17",
+          "lang": "ko"
+        },
+        {
+          "title": "오라클 주가 고점 대비 −60%, 함정인가 바닥인가… 12월 15일 새벽 실적에서 볼 숫자 3개",
+          "source": "네이버 프리미엄콘텐츠",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQck9ZUExQcVpDbnplM3F2TUNiZnhqQWlTUFJ3Z1doYnQzNjRVLXkxeWpmQktReGtjaW0ycDVPeWJhV3doWHEyMlNybTlnNUd2cm9YSGYwX3lPQnhRUUtsVjBTUnVXRS1BVVZRTGJ2bmJyRWRpcDFRdWFxcWhwS2FXNzBHMzJWTVlPbzliQ2Nxc2lXemx1?oc=5",
+          "pub_kst": "12/10 10:13",
+          "lang": "ko"
+        },
+        {
+          "title": "AI and Cloud Consulting for Nonprofit Organizations: A Practical Guide",
+          "source": "Reply",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQ0diWExQS1l2RElLdmp0cTMxOVBXcVo4VTA4SkVYQWVhZUotai1oeVVIRWtmTlRjUWRmSVNpRmpQUVp6a1JwTUt1WkxSci1FbDFqTUdMbjB2T29fWUw1NFJkRUZaXzlnWmZBTGtvd20yM0ZvRjFtb2JtaGtMb2VLOUp6ZnBMNjlTbGhCSVZ3eVk4V1pfYklTNjF5Sno3WlZKN2pyUFVxdExFdl91MVd6ejkzN1dkT0l6djBzVw?oc=5",
+          "pub_kst": "12/11 05:33",
+          "lang": "en"
+        },
+        {
+          "title": "On the home turf of AWS and Azure, HP pitches a way around runaway AI cloud bills",
+          "source": "GeekWire",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZ1JJeWlBQnk5Z2VGVEU2dnc5NkJ5MjZ5ZEE4eXkyNDVuMm85RzFjLUlqaHFMVXplYVJZY21mRU4xMUtqT2ZjdVY1dnZ4RFltTXlERHRqWjk5WkZIRV85bFJBTmtIdjRGMjVzMTFSYk82bTFpSEFlNzJScTJNRzVSdW5tYktnN1B4M2Ytb1RpRDI1ZVlGU3ItVFRLTUw3dHhLVS1IYURiRFFzYmtEc0NTTA?oc=5",
+          "pub_kst": "12/11 03:25",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "domain": "피지컬 AI · 보안 · 테크 정책",
+      "region_tag": "미국 · 유럽 · 글로벌 규제",
+      "kr_query": "(AI 규제 OR AI 안전 OR 사이버보안 AI OR 휴머노이드 로봇 OR 자율주행 AI OR EU AI법)",
+      "en_query": "(\"AI regulation\" OR \"AI safety\" OR \"EU AI Act\" OR humanoid robot OR cybersecurity AI)",
+      "slide_page": "6p 심층분석",
+      "articles": [
+        {
+          "title": "로봇 움직일 통신망의 진화…정부, ‘AI 고속도로’ 구축",
+          "source": "JTBC",
+          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAtQUh0VEE0ZEZOclpDWUg3Tzc4TFdwQzlsbmpmWUltQ0QtbldqN3BDSkJLV1VnVXl4SFY1S2FwbmhmUF85VWVObFM4dXNrMjhXbVVTZg?oc=5",
+          "pub_kst": "12/11 09:01",
+          "lang": "ko"
+        },
+        {
+          "title": "AI와 로봇이 만드는 안전하고 스마트한 건설 현장 속으로",
+          "source": "정책브리핑",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBkS3pmMmZud1Y5ZlVYNUVKSUNpSGVWTTI3d2ZscnlUV1l6R0FZZ0dhUm5BWjZ1OGdmUDMtellJX09mMVM1VndZZG8tcjRyU3h0TUh2ZWhOVHN5VUtGSXlXZFhqSzFHLUlsV2c?oc=5",
+          "pub_kst": "12/10 14:12",
+          "lang": "ko"
+        },
+        {
+          "title": "[Tomorrow is decacorn] [도구로보틱스] 순찰 로봇 생태계…하드웨어·관제 피지컬 AI 패러다임 제시",
+          "source": "비즈니스리포트",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB6NDdkTW9HMmJIR0JQNTZMWmI3VEdleWVXZ0FOQWxMaTRhQ21wbTBQVFRicUJxbXVydUVxVGZXTTRBVDBGNERJSTcyS2tKV29QNkp0VS1FQXdWOHRBVGtPOURkRWlhTmh3bWJ1akRRMA?oc=5",
+          "pub_kst": "12/11 06:10",
+          "lang": "ko"
+        },
+        {
+          "title": "Humanoid robot soldier wows China air show, but combat use may be years away",
+          "source": "Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRnNleXp6SnNDUXhqQmVMaHVkMG00TjJwb2JtXzJ6YzRNTDJoakFNMlFnVDVCNmg2TElrU2doSDdEYjE3LTNXdW0tdU1CWUxvUWxGcGR3X19tcjRfN3B1RVQxX3FaNURPaXpxZHRMMEs5S3VZY1RKRzBYMWhzVzNpWGczenNYYTZEbHg2WDFLWHB6bmZvZ2VyeGYwQkRpWUVLZExtUGgzeHh4c0lxZ2x2amVpRnQ2SW5hLWdJ?oc=5",
+          "pub_kst": "12/10 19:56",
+          "lang": "en"
+        },
+        {
+          "title": "AI robot brain can handle more than 40 household tasks",
+          "source": "Fox News",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5QSzg1N25WcGdPOTVNZm9rdU1XUEE1TUw0bENXbGxXdk9rUG9yNEtzWk1LVkY4OWVFLUFoSFljS3RoSUptaEFobVhFUDNuQXd5THhjMGVfdnNzMjFsUXdsYUtjTGJmVFZ1elJxU3YxWGU0eGhBeGxRctIBfkFVX3lxTE1IdERxcHA4bnpnV0J0MHFmUmE1a1NZcVA2MFRlaVhzV2l0eXNxLU44bnZOMjlzNml4NWpQLW5rQklaQlpVZWthblVodWRNVkFsaUhUTnRvQnVGNF9EU0hESGJwVlh6b2tsOWxTenowWEVwNTd6RVhNNnk3Q21JZw?oc=5",
+          "pub_kst": "12/11 04:15",
+          "lang": "en"
+        }
+      ]
+    }
+  ],
+  "quick_radar": [
+    {
+      "num": "01",
+      "tag": "오픈 웨이트·AI엔지니어링",
+      "query": "(오픈 웨이트 OR 허깅페이스 OR 파인튜닝 OR RLHF OR vLLM OR SGLang OR Ollama OR 로컬 LLM OR 깃허브 AI)",
+      "en_query": "(\"open weights\" OR \"Hugging Face\" OR \"fine-tuning\" OR \"Looped Transformer\" OR vLLM OR SGLang OR Ollama OR \"Apache 2.0\" LLM)",
+      "article": {
+        "title": "로컬·온디바이스 LLM의 실행 조건",
+        "source": "브런치",
+        "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBwbW5hdzNxWi1UaHl6RGNJcE50cFREU0tvaFJ0WTRudlBIbjBZZkUyWVZ3dTNYVXNoako4b2U5YUlwa2lOeThYY0RyRWFTNU1rZjB3?oc=5",
+        "pub_kst": "12/11 01:07",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "02",
+      "tag": "스타트업·VC",
+      "query": "(AI 스타트업 투자 OR AI 유니콘 OR 글로벌 VC AI OR AI 기업가치 OR AI IPO)",
+      "article": {
+        "title": "투자부터 IPO까지…韓에 러브콜 보내는 대만",
+        "source": "마켓인",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9DYzh2cXV3emJicndMZVFGZlQ5UHRMZzU4Q3FhUkZ0QUdma3Q5MFRfNk8wS3NzZFBmZG1JZjhqdUwzOHFkUmU4blRBRkZnWFN1RGQ4VjRFdG9pcE1VWHByQnZFTm9xY3dnSFlhLXdOU085UQ?oc=5",
+        "pub_kst": "12/10 16:55",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "03",
+      "tag": "국내 AI·빅테크",
+      "query": "(네이버 AI OR 카카오 AI OR 업스테이지 OR 뤼튼 OR SKT AI OR KT AI)",
+      "article": {
+        "title": "네이버 손잡은 한화, NC와 뭉친 육해공…방산업계 AI 합종연횡",
+        "source": "비즈워치",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44eEdKTElyMldXalFLWkd3VVE1Z0JuWUM1RUJONF9xSDAyWEpreHp4TzJ5U1JrNG9sQkY5Z2NkTXFzNW9vMnk0R1NBNUtBM0JkMzRHRjRHTXdZX1g5cnpmeW5hY0YzVk1pQ3YxXw?oc=5",
+        "pub_kst": "12/11 06:50",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "04",
+      "tag": "디바이스·온디바이스",
+      "query": "(온디바이스 AI OR AI PC OR AI 스마트폰 OR 갤럭시 AI OR 아이폰 AI OR 스마트글래스)",
+      "article": {
+        "title": "카카오, 온디바이스 옴니모달 AI 모델 오픈소스 공개…기기에서 텍스트·이미지·음성 이해",
+        "source": "카카오",
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ZQm9DbkpVY00wUE5icXl3cURCSWpBdE1QaE12ZXJQTWFYQ1dNUUViX3BUazYtcnBpZ2R3V1c2NGQtSEloMG1aVEdKcVdPX2otYVRLSmRn?oc=5",
+        "pub_kst": "12/11 08:08",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "05",
+      "tag": "클라우드·데이터",
+      "query": "(클라우드 장애 OR 데이터센터 투자 OR SaaS AI OR 벡터DB OR 엔터프라이즈 AI)",
+      "article": {
+        "title": "[모닝 리포트] 다올證 \"AI 수요 폭증에도 데이터센터 자금난…현금부자 기업이 승자\"",
+        "source": "뉴스핌",
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1nSE1BczNwSnowMVhTbG9zOHN6aFlONThqV0xQbGNucWk3eHg0YkFZdktZWE4wM3FGY2E3WG1rT1BNLWpVWTRlLW80Yl9QOUdVUzdBeW5vekpfQTVf?oc=5",
+        "pub_kst": "12/11 08:35",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "06",
+      "tag": "사이버보안",
+      "query": "(사이버보안 OR 랜섬웨어 OR 해킹 OR AI 보안 위협 OR 제로데이)",
+      "article": {
+        "title": "JP모건 회장, AI의 암호화 기술 위협 경고…美 상원에 규제 촉구",
+        "source": "KB Think",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBpa1FrY0l1N1dtejVOdGZpWlpjVm9iYW5QVV9DbHl0ZFBhRmwtM2tyN0R6THc0ZnpRVWJBenRQNGFPZHJlVnkwUHBVejV1dEZreUZZOWFuUk5WMC1jTXIyQ3p5U3pZTWo3OVNfbmpoYUFhdw?oc=5",
+        "pub_kst": "12/11 08:56",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "07",
+      "tag": "로보틱스·모빌리티",
+      "query": "(휴머노이드 OR 피지컬 AI OR 로보택시 OR 테슬라 옵티머스 OR 웨이모)",
+      "article": {
+        "title": "Musk Says Tesla Is Building Optimus “in Our Image.” To the Robots, “We Are the Gods”",
+        "source": "TIKR.com",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZWVjWkN1R0JRS3dyQk1VUXZ6N19BbUZjQ09JcU0yU3JLbTY5OThJNTBTVEVhWWgzU3hUSE14YV9DVXNTekZtMDJVbXpnSzkzZVZEYVdrTlI5LVlfRXdvcllvaDFXZUdnV29fV2ExSFlKUVRhOEZreXU4ekE2U0FRWHh3a3RPa0NaZEdweGhEZ3BEU0lYZHkyel85T3IwMmtwX0tpOWJXcEptQ1E?oc=5",
+        "pub_kst": "12/11 05:37",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "08",
+      "tag": "AI 정책·저작권",
+      "query": "(AI 저작권 OR AI 기본법 OR AI 소송 OR AI 규제 법안 OR AI 워터마크)",
+      "article": {
+        "title": "Google, SynthID에 C2PA 검사 기능 추가하고 이미지용 Verify AI 출시",
+        "source": "Unite.AI",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOd3VrQU9Nc0J5NFlMeTVKdElsVDFjZzBxMlNYaWROSWo3UDFOaHB5OVpuQ2JoVFM4eElMM21MRXhISHdJM2dEX1FIXy1YM2RRNXNCaDJNN1l0YUJPRzBvejhYTFE2blJwNnktbzlPckhMWXc2UWV0d1A0V3A5OUI1T2xNbU5LQzctQ0RuUXhJR3BTeDROaEdDNA?oc=5",
+        "pub_kst": "12/11 02:35",
+        "lang": "ko"
+      }
+    }
+  ],
+  "global_tech_feeds": [
+    {
+      "title": "The Open Data Behind Nemotron Models",
+      "source": "Hugging Face Blog",
+      "link": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "pub_kst": "12/11 04:15",
+      "lang": "en"
+    },
+    {
+      "title": "Training the next Olmo with Google Cloud TPUs",
+      "source": "Hugging Face Blog",
+      "link": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "pub_kst": "12/11 00:05",
+      "lang": "en"
+    },
+    {
+      "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+      "source": "Hugging Face Blog",
+      "link": "https://huggingface.co/blog/qvac/transcribepsy2",
+      "pub_kst": "12/10 18:18",
+      "lang": "en"
+    },
+    {
+      "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+      "source": "Simon Willison AI",
+      "link": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+      "pub_kst": "2026-12-10",
+      "lang": "en"
+    },
+    {
+      "title": "sqlite-utils 4.3",
+      "source": "Simon Willison AI",
+      "link": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+      "pub_kst": "2026-12-10",
+      "lang": "en"
+    },
+    {
+      "title": "Quoting Claude Model 4",
+      "source": "Simon Willison AI",
+      "link": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+      "pub_kst": "2026-12-10",
+      "lang": "en"
+    },
+    {
+      "title": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
+      "source": "TechCrunch AI",
+      "link": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
+      "pub_kst": "12/11 06:20",
+      "lang": "en"
+    },
+    {
+      "title": "Google engineer resigns over ‘reckless pace of AI development’",
+      "source": "TechCrunch AI",
+      "link": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
+      "pub_kst": "12/11 06:14",
+      "lang": "en"
+    },
+    {
+      "title": "Gemini in Chrome can now automatically apply saved AI skills",
+      "source": "TechCrunch AI",
+      "link": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
+      "pub_kst": "12/11 03:49",
+      "lang": "en"
+    },
+    {
+      "title": "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude",
+      "source": "The Verge AI",
+      "link": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
+      "pub_kst": "2026-12-10",
+      "lang": "en"
+    },
+    {
+      "title": "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
+      "source": "The Verge AI",
+      "link": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+      "pub_kst": "2026-12-10",
+      "lang": "en"
+    },
+    {
+      "title": "Google’s new Gemini transcription models are built right into the app",
+      "source": "The Verge AI",
+      "link": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
+      "pub_kst": "2026-12-10",
+      "lang": "en"
+    },
+    {
+      "title": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
+      "source": "Ars Technica",
+      "link": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+      "pub_kst": "12/11 06:02",
+      "lang": "en"
+    },
+    {
+      "title": "Backblaze customer found a tracking pixel that sent user file names to LinkedIn",
+      "source": "Ars Technica",
+      "link": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/",
+      "pub_kst": "12/10 04:24",
+      "lang": "en"
+    }
+  ],
+  "mode": "daily"
+}

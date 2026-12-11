@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "track": "it",
+  "cover_line": "엔비디아 임대 전환과 딥시크 상장 추진",
+  "items": [
+    {
+      "title": "엔비디아 해외 칩 임대 전환 추진",
+      "summary": "엔비디아가 밀반출을 막으려 해외 클라우드용 칩 임대 전환을 밝혔다.\n소유권 유지와 현장 점검으로 AI 칩 공급망 통제를 강화할 계획이다.",
+      "source_name": "The New York Times",
+      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQN0lMSFRXWHBQNk8tZ0dfM0JCeDM3dXh6bTJGTUFvYldkenc3N19VZ2gxM1VGWXRpMmJLbFdIenY0cFB5N3hSRU9DZzFEUmNVeEdJYmhBb1J0RkpPTVM2dV9IcTZWcENCMHphTlJsN2tZRXZKNDJ0NDVVYVRSUnBCT0h4bXFLR1NVMWc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQN0lMSFRXWHBQNk8tZ0dfM0JCeDM3dXh6bTJGTUFvYldkenc3N19VZ2gxM1VGWXRpMmJLbFdIenY0cFB5N3hSRU9DZzFEUmNVeEdJYmhBb1J0RkpPTVM2dV9IcTZWcENCMHphTlJsN2tZRXZKNDJ0NDVVYVRSUnBCT0h4bXFLR1NVMWc?oc=5"
+    },
+    {
+      "title": "딥시크 330조 원대 상장 추진",
+      "summary": "딥시크, 2500억 달러 목표로 내년 2월 상하이 상장 신청 추진.\n미 수출 규제 속에서도 두 달 만에 몸값을 약 세 배로 높여 잡았다.",
+      "source_name": "IT비즈뉴스",
+      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UdVFaRmFlWTVHcGNybUZia0E2c1VlUFJ6dVU0dWZBNGdmNEtKd1hKZEpsbXFBZGhudTNPaXNNRTIzZlVBWFZjSTd2RnBNUkVVeFh4WDMwRl9Sa3F4LURmZm56MTJjUXR2VVk2SQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UdVFaRmFlWTVHcGNybUZia0E2c1VlUFJ6dVU0dWZBNGdmNEtKd1hKZEpsbXFBZGhudTNPaXNNRTIzZlVBWFZjSTd2RnBNUkVVeFh4WDMwRl9Sa3F4LURmZm56MTJjUXR2VVk2SQ?oc=5"
+    },
+    {
+      "title": "카카오 경량 옴니모달 공개",
+      "summary": "카카오가 기기에서 글·사진·음성을 처리하는 1.3B AI를 공개했다.\n외부 서버 전송 없이 작동하며 상업적 활용도 허용해 문턱을 낮췄다.",
+      "source_name": "카카오",
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ZQm9DbkpVY00wUE5icXl3cURCSWpBdE1QaE12ZXJQTWFYQ1dNUUViX3BUazYtcnBpZ2R3V1c2NGQtSEloMG1aVEdKcVdPX2otYVRLSmRn?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ZQm9DbkpVY00wUE5icXl3cURCSWpBdE1QaE12ZXJQTWFYQ1dNUUViX3BUazYtcnBpZ2R3V1c2NGQtSEloMG1aVEdKcVdPX2otYVRLSmRn?oc=5"
+    },
+    {
+      "title": "윈도 .NET 취약점 대규모 악용",
+      "summary": "윈도 닷넷의 위험도 9.8점 결함을 노린 해킹 공격이 대거 발생했다.\nMS가 보안 패치를 냈고 미 당국은 서버의 즉시 업데이트를 촉구했다.",
+      "source_name": "Ars Technica",
+      "source_url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+      "url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/"
+    }
+  ]
+}
