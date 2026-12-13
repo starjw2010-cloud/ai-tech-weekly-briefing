@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14",
+  "track": "it",
+  "cover_line": "중국 AI 공세와 칩·전력망 변수",
+  "items": [
+    {
+      "title": "중국 저가 모델로 쏠리는 AI 시장",
+      "summary": "오픈라우터 기준 미국 폐쇄형 모델 토큰 점유율이 20%대로 급락했다.\n중국 저가 오픈 모델이 오픈AI·앤트로픽의 수익 구조를 압박했다.",
+      "source_name": "WSJ",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeTEwa3lkUzBWcGNJaXRiNmJERzJuU0FWZkNMQTIwZnFYaTBMVEIyeW9GeGhXMWxlM1FuaTF0bThDVE5vSnhBU1lxeVVVN1dsUHNTWWVwY2dpZjM2aEprLTFkQ0JhRnF4RGN2NDdYNVd1d1g3cGU5eUxvaTRNNG1DU0lJeGM4bTg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeTEwa3lkUzBWcGNJaXRiNmJERzJuU0FWZkNMQTIwZnFYaTBMVEIyeW9GeGhXMWxlM1FuaTF0bThDVE5vSnhBU1lxeVVVN1dsUHNTWWVwY2dpZjM2aEprLTFkQ0JhRnF4RGN2NDdYNVd1d1g3cGU5eUxvaTRNNG1DU0lJeGM4bTg?oc=5"
+    },
+    {
+      "title": "엔비디아 칩 위치 추적 법안 추진",
+      "summary": "미 의회는 칩 위치 추적 법안을 추진하고 의원은 1ms 검증을 제안했다.\n젠슨 황의 반대 속 대중 첨단 반도체 수출 통제 수위가 높아졌다.",
+      "source_name": "WSJ",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWFV4WFBEM2lnZ2F1MDVQYklRN1hTeDJWa2Q3cXVrN0ZjN3MzeHJkMzh6WHJmSEl3R0xac2VKQ2tDeUx5eG5XWFktb1BuRjdONVpsb09VZG9FZGF3QzJzcmZ3Sll3b2dkX3ZUNWFENmI3T3IyMTdzWmxHcmNIX01jTzJMQ0hwSHpsRHNLQmp3NUthMDJfYkJPRFo4MXdjdkIyZmxUSkZYWQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWFV4WFBEM2lnZ2F1MDVQYklRN1hTeDJWa2Q3cXVrN0ZjN3MzeHJkMzh6WHJmSEl3R0xac2VKQ2tDeUx5eG5XWFktb1BuRjdONVpsb09VZG9FZGF3QzJzcmZ3Sll3b2dkX3ZUNWFENmI3T3IyMTdzWmxHcmNIX01jTzJMQ0hwSHpsRHNLQmp3NUthMDJfYkJPRFo4MXdjdkIyZmxUSkZYWQ?oc=5"
+    },
+    {
+      "title": "전력 막힌 MS, 부산 대신 일본",
+      "summary": "MS 부산 125MW AI 센터가 전력 인허가에 막혀 일본행이 검토됐다.\n전력 병목과 허수 신청 탓에 빅테크 투자 유치에 비상이 걸렸다.",
+      "source_name": "한국경제",
+      "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvaV9GRnpuaHpBRUZ4Z004NzNMUmtZaGk1UmdLMXF6RFd1OWRZVl84UkltUXJGMUhRaWw1clExcHBFNEJudFQzc3pJaUl4cjFncUJVeWlGUERSdw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvaV9GRnpuaHpBRUZ4Z004NzNMUmtZaGk1UmdLMXF6RFd1OWRZVl84UkltUXJGMUhRaWw1clExcHBFNEJudFQzc3pJaUl4cjFncUJVeWlGUERSdw?oc=5"
+    },
+    {
+      "title": "삼성, AI 칩 리벨리온 투자 검토",
+      "summary": "삼성전자가 국내 AI 추론 칩 리벨리온에 2억 달러 출자를 검토했다.\n파운드리·HBM 협력을 키우며 기업가치 5조 원 평가 기대를 높였다.",
+      "source_name": "지디넷코리아",
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tcEVlVWliN3FQRzhBRS1pSE5ZZXl4MUtIdmN2d29JTVpaMGdTbTlhOWJlY3hFMGttaVN0bU5HMDZud1JfVlR1R3h0WXNHa2VVUzBGUXNB?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tcEVlVWliN3FQRzhBRS1pSE5ZZXl4MUtIdmN2d29JTVpaMGdTbTlhOWJlY3hFMGttaVN0bU5HMDZud1JfVlR1R3h0WXNHa2VVUzBGUXNB?oc=5"
+    }
+  ]
+}

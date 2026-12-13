@@ -1,0 +1,359 @@
+{
+  "date": "2026-12-14",
+  "generated_at_kst": "2026-12-14 06:11:16 KST",
+  "pinned_topics": [],
+  "deep_dives": [
+    {
+      "code": "01",
+      "domain": "AI 모델 · 에이전트 · 오픈 웨이트",
+      "region_tag": "실리콘밸리 · 글로벌 AI 랩 · 오픈소스",
+      "kr_query": "(오픈AI OR 앤스로픽 OR 구글 딥마인드 OR 오픈 웨이트 OR 허깅페이스 OR 파인튜닝 OR 로컬 LLM OR AI 에이전트)",
+      "en_query": "(OpenAI OR Anthropic OR \"Google DeepMind\" OR \"Thinking Machines\" OR \"open weights\" OR \"Hugging Face\" OR DeepSeek OR Qwen OR \"fine-tuning\" OR \"AI agent\")",
+      "slide_page": "3p 심층분석",
+      "articles": [
+        {
+          "title": "베선트 \"AI 모델이 해킹 사고 내면 해당 AI 회사 경영진 책임\"",
+          "source": "TradingView",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WcWZucE0zb1lqNU50VDN0OVc2YlNoVDdEVWI1YWk3djhRYjJCX005dklPTG1UYy1sSGZ3Mmw1SEFDekJWZFRXaUFEcml2OWNfWXlPNkwyRWlISGlsS0gwZmJKNkZkaFVL?oc=5",
+          "pub_kst": "12/13 19:11",
+          "lang": "ko"
+        },
+        {
+          "title": "매출은 느는데 토큰 점유율 '빨간불'…오픈AI·앤트로픽의 딜레마",
+          "source": "디지털투데이",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5ocFdraXZJMUlFRDNyaWhuODRPTWlyZHY0ZTJyaGJrTVl5TEk4Y0tvWGRqV1ZMWFg5ZXZ6ekZSSGRRSmRfX3ltbl9CMWxDQ3hEQ2F0R0NJT0JXU01WVzl4dGw5b01Cd011RXlhZFc5a0FFVW8?oc=5",
+          "pub_kst": "12/13 09:07",
+          "lang": "ko"
+        },
+        {
+          "title": "파이토치로 기운 AI 개발 생태계…구글, 텐서플로 신기능 개발 중단",
+          "source": "지디넷코리아",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5OOGF6RHBxSnlpVWNPbGt1cnNRX2xtbUFnYXN4ekRKbGNqYlRrVlVuREVMTFZEcXVUWDVSa0hkN21aVnJzNkJta21kZUhZcmhpV0tGdEt3?oc=5",
+          "pub_kst": "12/13 07:20",
+          "lang": "ko"
+        },
+        {
+          "title": "OpenAI and Anthropic Are Threatened by a Mass Shift to Cheap Chinese Models",
+          "source": "WSJ",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeTEwa3lkUzBWcGNJaXRiNmJERzJuU0FWZkNMQTIwZnFYaTBMVEIyeW9GeGhXMWxlM1FuaTF0bThDVE5vSnhBU1lxeVVVN1dsUHNTWWVwY2dpZjM2aEprLTFkQ0JhRnF4RGN2NDdYNVd1d1g3cGU5eUxvaTRNNG1DU0lJeGM4bTg?oc=5",
+          "pub_kst": "12/14 03:24",
+          "lang": "en"
+        },
+        {
+          "title": "The AI race's ultimate endgame: One company",
+          "source": "Axios",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWS1rNmlhbmNxdkJfaU9FR1pxdEh4MGdOWUdlZDFCUUstcXJmVEhoREIzYzI0NHdOS05Jcl9MTkFRbFNxT2VKd2x6VzhuWDM3SzZDdUpaMDZiUy1tNHlEU2RLQnd2YnF5b1BweGdRWFV5UkFDeFQ2Qkt1c0sycFhhVzFEQQ?oc=5",
+          "pub_kst": "12/13 22:55",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "domain": "AI 반도체 · 인프라",
+      "region_tag": "미국 · 대만 · 한국",
+      "kr_query": "(엔비디아 OR TSMC OR HBM OR AI 반도체 OR SK하이닉스 AI OR 데이터센터 전력)",
+      "en_query": "(NVIDIA OR TSMC OR HBM OR \"AI chip\" OR \"data center\" OR Rubin OR Blackwell)",
+      "slide_page": "4p 심층분석",
+      "articles": [
+        {
+          "title": "SK하이닉스, GSA 어워즈 2년 연속 수상…AI 메모리 선도",
+          "source": "뉴스톱",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE02RmZHeXZDdVFxQ1h4dlZxcUpQSEIzX0J1NVQ5b3lxNi1QR3NyTTFtTUZ2bUNueG1nUXkwR2lVM19EcFNCelNFMS1nVUFkWnJ4ZXRFZ3F5UU9TOGJ5cFE?oc=5",
+          "pub_kst": "12/13 20:23",
+          "lang": "ko"
+        },
+        {
+          "title": "[월요아침] AI 시대의 전력경쟁력 요건",
+          "source": "남도일보",
+          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9lQl9Rbm9IbXlZTVA2cUVOajFCU3FRS3Y0N1paUHlrN3U2cjRsejJnSXdFQWVjLVBHNDhSTUFzVUdGYUhXSlVWX3dWaVAwb1NOUzllWHVDQ2ZaazRjOEhVVGZhMUlMUXRjRXB3V9IBcEFVX3lxTFA2U2JpMzRFdWVDQzBQN3FpR0dLb3ZySXUzUHprckVGS0IyeF9rNW1uYnh3MWJNSkt6TVVuVW52N3BCc1BEdFplcTFVMDd3cWl1VFpmTzhHWkVPMTk3X2tiajh2OWxacHFrNk02Nl9SckM?oc=5",
+          "pub_kst": "12/13 21:26",
+          "lang": "ko"
+        },
+        {
+          "title": "[이정윤 칼럼] '거품' AI 전력수요 믿고 원전 짓자는 위험한 도박...텍사스 ‘고객 없는 데이터센터’의 경고",
+          "source": "산경e뉴스",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE92cUlIeVB5R2xiNTQ0YnNKOXVCYkdqU0JvU05OYkoxcEJmUU9DcWFFRWs5VDFuYVQ0dVRWUklNS2t5MVhUOGpKajZKRjdaNERzX1pWUEF4Ym1ZYjFQUHBobEhwZVNuclU?oc=5",
+          "pub_kst": "12/13 20:01",
+          "lang": "ko"
+        },
+        {
+          "title": "'Just getting out of the way': Investors sell AI trade as Nvidia touches 2026 lows",
+          "source": "Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPcV92TTlhTEk2aXN4c2oyNkx3djJBa0xRenNaOWg2QkpCblAyd2xWR3dZVG1zUW01V0xLNU5kVTRxb0hBY2RJNFczRl9ZaWpWek1aOFdQZ0l3TG5DMW1udzR0SWNXY0FiSlhzQ0xLTnVuRjdDd0dhS3RvNE0wcnRuWGVjUmdYcVYxQnBqYkJMOGtTV3VxVmpvakZnblZTM1RnOGtCQWs1MGc3RHJBRzJodWZJWU1PR0E1Q08zNGdVTS1tendCUVFwal85cFRvYzc4Q1E?oc=5",
+          "pub_kst": "12/13 23:00",
+          "lang": "en"
+        },
+        {
+          "title": "The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China",
+          "source": "WSJ",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWFV4WFBEM2lnZ2F1MDVQYklRN1hTeDJWa2Q3cXVrN0ZjN3MzeHJkMzh6WHJmSEl3R0xac2VKQ2tDeUx5eG5XWFktb1BuRjdONVpsb09VZG9FZGF3QzJzcmZ3Sll3b2dkX3ZUNWFENmI3T3IyMTdzWmxHcmNIX01jTzJMQ0hwSHpsRHNLQmp3NUthMDJfYkJPRFo4MXdjdkIyZmxUSkZYWQ?oc=5",
+          "pub_kst": "12/14 02:00",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "domain": "빅테크 · 클라우드 · SaaS",
+      "region_tag": "북미 빅테크 · 엔터프라이즈",
+      "kr_query": "(마이크로소프트 AI OR AWS OR 구글 클라우드 OR 애플 AI OR 메타 AI OR 빅테크 설비투자)",
+      "en_query": "(Microsoft Azure OR AWS OR \"Google Cloud\" OR \"Big Tech\" AI OR Apple AI OR Meta AI)",
+      "slide_page": "5p 심층분석",
+      "articles": [
+        {
+          "title": "2026년 1~3분기 설비투자 기준 미국 상위 5대 기술 기업: 아마존 1,722억 달러로 선두, 오라클 636억 달러로 5위",
+          "source": "TradingKey",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOX2d3RmhXUUVjdHRyQVNFbXd4dU82MkhYc3VDdlJ6dUMwb3Q3ZkUyVENVVkZXa0tqTUE2eUtNSTNsV3ZoOW9ERWVhdTVwU3hmQVpRWXZWM3dNYndIZng2WFJaU0dVV24zWVBpZ1N0SmZuY0Q3TzBpaXVhc09qWkNfZjdQNnA2WG8yMThQU1NmV0N5YnRsempRNkNzZDVXVjhIMWdQZWVOdFY1b0tIRkswbnB0bF9wdFVnQi1admZRUE8?oc=5",
+          "pub_kst": "12/13 08:37",
+          "lang": "ko"
+        },
+        {
+          "title": "한국에 수조원 쏟아부으려던 MS…일본으로 눈 돌린 이유",
+          "source": "한국경제",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvaV9GRnpuaHpBRUZ4Z004NzNMUmtZaGk1UmdLMXF6RFd1OWRZVl84UkltUXJGMUhRaWw1clExcHBFNEJudFQzc3pJaUl4cjFncUJVeWlGUERSdw?oc=5",
+          "pub_kst": "12/13 17:41",
+          "lang": "ko"
+        },
+        {
+          "title": "AI로 수익 내는 기업에 집중… 앤스로픽·스페이스X 담았다[이런 펀드 어때요?]",
+          "source": "파이낸셜뉴스",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1QRFJ2NnBrSFFqdUdYUzhNMjRiN194VVAxbnY3VWJYR1hDWHJhN3U5V2dDcXZfOERVUzdxeF9xcEM4VWV3eF92ZGNuVVlyVEd3OEhBcmZDZWhUQQ?oc=5",
+          "pub_kst": "12/13 18:34",
+          "lang": "ko"
+        },
+        {
+          "title": "Nvidia, Microsoft Reportedly Rally Big Tech to Fight Washington’s Potential Open-Weight AI Crackdown: ‘Too Much Money on the Line’",
+          "source": "Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQd0ViOUhtWkZyMVltbVVRcnBHMUlhbXYyM0IxZWxLU2xITFdIOURvSzFJd25UOVMtTTFlbmRDVjNFUWRoSHU5cmw0Y3RDUHA2VTFsRDRTNHRnN0NwRmtaQy1tYkRDTlh4dzBTQnhxN0FhdFQxX2tBQ05aNzVWRTNzTVNETDFSMC1VT3EyQ1VtWmZVVG95WDlMdjY1amRENjJmcjBv?oc=5",
+          "pub_kst": "12/13 21:30",
+          "lang": "en"
+        },
+        {
+          "title": "Companies Delivered “10x or Even 50x Savings in the Cost per Token,” Says Microsoft’s AI CEO. Azure’s Margins Should Follow",
+          "source": "TIKR.com",
+          "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQaFdTdHV4cjNCbVZYQWZxeVpLNFJFWTdYVFpNMWNSOU5DQi1LUjNsaEhDU1llMmpqMFc4XzNnLU1obUpONDV5OE9MaVVsSFcxdkxPY3IwMGRhR1FHaUEyck5lLUNDVFNKRlNWbWZwaERRTWI4V3NUVXVTVHVWX09oVlo4X1hkVVdKR2xHNTRjb28zT2pPblEySHpJaGhkZUtPYnhxa1ZVcjBFOWZYTjhiOUlBS2VHaHNOOUdZOGcxa0R3V0JxeHJoa1BYVUhpaG0ybDNwTEpWQ3pqOXc?oc=5",
+          "pub_kst": "12/14 02:55",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "domain": "피지컬 AI · 보안 · 테크 정책",
+      "region_tag": "미국 · 유럽 · 글로벌 규제",
+      "kr_query": "(AI 규제 OR AI 안전 OR 사이버보안 AI OR 휴머노이드 로봇 OR 자율주행 AI OR EU AI법)",
+      "en_query": "(\"AI regulation\" OR \"AI safety\" OR \"EU AI Act\" OR humanoid robot OR cybersecurity AI)",
+      "slide_page": "6p 심층분석",
+      "articles": [
+        {
+          "title": "자동차 안전, 규제 대응을 넘어 엔지니어링의 본질로",
+          "source": "https://www.autoelectronics.co.kr/",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE92X0p6ZHdvSzlzNnNsWkNMM0dKNms4QTh5bWhseEFrdkFFNVVZaG5yVTEwRXoyaFhZN0YtbTdCLWpIN2RlMDVGU1hBQ090M1hpeEs5UU4tN3ppZFFUcDF2ZkNNSU1DOTFKWmdEVjVsMm85RG0t?oc=5",
+          "pub_kst": "12/14 02:00",
+          "lang": "ko"
+        },
+        {
+          "title": "월가 돈줄 다시 ‘AI·자율주행’으로…세레브라스·모빌아이 동반 강세",
+          "source": "핀포인트뉴스",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5UOTIxaldxajEtR2lrZjBMWER1ZHFodVd3X0dOaUJZQmlnNkwzVUR5NzR4SlVORlVWV3FtUEJJdHdtSDlrUmlVVFVFUmhpUUxwMDloRU9NbGx0eG9STDBoejFxUUF3U0R4MUpUSXEzM0VRUmM5akZz0gF3QVVfeXFMTlQ5MjFqV3FqMS1HaWtmMExYRHVkcWh1V3dfR05pQllCaWc2TDNVRHk3NHhKVU5GVVZXcW1QQkl0d21IOWtSaVVUVUVSaGlRTHAwOWhFT01sbHR4b1JMMGh6MXFRQXdTRHgxSlRJcTMzRVFSYzlqRnM?oc=5",
+          "pub_kst": "12/14 04:30",
+          "lang": "ko"
+        },
+        {
+          "title": "통신망이 AI 로봇 두뇌로…이통3사 ‘6G’ 핵심기술 성과 공개",
+          "source": "국제신문",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMUxuUG5sdUlObW91M0NTa0RoNWhxQURBcWNkYmV2ZlFDRGpVSXRpdVloV0pmX01GbENMbl9sbmtUMll3ak1YV0dCeXhFQ0RjekpSV3o1RTFtS29WVk9GMHp6RHpybkhMQWVYWExoT2tRUWt4b2EzM1o2dS02MHVLdjRmVkw3eVVPejNveWJn?oc=5",
+          "pub_kst": "12/13 18:40",
+          "lang": "ko"
+        },
+        {
+          "title": "Microsoft’s Brad Smith urges Congress to accelerate AI regulation amid threats",
+          "source": "TradingView",
+          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQb09jamF0NzA0NkNwM0pDUjNsRVlnc1RRb242d01ibTM0b0tRSzBEQm9vU0Vra3lWQW93ZEhzenZBdEhpVVhSWkl3c2xtNTVlT2lfdC1sS21rUVUzczJBVU1fQ3ktWng0ekpJRXB5LXFUblNlTzRsa01Sek15cTZCdlJvNTdpTjY1Y3plcXRWcTNXYXc1ODRDbTdoMEpfOWdGVHEzc3l6WFpiUlJkSjNUc2Npb2NRY3daNk8zYU44eHRFNEEteHdTQlpCdVRBV3BJcy1lWHVrZWQ?oc=5",
+          "pub_kst": "12/14 05:49",
+          "lang": "en"
+        },
+        {
+          "title": "AI Safety Rules Are Creating New Demand For JFrog Stock And Its Peers",
+          "source": "Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVVpaeGhtNVZYZUdzS0k5SjhoOFY1Rm5XM3RoREdRMURqZnpWYjR6dFNpMm9pSnplSHNNcU9leDZWbW1ob1d4S3VwckZBMWphV25kTi1nSkFRR19iLWNYNkg3YTczRm9aZ2U1S1Z6QjF4eW1hQVZSQmpTY0hWZlVwZ19ZQXZoVzYyU1ByN2s0TjVYdnpELVFCTGJ6OA?oc=5",
+          "pub_kst": "12/14 02:09",
+          "lang": "en"
+        }
+      ]
+    }
+  ],
+  "quick_radar": [
+    {
+      "num": "01",
+      "tag": "오픈 웨이트·AI엔지니어링",
+      "query": "(오픈 웨이트 OR 허깅페이스 OR 파인튜닝 OR RLHF OR vLLM OR SGLang OR Ollama OR 로컬 LLM OR 깃허브 AI)",
+      "en_query": "(\"open weights\" OR \"Hugging Face\" OR \"fine-tuning\" OR \"Looped Transformer\" OR vLLM OR SGLang OR Ollama OR \"Apache 2.0\" LLM)",
+      "article": {
+        "title": "美 의회, 中 AI 다운로드 시 ‘신원 확인’ 의무화… 中 AI 업계 강력 반발",
+        "source": "글로벌이코노믹",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSHhnWlJid0w5MkJBSnJlMGJxX1RoczhiZmlpTmg1UTNKdURLbXc2Q2h0OUFYWHJUWUJsR2tCejNTdkxLU01DdlkydVc1RFZwZXluWlozUzJIbE5PRk1EZDJKMlRHd3V2U0tRSFIwLTJRVFdHdV8tWEN5bVNqcm1PemZ3?oc=5",
+        "pub_kst": "12/13 06:15",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "02",
+      "tag": "스타트업·VC",
+      "query": "(AI 스타트업 투자 OR AI 유니콘 OR 글로벌 VC AI OR AI 기업가치 OR AI IPO)",
+      "article": {
+        "title": "삼성전자, K-팹리스 리벨리온에 2억달러 지분 투자 검토",
+        "source": "지디넷코리아",
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tcEVlVWliN3FQRzhBRS1pSE5ZZXl4MUtIdmN2d29JTVpaMGdTbTlhOWJlY3hFMGttaVN0bU5HMDZud1JfVlR1R3h0WXNHa2VVUzBGUXNB?oc=5",
+        "pub_kst": "12/13 20:28",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "03",
+      "tag": "국내 AI·빅테크",
+      "query": "(네이버 AI OR 카카오 AI OR 업스테이지 OR 뤼튼 OR SKT AI OR KT AI)",
+      "article": {
+        "title": "쿠팡·네이버 시대의 종말‥AI 에이전트 패권 전쟁 [분석 이 뉴스]",
+        "source": "MBC 뉴스",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9VdTZlMzNFeVNPZ3JVNGRNNE9Jd0xxSldxTFBISkJ2ZHIwbTNGY29QajFhU0pNb0NtUWVUODlYSlcxV2lVVGotTWQ2ZE5JcV9idTdnZzBtMk1xaUpheG1OZThlSUJ1SUtpekZxTGtBSWprLVNLSWfSAXZBVV95cUxQVG9ocWJfcXhCWkNFM1VjSFMwYl9janU0R0x0d1ZWNGcwVVplcWRNRGdSTjl2elNhTnlILWprWjN6b21OTk5PLWRwNGFxY2hXd0tsM05XTFBaaGo2VWFBRlM1VXJoTWp1RVpfMjFvR18ySUhBakZ3?oc=5",
+        "pub_kst": "12/13 16:21",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "04",
+      "tag": "디바이스·온디바이스",
+      "query": "(온디바이스 AI OR AI PC OR AI 스마트폰 OR 갤럭시 AI OR 아이폰 AI OR 스마트글래스)",
+      "article": {
+        "title": "세계 최고 가전·車 제조역량 활용…'온디바이스 AI칩' 승부 걸어야",
+        "source": "이데일리",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeE5IcFh6c3ZBYmZzUDZnSk5wYUVKMnJodzdrdkFZXzVCamJVZFp0MWphTW1TalhMd19sWU43aEZKNlg2WHYtZ2t0WkVzdndwOEhRVFNOb0Y1el8yTWF5bTd6dndvYTR5dnVBTE5WY1pJcEZlNTY1bVZKSkpqcG5hQw?oc=5",
+        "pub_kst": "12/14 05:00",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "05",
+      "tag": "클라우드·데이터",
+      "query": "(클라우드 장애 OR 데이터센터 투자 OR SaaS AI OR 벡터DB OR 엔터프라이즈 AI)",
+      "article": {
+        "title": "AI 전력 수요 감당못하는 한국…\"데이터센터 건설 여건 최하위권\"",
+        "source": "한국경제",
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8wMHdyOXVuQVp5YWo2M0I4c1BXUE9KMC1NNW94ZEx2dmxaMnZEWGlyZWx2T3RIYWRKLW1rS0RNQW5BVDZGeDNlQm9YYThVYUZlZ25RT3Y2ZXcyZw?oc=5",
+        "pub_kst": "12/13 16:17",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "06",
+      "tag": "사이버보안",
+      "query": "(사이버보안 OR 랜섬웨어 OR 해킹 OR AI 보안 위협 OR 제로데이)",
+      "article": {
+        "title": "클럼엘, 풀스택 AI 보안 '클럼잇 시큐리티 플랫폼' 출시...\"글로벌 시장 공략\"",
+        "source": "지디넷코리아",
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1RQnNzbjViNkNYcmNRWmVyTDBMVnlWd1B6S3A5dXNrX2dTbWxiY3ltaDFyeDJwdG93Q2Z4SlE1d0ZWUlpPMVJDc3BweHBUU0tScjJ1U0x3?oc=5",
+        "pub_kst": "12/13 21:20",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "07",
+      "tag": "로보틱스·모빌리티",
+      "query": "(휴머노이드 OR 피지컬 AI OR 로보택시 OR 테슬라 옵티머스 OR 웨이모)",
+      "article": {
+        "title": "“車보다 돈 되는 로봇”…글로벌 완성차, 휴머노이드 패권 경쟁 [휴머노이드 상용화 시동]",
+        "source": "이투데이",
+        "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBJSVBITkc4Y2ZBSmJEUDg5WlpZQVhaRWszbElRTWlmSHJBWU52bDl6UU1NMmtubElrYUtXRUFxa3dHMFVRMWxlMWRMV2FPeExxdVZMMA?oc=5",
+        "pub_kst": "12/14 05:00",
+        "lang": "ko"
+      }
+    },
+    {
+      "num": "08",
+      "tag": "AI 정책·저작권",
+      "query": "(AI 저작권 OR AI 기본법 OR AI 소송 OR AI 규제 법안 OR AI 워터마크)",
+      "article": {
+        "title": "[TF초점] AI 음악 저작권, 답이 보여도 '방법'이 없다",
+        "source": "더팩트",
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFByODVpaHAxaVh2NGp4TGhGanpxZ3JzdDllR2hla1cwSXBhM0tSWlVZZVk4RUlrWXptWkNzSFVqNVJPWmR4UDJsdVNCMkxGX0ZjV18tUS1hUlZIUm9j0gFXQVVfeXFMUG5TdElRdmxyQ3dUYmpDalRlLTFjemtDcmwzVnJQWTRhdHNpaHktZllnaDh4VW02bmF5c0pseEZIbXFUNDNuUWZoWlJNaE02Zmh1NXJsWk5J?oc=5",
+        "pub_kst": "12/13 09:00",
+        "lang": "ko"
+      }
+    }
+  ],
+  "global_tech_feeds": [
+    {
+      "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
+      "source": "Simon Willison AI",
+      "link": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
+      "pub_kst": "2026-12-12",
+      "lang": "en"
+    },
+    {
+      "title": "datasette-auth-atproto 0.1",
+      "source": "Simon Willison AI",
+      "link": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
+      "pub_kst": "2026-12-12",
+      "lang": "en"
+    },
+    {
+      "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+      "source": "Simon Willison AI",
+      "link": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+      "pub_kst": "2026-12-11",
+      "lang": "en"
+    },
+    {
+      "title": "Claude users’ biggest request is AI safety",
+      "source": "TechCrunch AI",
+      "link": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "pub_kst": "12/14 04:33",
+      "lang": "en"
+    },
+    {
+      "title": "There’s more to the AI viking slop that’s circulating the internet",
+      "source": "TechCrunch AI",
+      "link": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/",
+      "pub_kst": "12/14 01:00",
+      "lang": "en"
+    },
+    {
+      "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+      "source": "TechCrunch AI",
+      "link": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "pub_kst": "12/14 00:00",
+      "lang": "en"
+    },
+    {
+      "title": "Researchers derailed AI cyberattacks with video games",
+      "source": "The Verge AI",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "pub_kst": "2026-12-12",
+      "lang": "en"
+    },
+    {
+      "title": "OpenAI’s new water and power numbers are missing the big picture",
+      "source": "The Verge AI",
+      "link": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "pub_kst": "2026-12-12",
+      "lang": "en"
+    },
+    {
+      "title": "AI fan films have none of their low-budget predecessors’ human charm",
+      "source": "The Verge AI",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "pub_kst": "2026-12-11",
+      "lang": "en"
+    },
+    {
+      "title": "VMware now requires “entitlement-verified logins” to access support articles",
+      "source": "Ars Technica",
+      "link": "https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles/",
+      "pub_kst": "12/12 06:21",
+      "lang": "en"
+    }
+  ],
+  "mode": "daily"
+}
