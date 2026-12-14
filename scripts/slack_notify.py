@@ -43,6 +43,18 @@ def format_fail_message(track: str, date_str: str, stage: str, error_line: str) 
     return f"[{label}] {date_str} 실패: {stage}, {clean_err}"
 
 
+def format_needs_review_message(track: str, date_str: str, files: list, folder_url: str = "") -> str:
+    label = TRACK_LABELS.get(track, track)
+    file_list = ", ".join(str(f) for f in files)
+    lines = [
+        f"[{label}] {date_str} 사람 확인 필요: {file_list} (1회 다시 그리기 후에도 글자 확인 필요)",
+    ]
+    if folder_url:
+        lines.append(f"• 드라이브: {folder_url}")
+    lines.append(f"• 확인하러 가기 {APPROVAL_URL}")
+    return "\n".join(lines)
+
+
 def send_slack(text: str, webhook_url: Optional[str] = None) -> bool:
     """슬랙 웹훅으로 메시지를 보냅니다. 웹훅 URL은 절대 출력하지 않습니다."""
     url = (webhook_url if webhook_url is not None else os.environ.get("SLACK_WEBHOOK_URL", "")).strip()
