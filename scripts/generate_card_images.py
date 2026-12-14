@@ -43,7 +43,7 @@ DEFAULT_EVAL_MODEL = "gemini-4-hydrogen"
 DEFAULT_IMAGE_SIZE = "2K"
 DEFAULT_ASPECT_RATIO = "4:5"
 DEFAULT_MAX_CARDS = 4  # 표지 1 + 뉴스 3
-DEFAULT_MAX_REGEN = 2  # 불일치 시 최대 2회 재생성 (총 3회 시도)
+DEFAULT_MAX_REGEN = 1  # 불일치 시 최대 1회 재생성 (총 2회 시도)
 
 BRAND_NAME = "어흥 AI"
 X_HANDLE = "@jwka2026"
@@ -1096,7 +1096,7 @@ def main() -> int:
     ap.add_argument("--image-size", default="", help="해상도 (기본 env GEMINI_IMAGE_SIZE 또는 2K; it 트랙은 2K 고정)")
     ap.add_argument("--aspect-ratio", default="", help="비율 (기본 env GEMINI_IMAGE_ASPECT_RATIO 또는 4:5)")
     ap.add_argument("--max-cards", type=int, default=0, help="총 카드 장수 상한 (world 표지 포함 2~4)")
-    ap.add_argument("--max-regen", type=int, default=DEFAULT_MAX_REGEN, help="글자 불일치 시 최대 재생성 횟수 (기본 2)")
+    ap.add_argument("--max-regen", type=int, default=DEFAULT_MAX_REGEN, help="글자 불일치 시 최대 재생성 횟수 (기본 1)")
     ap.add_argument("--no-eval", action="store_true", help="글자 검사 건너뛰기")
     ap.add_argument("--watermark-logo", default="", help="워터마크 PNG 경로")
     ap.add_argument("--character-image", default="", help="IT 4컷 만화 주인공 어흥이 참고 이미지 경로")
@@ -1156,13 +1156,23 @@ def main() -> int:
     record_eval_to_factcheck(fc_path, card_data["date"], track, eval_results, comic_script_factcheck=script_fc_report)
     print(f"[eval] 결과 기록 완료: {fc_path}")
 
+    needs_review_files = [r["file"] for r in eval_results if r["needs_review"]]
+    if needs_review_files and os.environ.get("SLACK_WEBHOOK_URL", "").strip():
+        try:
+            import slack_notify  # noqa: E402
+            slack_notify.send_slack(
+                slack_notify.format_needs_review_message(track, card_data["date"], needs_review_files)
+            )
+        except Exception as exc:  # noqa: BLE001
+            print(f"[eval][WARN] needs_review 슬랙 알림 실패: {type(exc).__name__}", file=sys.stderr)
+
     gh_out = os.environ.get("GITHUB_OUTPUT")
     if gh_out:
         with open(gh_out, "a", encoding="utf-8") as f:
             f.write(f"count={len(saved)}\n")
             f.write(f"out_dir={args.out_dir}\n")
             f.write(f"regenerations={sum(r['regenerations'] for r in eval_results)}\n")
-            f.write(f"needs_review={','.join(r['file'] for r in eval_results if r['needs_review'])}\n")
+            f.write(f"needs_review={','.join(needs_review_files)}\n")
     return 0
 
 
