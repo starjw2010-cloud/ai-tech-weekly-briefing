@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-15",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C4",
+      "headline": "OpenAI rolls out AI that lets users control a computer by talking to it",
+      "verdict": "corrected",
+      "checks": [
+        "OpenAI가 2026년 12월 14일(현지시간) macOS용 ChatGPT 데스크톱 앱에 실시간 음성·화면 제어 기능 Skydive를 출시함",
+        "스크린샷 반복 방식 대신 연속 영상 및 음성 스트리밍 처리 방식을 적용함",
+        "OpenAI 자체 측정 기준 기본(Default) 티어의 화면 반응 속도가 기존 대비 17배(Fastest 티어 26배) 빠르며, OSWorld 2.1 작업 완료 시간은 11분에서 약 2분으로 단축됨"
+      ],
+      "issues": [
+        "초안의 '작업 속도를 17배 높였다'는 표현은 화면 반응 속도(17배)와 작업 완료 시간 단축(11분→2분)을 혼동할 수 있어 '반응 속도를 17배 높였다'로 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C10",
+      "headline": "Senators demand Lutnick revoke Nvidia licenses and investigate smuggling",
+      "verdict": "corrected",
+      "checks": [
+        "초당적 미 상원의원 4명(Elizabeth Warren, Andy Kim, Jim Banks, John Kennedy)이 12월 14일 Howard Lutnick 상무장관에게 서한을 보냄",
+        "중국 및 동남아(말레이시아·태국·베트남·싱가포르 등)행 엔비디아 AI 칩 수출 면허 취소·중단 및 밀수 조사를 요구함",
+        "Lutnick 상무장관의 상원 은행위원회 청문회 일정은 12월 17일(현지시간 목요일)로 확인됨"
+      ],
+      "issues": [
+        "초안 제목 '미 상원, 엔비디아 칩 수출 제동'은 미 상원 전체의 공식 입법·처분으로 수출이 실제 중단된 것처럼 과장될 수 있어, 상원의원들의 요구·압박 성격을 분명히 하도록 '상원의원들, 엔비디아 수출 압박'으로 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C32",
+      "headline": "Perplexity raises at $35 billion valuation with participation from Nvidia",
+      "verdict": "verified",
+      "checks": [
+        "Aravind Srinivas Perplexity CEO가 12월 14일 엔비디아의 상당한 참여 속에 기업가치 350억 달러 규모의 투자 라운드를 마감했다고 발표함",
+        "기업(Enterprise) 고객 매출 비중이 전체의 48%(포춘 100대 기업 52곳 포함)를 차지함을 확인함",
+        "소비자용 답변 엔진에서 기업용 업무 에이전트로 전략을 전환했다고 밝힘"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C16",
+      "headline": "LG전자, 산업용 로봇 AI 글로벌 안전 인증 획득",
+      "verdict": "verified",
+      "checks": [
+        "LG전자가 글로벌 인증기관 UL 솔루션즈로부터 산업용 로봇 VLA 기술 및 개발·운영 프로세스에 대한 AI 안전 인증 'UL 3115'를 획득했다고 12월 14일 발표함",
+        "로봇 피지컬 AI 기술로 UL 3115 인증을 받은 것은 국내외 로봇 기업 중 최초 사례로 확인됨",
+        "미국 테네시 세탁기 공장에서 진행 중인 LG 클로이드(CLOiD) 기술검증(PoC) 데이터를 활용해 상용화 핵심 과제인 안전성을 입증함"
+      ],
+      "issues": []
+    }
+  ],
+  "comic_script_factcheck": {
+    "topic": "오픈AI 음성 제어 스카이다이브",
+    "source_name": "CNBC",
+    "corrected": false,
+    "corrections": []
+  },
+  "image_text_eval": {
+    "total_cards": 2,
+    "passed_cards": 1,
+    "total_regenerations": 1,
+    "needs_review_files": [
+      "02.jpg"
+    ],
+    "cards": [
+      {
+        "file": "01.jpg",
+        "kind": "comic_page_1",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "main_title": "오픈AI, 말로 컴퓨터 조종!",
+          "subtitle": "맥용 챗GPT에 실시간 음성·화면 제어 기능 출시",
+          "panels": [
+            {
+              "panel_no": 1,
+              "heading": "1. 말로 일 시키는 AI",
+              "scene": "안경 쓴 주황 호랑이 어흥이가 깔끔한 노트북 앞에 앉아 반짝이는 눈으로 화면을 가리킨다. 옆에는 마이크를 든 귀여운 로봇이 들뜬 모습으로 대기한다.",
+              "badges": [
+                "오픈AI",
+                "스카이다이브"
+              ],
+              "speech": "말만 하면 맥이 알아서 움직여!",
+              "caption": "맥용 챗GPT에 스카이다이브 기능 출시"
+            },
+            {
+              "panel_no": 2,
+              "heading": "2. 답답했던 옛날 방식",
+              "scene": "귀여운 로봇이 커다란 카메라로 컴퓨터 화면을 한 장씩 찍으며 진땀을 흘린다. 어흥이가 턱을 괴고 답답한 표정으로 모래시계를 바라본다.",
+              "badges": [],
+              "speech": "예전엔 사진 찍어 보느라 느렸지.",
+              "caption": "기존엔 스크린샷을 반복해 화면을 읽음"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "오픈AI, 말로 컴퓨터 조종!",
+          "subtitle": "맥용 챗GPT에 실시간 음성·화면 제어 기능 출시",
+          "panels": [
+            {
+              "heading": "1. 말로 일 시키는 AI",
+              "speech": "말만 하면 맥이 알아서 움직여!",
+              "caption": "맥용 챗GPT에 스카이다이브 기능 출시"
+            },
+            {
+              "heading": "2. 답답했던 옛날 방식",
+              "speech": "예전엔 사진 찍어 보느라 느렸지.",
+              "caption": "기존엔 스크린샷을 반복해 화면을 읽음"
+            }
+          ],
+          "extra_texts": [
+            "오픈AI",
+            "스카이다이브"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "02.jpg",
+        "kind": "comic_page_2",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": false,
+        "final_image_passed": false,
+        "needs_review": true,
+        "expected": {
+          "main_title": "오픈AI, 말로 컴퓨터 조종!",
+          "subtitle": "맥용 챗GPT에 실시간 음성·화면 제어 기능 출시",
+          "panels": [
+            {
+              "panel_no": 3,
+              "heading": "3. 영상으로 바로 본다!",
+              "scene": "어흥이가 안경을 치켜올리며 엄지를 든다. 로봇은 음파와 연속 필름 띠가 매끄럽게 흐르는 모니터를 보며 번개처럼 마우스 커서를 옮긴다.",
+              "badges": [
+                "챗GPT"
+              ],
+              "speech": "이젠 영상과 음성을 바로 처리해!",
+              "caption": "연속 영상 처리로 반응 속도 17배↑"
+            },
+            {
+              "panel_no": 4,
+              "heading": "4. 11분 일이 2분 뚝딱",
+              "scene": "평범한 직장인이 책상에서 커피를 마시며 여유롭게 미소 짓는다. 어흥이와 로봇은 작업이 끝난 노트북 앞에서 신나게 하이파이브를 한다.",
+              "badges": [],
+              "speech": "11분 걸리던 작업도 2분이면 끝!",
+              "caption": "작업 완료 시간도 11분에서 2분으로"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "오픈AI, 말로 컴퓨터 조종!",
+          "subtitle": "맥용 챗GPT에 실시간 음성·화면 제어 기능 출시",
+          "panels": [
+            {
+              "heading": "3. 영상으로 바로 본다!",
+              "speech": "\"이젠 영상과 음성을 바로 처리해!\"",
+              "caption": "연속 영상 처리로 반응 속도 17배↑"
+            },
+            {
+              "heading": "4. 11분 일이 2분 뚝딱",
+              "speech": "11분 걸리던 작업도 2분이면 끝!",
+              "caption": "작업 완료 시간도 11분에서 2분으로"
+            }
+          ],
+          "extra_texts": [
+            "챗GPT"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [
+          {
+            "field": "panel3.speech",
+            "expected": "이젠 영상과 음성을 바로 처리해!",
+            "ocr": "\"이젠 영상과 음성을 바로 처리해!\"",
+            "detail": "insert: 기대 '' vs 실제 '\"'; insert: 기대 '' vs 실제 '\"'"
+          }
+        ],
+        "final_diffs": [
+          "panel3.speech: insert: 기대 '' vs 실제 '\"'; insert: 기대 '' vs 실제 '\"'"
+        ]
+      }
+    ]
+  }
+}
