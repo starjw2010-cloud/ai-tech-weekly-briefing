@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-16",
+  "track": "it",
+  "cover_line": "엔비디아 칩 중단과 AI 규제·비서 경쟁",
+  "items": [
+    {
+      "title": "엔비디아, 중국 AI 칩 선적 중단",
+      "summary": "엔비디아가 미 수출 규제를 지킨 AI 칩 4종의 중국 출하를 중단했다.\n미국의 감시 강화 속에 중국 내 저사양 칩 공급 전략도 제동이 걸렸다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNmRoMWVWS1JkVGpidHRvV2FVclBnbktER1FTdUJkMXZGNlI0bDdFWExqRkZoSmUxR3RkNEJwaTEzUkNKenZzbEk4eTA1LTNFbUZSYTlLcHZkS2ZoLWhDbG1WSzE2QnVEeXNTb1ltXzdhOEZxRUNJRENkMTZnbGJiZ01icjZlR0dDdmhXeTgwRDUzWmwxc1I0ZjJsTmtZMVhHTm1WWDEzUkRSaTUwcThrME5aSEh1MVFfQlhwVTF0dmNPb3lr?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNmRoMWVWS1JkVGpidHRvV2FVclBnbktER1FTdUJkMXZGNlI0bDdFWExqRkZoSmUxR3RkNEJwaTEzUkNKenZzbEk4eTA1LTNFbUZSYTlLcHZkS2ZoLWhDbG1WSzE2QnVEeXNTb1ltXzdhOEZxRUNJRENkMTZnbGJiZ01icjZlR0dDdmhXeTgwRDUzWmwxc1I0ZjJsTmtZMVhHTm1WWDEzUkRSaTUwcThrME5aSEh1MVFfQlhwVTF0dmNPb3lr?oc=5"
+    },
+    {
+      "title": "오픈AI, AI 감독 기구 신설 제안",
+      "summary": "오픈AI가 미 의회와 정부에 연방·국제 AI 규제 기구 설립을 건의했다.\n고성능 AI의 안전 점검과 성능 상한을 두고 국제 공조를 요청했다.",
+      "source_name": "Axios",
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWk8waWNmbU5SaUVDdkdnNWRqcHlSNkIwSDJ4T1EwNUhJV3ZNdEw2NVBSdUFMekE2WlNmRFlzV3BCeHdadjRhY0RJWVVCcEZEbnUtS3lFbEphNFpkOVA3WXA4b1k4S1RaQklQWEVMYzhwdjJYbEhDNThIdWM3eEJvNndveE9kR0gyenloWF9PYjN2dw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWk8waWNmbU5SaUVDdkdnNWRqcHlSNkIwSDJ4T1EwNUhJV3ZNdEw2NVBSdUFMekE2WlNmRFlzV3BCeHdadjRhY0RJWVVCcEZEbnUtS3lFbEphNFpkOVA3WXA4b1k4S1RaQklQWEVMYzhwdjJYbEhDNThIdWM3eEJvNndveE9kR0gyenloWF9PYjN2dw?oc=5"
+    },
+    {
+      "title": "LG 로봇 AI, 세계 첫 안전 인증",
+      "summary": "LG전자가 산업용 로봇 AI로 세계 첫 UL 3115 인증을 획득했다.\n미국 테네시 공장 실증으로 로봇 AI의 안전성과 신뢰성을 검증 받았다.",
+      "source_name": "IoT News",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBMMmt3ODBHM3RDWE9BUVlWTEdrd3N2RXFIalFENVctcUlCa3k1cjd4amVMcFNYbHhlaEJlOTVNZ3FyZktxMlhUa0k4Z01Sek9GNzVRYVpsXzA5S05Wdkg1UjAyS2F4Z2hDTDB2M2FxN1dhMGVaZkI4TnhVRkQ3VlE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBMMmt3ODBHM3RDWE9BUVlWTEdrd3N2RXFIalFENVctcUlCa3k1cjd4amVMcFNYbHhlaEJlOTVNZ3FyZktxMlhUa0k4Z01Sek9GNzVRYVpsXzA5S05Wdkg1UjAyS2F4Z2hDTDB2M2FxN1dhMGVaZkI4TnhVRkQ3VlE?oc=5"
+    },
+    {
+      "title": "네이버 AI 비서 버드 16일 출시",
+      "summary": "네이버가 쇼핑·결제 연동 AI 비서 버드를 16일 출시하기로 했다.\n메타와 오픈AI 등이 국내에 상륙하며 생활 밀착형 비서 경쟁이 커졌다.",
+      "source_name": "연합뉴스",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9nTl8tNUVPVzlUSnktVG45YlFQVWxDcV9zMXp0NUdNOEVnWDh3NjE0Tkhlc0dTWHQwWk91aXVJT0NuU2ExN1UxNWN6UXY0d2lmanFRT1BwekIwMUHSAWBBVV95cUxOei1vMWlDLUpuWDh0X01HVnhCMU5HVXotaHE1b3psU3U2RXItelo1T2FrRV9Pekk4XzZib3JjdkRWZkFfSlVuVnZXN1lVOERoVHlwQjNqYUlVUXU5R2VGTVQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9nTl8tNUVPVzlUSnktVG45YlFQVWxDcV9zMXp0NUdNOEVnWDh3NjE0Tkhlc0dTWHQwWk91aXVJT0NuU2ExN1UxNWN6UXY0d2lmanFRT1BwekIwMUHSAWBBVV95cUxOei1vMWlDLUpuWDh0X01HVnhCMU5HVXotaHE1b3psU3U2RXItelo1T2FrRV9Pekk4XzZib3JjdkRWZkFfSlVuVnZXN1lVOERoVHlwQjNqYUlVUXU5R2VGTVQ?oc=5"
+    }
+  ]
+}

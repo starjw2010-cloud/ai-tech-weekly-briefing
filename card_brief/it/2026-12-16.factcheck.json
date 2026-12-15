@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-16",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C9",
+      "headline": "EXCLUSIVE: Nvidia halts China shipments of several AI chips that meet US export rules, sources say",
+      "verdict": "corrected",
+      "checks": [
+        "수출규제 준수 AI 칩 4종(L20, RTX Pro 5000, RTX Pro 6000D 등)의 중국 선적 중단 보도 일치",
+        "발행일 2026-12-15(KST) 기준 저사양 칩 기반 대중국 공급 전략의 급선회 확인"
+      ],
+      "issues": [
+        "로이터 원문은 선적 중단의 구체적 사유가 확인되지 않았고 미 정계·당국의 초당적 감시 국면에서 발생했다고 보도해, '감시 강화로'라는 단정적 인과 표현을 '미국의 감시 강화 속에'로 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C4",
+      "headline": "Exclusive: OpenAI pitches new federal, global AI agencies",
+      "verdict": "verified",
+      "checks": [
+        "오픈AI 샘 올트먼 CEO와 그레그 브록먼 사장이 미 의회 및 트럼프 행정부에 연방 AI 규제기구와 국제기구 신설을 제안한 사실 확인",
+        "고성능 AI 모델의 성능 상한(capability limits) 설정, 안전 점검·조사 권한, 국제 공통 안전 기준 공조 요청 확인"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C19",
+      "headline": "LG earns AI safety certification for industrial robot software",
+      "verdict": "corrected",
+      "checks": [
+        "LG전자가 산업용 로봇 AI 소프트웨어(VLA)로 세계 최초 UL 3115 인증을 획득한 사실 확인",
+        "미국 테네시 공장 생산라인에서 CLOiD 로봇 실증 데이터를 평가 근거로 활용함"
+      ],
+      "issues": [
+        "원문 IoT News는 테네시 실증 성공률 미공개 및 모델 드리프트·실패 복구 과제를 언급하며 하드웨어 제외 소프트웨어 평가임을 명시해, '피지컬 AI 상용화의 안전 기준을 입증했다'는 과장 표현을 '로봇 AI의 안전성과 신뢰성을 검증받았다'로 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C23",
+      "headline": "'AI 비서' 경쟁 가열…빅테크 상륙 속 네이버 '버드' 내일 출시",
+      "verdict": "verified",
+      "checks": [
+        "2026-12-15(KST) 보도 기준 '내일 출시'로 명시된 네이버 AI 에이전트 '버드'의 12월 16일 출시 일정 일치",
+        "쇼핑·지도·예약·결제 연동 기능 및 메타·오픈AI·피클 등과의 국내 AI 비서 경쟁 구도 확인"
+      ],
+      "issues": []
+    }
+  ],
+  "comic_script_factcheck": {
+    "topic": "엔비디아, 중국 AI 칩 선적 중단",
+    "source_name": "Reuters",
+    "corrected": false,
+    "corrections": []
+  },
+  "image_text_eval": {
+    "total_cards": 2,
+    "passed_cards": 1,
+    "total_regenerations": 2,
+    "needs_review_files": [
+      "01.jpg"
+    ],
+    "cards": [
+      {
+        "file": "01.jpg",
+        "kind": "comic_page_1",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": false,
+        "final_image_passed": false,
+        "needs_review": true,
+        "expected": {
+          "main_title": "엔비디아, 중국 AI 칩 스톱",
+          "subtitle": "규제 맞춘 저사양 칩 4종도 선적 중단",
+          "panels": [
+            {
+              "panel_no": 1,
+              "heading": "1. 중국행 AI 칩 중단",
+              "scene": "안경을 쓴 친근한 주황 호랑이 어흥이가 뉴스 화면을 가리키며 설명하고 있고, 옆에서 이름표를 단 귀여운 배송 로봇이 반도체 칩 상자를 든 채 놀란 표정을 짓고 있다.",
+              "badges": [
+                "엔비디아",
+                "중국"
+              ],
+              "speech": "엔비디아가 중국행 칩을 멈췄대!",
+              "caption": "수출 규제 지킨 AI 칩 선적 중단"
+            },
+            {
+              "panel_no": 2,
+              "heading": "2. 규제 맞춘 칩 4종",
+              "scene": "어흥이가 칠판 앞에서 손가락 네 개를 펴 보이며 해설하고, 네 개의 칩이 담긴 상자 옆에서 이름표를 단 작은 로봇이 고개를 갸웃거리며 바라보고 있다.",
+              "badges": [
+                "L20",
+                "AI 칩 4종"
+              ],
+              "speech": "규제 맞춘 칩 4종도 멈췄다네.",
+              "caption": "L20 등 저사양 칩 4종 출하 중단"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "엔비디아, 중국 AI 칩 스톱",
+          "subtitle": "규제 맞춘 저사양 칩 4종도 선적 중단",
+          "panels": [
+            {
+              "heading": "1. 중국행 AI 칩 중단",
+              "speech": "엔비디아가 중국행 칩을 멈췄대!",
+              "caption": "수출 규제 지킨 AI 칩 선적 중단"
+            },
+            {
+              "heading": "2. 규제 맞춘 칩 4종",
+              "speech": "규제 맞춘 칩 4종도 멈췄다네.",
+              "caption": "L20 등 저사양 칩 4종 출하 중단"
+            }
+          ],
+          "extra_texts": [
+            "엔비디아",
+            "엔비디아",
+            "중국",
+            "L20",
+            "AI 칩 4종",
+            "4",
+            "AI 칩 4종",
+            "?",
+            "?"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [
+          {
+            "field": "extra_texts",
+            "expected": "허용 배지 외 그림 속 글자 없음",
+            "ocr": "4, ?, ?",
+            "detail": "시나리오에 없는 글자 감지(4, ?, ?) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+          }
+        ],
+        "final_diffs": [
+          "extra_texts: 시나리오에 없는 글자 감지(4, ?, ?) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+        ]
+      },
+      {
+        "file": "02.jpg",
+        "kind": "comic_page_2",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "main_title": "엔비디아, 중국 AI 칩 스톱",
+          "subtitle": "규제 맞춘 저사양 칩 4종도 선적 중단",
+          "panels": [
+            {
+              "panel_no": 3,
+              "heading": "3. 미국 감시 강화 속",
+              "scene": "어흥이가 돋보기를 들어 보이며 설명하는 뒤편에서 평범한 직장인이 서류를 살펴보며 진지한 표정을 짓고 있고, 위쪽에서 서치라이트 불빛이 비추고 있다.",
+              "badges": [
+                "미국"
+              ],
+              "speech": "미국의 감시 강화 속에 벌어졌대.",
+              "caption": "미 감시 속 선적 중단 이유 미확인"
+            },
+            {
+              "panel_no": 4,
+              "heading": "4. 중국 전략에 제동",
+              "scene": "어흥이가 팔짱을 끼고 고민하는 가운데, 화물선 갑판 위에서 이름표를 단 작은 로봇이 빨간 정지 신호등을 보고 멈춰 서 있다.",
+              "badges": [],
+              "speech": "중국에 칩 파는 전략도 멈칫했네.",
+              "caption": "저사양 칩 중국 공급 전략 급선회"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "엔비디아, 중국 AI 칩 스톱",
+          "subtitle": "규제 맞춘 저사양 칩 4종도 선적 중단",
+          "panels": [
+            {
+              "heading": "3. 미국 감시 강화 속",
+              "speech": "미국의 감시 강화 속에 벌어졌대.",
+              "caption": "미 감시 속 선적 중단 이유 미확인"
+            },
+            {
+              "heading": "4. 중국 전략에 제동",
+              "speech": "중국에 칩 파는 전략도 멈칫했네.",
+              "caption": "저사양 칩 중국 공급 전략 급선회"
+            }
+          ],
+          "extra_texts": [
+            "미국"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      }
+    ]
+  }
+}
