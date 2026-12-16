@@ -78,6 +78,35 @@ class CaptionToneAndMaxRegenTests(unittest.TestCase):
         self.assertIn("01.jpg", msg)
         self.assertIn("1회 다시 그리기", msg)
 
+    def test_daily_it_schedule_time_guard_0600_to_1200_kst(self):
+        import subprocess
+
+        wf_path = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..", ".github", "workflows", "daily-it-card-brief.yml")
+        )
+        with open(wf_path, encoding="utf-8") as f:
+            yml = f.read()
+        self.assertIn('"$((10#$KST_HM))" -lt 600', yml)
+        self.assertIn('"$((10#$KST_HM))" -gt 1200', yml)
+
+        def eval_guard(event_name: str, kst_hm: str) -> str:
+            cmd = (
+                f'EVENT="{event_name}"; KST_HM="{kst_hm}"; '
+                'if [ "$EVENT" = "schedule" ] && { [ "$((10#$KST_HM))" -lt 600 ] || [ "$((10#$KST_HM))" -gt 1200 ]; }; '
+                'then echo skip; else echo run; fi'
+            )
+            return subprocess.check_output(["bash", "-c", cmd], text=True).strip()
+
+        self.assertEqual(eval_guard("schedule", "0023"), "skip")
+        self.assertEqual(eval_guard("schedule", "0559"), "skip")
+        self.assertEqual(eval_guard("schedule", "0600"), "run")
+        self.assertEqual(eval_guard("schedule", "0917"), "run")
+        self.assertEqual(eval_guard("schedule", "1200"), "run")
+        self.assertEqual(eval_guard("schedule", "1201"), "skip")
+        # workflow_dispatch 는 시간 제한 없음
+        self.assertEqual(eval_guard("workflow_dispatch", "0023"), "run")
+        self.assertEqual(eval_guard("workflow_dispatch", "2355"), "run")
+
 
 if __name__ == "__main__":
     unittest.main()
