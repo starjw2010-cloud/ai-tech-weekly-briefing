@@ -50,15 +50,21 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Resolve KST date and skip if weekend or today's card JPGs already exist
+      - name: Resolve KST date and skip if weekend, outside 06:00~12:00 schedule guard, or card JPGs already exist
         id: gate
         run: |
           KST_DATE=$(TZ=Asia/Seoul date +%Y-%m-%d)
           KST_DOW=$(TZ=Asia/Seoul date +%u)  # 1=월 ... 5=금, 6=토, 7=일
+          KST_HM=$(TZ=Asia/Seoul date +%H%M)
           echo "date=${KST_DATE}" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$KST_DOW" -ge 6 ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
             echo "::notice::주말(KST 토·일, ${KST_DATE}) 예약 실행은 건너뜁니다."
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$((10#$KST_HM))" -lt 600 ] || [ "$((10#$KST_HM))" -gt 1200 ]; }; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::예약 실행 시간 가드(KST ${KST_DATE} ${KST_HM}): 06:00~12:00 KST 밖이라 지연 예약 실행을 건너뜁니다."
             exit 0
           fi
           # 드라이브 읽기 전용 확인 (빈 날짜 폴더를 만들지 않고 카드 JPG 존재 여부만 확인)
