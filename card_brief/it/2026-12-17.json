@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-17",
+  "track": "it",
+  "cover_line": "오픈AI 자금 난항과 미 차세대 칩 통제",
+  "items": [
+    {
+      "title": "오픈AI, 추가 대출 은행 난색",
+      "summary": "상장 전 신용 한도 확대를 추진한 오픈AI에 일부 은행이 난색을 표했다.\n수익성 우려가 커지면서 일부 은행이 오픈AI 여신 확대에 신중해졌다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVHotY04xVXdXcWwzd3A1bjcxbUNBbGdNNzVFQ05kdmd5dU9YTUlVMGExbmhWYmR6YUZUY2xacDdYVVFiZnJwdFV3clJPT2ZZN2J2TTVWczdhb1BvYUdQend2Tl9vSzdRcmExcXNQbWRyS0hDbXNJaE9zdEJWMkVuS3FGWi1kLThheFVfWnk0TDUxME1wU1F2aFpCWHhpQXBZLXVnUWZDdEg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVHotY04xVXdXcWwzd3A1bjcxbUNBbGdNNzVFQ05kdmd5dU9YTUlVMGExbmhWYmR6YUZUY2xacDdYVVFiZnJwdFV3clJPT2ZZN2J2TTVWczdhb1BvYUdQend2Tl9vSzdRcmExcXNQbWRyS0hDbXNJaE9zdEJWMkVuS3FGWi1kLThheFVfWnk0TDUxME1wU1F2aFpCWHhpQXBZLXVnUWZDdEg?oc=5"
+    },
+    {
+      "title": "미, 반도체 후면 전력 기술 통제",
+      "summary": "미 상무부가 후면 전력 공급 반도체 설계와 제조 기술을 수출 통제했다.\n중국 우회를 막는 이번 조치로 대만 파운드리 업계에도 변수가 생겼다.",
+      "source_name": "조선일보",
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSEZjamxXNXhxNG9Fcnk0SGhZTU8zbHdqX3cyRUVNX2FlWWFKNFVQNWVhTW9ldkZiZGNyTkpKZ1czajMtcXVfUThuSE1MMXZUOUp5TVMxaDdhd3pzR0ZUR1podkRpbUd1WG03RnE0dWFKYlJBaXZ5MWxjUldEUmFQYktPQQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSEZjamxXNXhxNG9Fcnk0SGhZTU8zbHdqX3cyRUVNX2FlWWFKNFVQNWVhTW9ldkZiZGNyTkpKZ1czajMtcXVfUThuSE1MMXZUOUp5TVMxaDdhd3pzR0ZUR1podkRpbUd1WG03RnE0dWFKYlJBaXZ5MWxjUldEUmFQYktPQQ?oc=5"
+    },
+    {
+      "title": "깃허브 코파일럿, 에너지·비용 절감",
+      "summary": "코파일럿 퓨전 맥스가 추정 에너지 41%, 비용 58%를 절감했다.\n난이도에 맞춰 경량·고성능 모델을 조합하는 라우팅 효율이 부각됐다.",
+      "source_name": "인공지능신문",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFByX2xPZENyZWZPV3o2SzBhTTcwRDJucENrMWxKWXJVNUtTWHM2NVI4MTdBUzNOeUZqcGpSUkZFSU5oMW9fQURTNmVleFRNRGpidHZfS0lwU0R1UUtoMERmX2ZFV1hYVTg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFByX2xPZENyZWZPV3o2SzBhTTcwRDJucENrMWxKWXJVNUtTWHM2NVI4MTdBUzNOeUZqcGpSUkZFSU5oMW9fQURTNmVleFRNRGpidHZfS0lwU0R1UUtoMERmX2ZFV1hYVTg?oc=5"
+    },
+    {
+      "title": "메타 스마트 안경, 뮤즈 베타 시작",
+      "summary": "메타가 미국 스마트 안경에 AI 에이전트 뮤즈 베타 서비스를 시작했다.\n타 기기 대화와 카메라를 연동해 웨어러블 AI 에이전트 영역을 넓혔다.",
+      "source_name": "TechCrunch AI",
+      "source_url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
+      "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/"
+    }
+  ]
+}
