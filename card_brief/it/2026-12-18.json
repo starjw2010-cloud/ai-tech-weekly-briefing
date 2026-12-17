@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-18",
+  "track": "it",
+  "cover_line": "GPU 원격차단 예고와 AI 인프라 가속",
+  "items": [
+    {
+      "title": "미, 중국 유입 AI 칩 원격 차단",
+      "summary": "미 상무부가 중국 유입 시 작동을 멈추는 칩 위치 추적 규정을 예고했다.\n단속 한계 속에 엔비디아 등 제조사에 칩 차단 SW 탑재를 요구했다.",
+      "source_name": "TechCrunch AI",
+      "source_url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+      "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+    },
+    {
+      "title": "앤스로픽, AI 바이오 표적 공개",
+      "summary": "클로드로 찾은 바이오 후보 270개를 공개하고 1억 달러 지원키로 했다.\n실험 검증 전이지만 AI가 직접 분자 표적을 추리는 단계로 진입했다.",
+      "source_name": "Axios",
+      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPcHNxbFdnOHJXMGxtSkRubWlZSzBtZF9ucmpBbWJrZ3AwMGVQakRTSkF5aTdRalc0ZFJWNzlwYmQ0aFlVZDBFWTk2cmtZenE4U1FqR3ZNYlM0YXVIYmxXdXRka2w3SG9iN1puTTNicW5zZ0M1eDBRX0VaMHBhSS0zQ2F6STFZRDlIa1IzRzQ5NA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPcHNxbFdnOHJXMGxtSkRubWlZSzBtZF9ucmpBbWJrZ3AwMGVQakRTSkF5aTdRalc0ZFJWNzlwYmQ0aFlVZDBFWTk2cmtZenE4U1FqR3ZNYlM0YXVIYmxXdXRka2w3SG9iN1puTTNicW5zZ0M1eDBRX0VaMHBhSS0zQ2F6STFZRDlIa1IzRzQ5NA?oc=5"
+    },
+    {
+      "title": "텍사스 스타게이트 1호 조기 완공",
+      "summary": "오라클이 텍사스 애빌린 GB200 45만 5천 개 거점을 조기 완공했다.\n오픈AI 인프라는 늘었지만 후속 전력 지연과 현금 흐름 적자가 부담이다.",
+      "source_name": "Howl.Link",
+      "source_url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9VSll5Q0I1ZU10X096UkZXWkRWT1gyMVpvUWhJQlQ5NVFlWEUtcjRWNXFoZ1JUV2pBVWV3?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9VSll5Q0I1ZU10X096UkZXWkRWT1gyMVpvUWhJQlQ5NVFlWEUtcjRWNXFoZ1JUV2pBVWV3?oc=5"
+    },
+    {
+      "title": "네이버 AI 버드, 정보 미국 이전",
+      "summary": "네이버 버드가 요청 처리용 이용 기록을 미국 오픈AI·구글에 이전한다.\n학습에 안 쓴다지만 메일·위치 등 국외 이전 세부 범위가 불분명하다.",
+      "source_name": "디일렉",
+      "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9POC1VWlFXQWJ4a2lXcVFGRmQ1bHRyTEtVTjl6RWh6V0E1YVh2LTdkdm5mbU5sdnV0UHlyRWp0cmFVd3JvYzcwcGZka1BMZm5FMnpnUG5FYm11aXJiQWwyVUtPMzlRZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9POC1VWlFXQWJ4a2lXcVFGRmQ1bHRyTEtVTjl6RWh6V0E1YVh2LTdkdm5mbU5sdnV0UHlyRWp0cmFVd3JvYzcwcGZka1BMZm5FMnpnUG5FYm11aXJiQWwyVUtPMzlRZw?oc=5"
+    }
+  ]
+}

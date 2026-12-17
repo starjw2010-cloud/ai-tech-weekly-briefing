@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-18",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C36",
+      "headline": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+      "verdict": "verified",
+      "checks": [
+        "하워드 러트닉 미 상무장관이 2026년 12월 17일(현지시간) 상원 은행위원회 청문회에서 약 한 달 내 수출통제 칩 위치추적 및 중국 유입 시 자동 차단(원격 브리킹) 규정 도입을 예고함",
+        "상무부의 밀수 단속 자원 한계를 언급하며 엔비디아 등 칩 제조사가 소프트웨어 제한 기능을 탑재해야 한다고 밝힘"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C4",
+      "headline": "Anthropic reveals trove of biological targets identified by AI",
+      "verdict": "verified",
+      "checks": [
+        "앤스로픽이 2026년 12월 17일(현지시간) 클로드 에이전트로 발굴한 생물학 연구 후보 270개(Claude Conjectures)를 공개하고 후속 연구 지원금 1억달러(최대 1억달러)를 제시함",
+        "수백만 개 분자 표적을 선별한 성과이나 공식 동료평가 및 전반적 실험 검증 전 단계로 후속 실험을 유도하는 취지임이 확인됨"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C12",
+      "headline": "오픈AI ‘스타게이트’ 1호 데이터센터 완공…GPU 45만5천개 - 블로그와이드뉴스",
+      "verdict": "corrected",
+      "checks": [
+        "오라클이 2026년 12월 14일(현지시간) FY2027 2분기 실적발표에서 미국 텍사스 애빌린 스타게이트 1호 데이터센터(832MW, 엔비디아 GB200 45만5천개) 조기 완공·인도를 밝힘",
+        "후속 위스콘신·뉴멕시코 사업은 전력 공급 및 인허가 문제로 지연 중이며 오라클 분기 잉여현금흐름은 244억달러 적자를 기록함"
+      ],
+      "issues": [
+        "기존 2줄의 '전력난'은 애빌린 자체의 정전·부족이 아니라 위스콘신·뉴멕시코 등 후속 부지의 전력 공급·인허가 지연을 과장한 표현이며 '투자 적자' 역시 잉여현금흐름 적자(설비투자 선집행 부담)를 부정확하게 축약해 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C23",
+      "headline": "네이버 AI비서 '버드', 이용자 개인정보 미국으로 보낸다",
+      "verdict": "corrected",
+      "checks": [
+        "네이버가 2026년 12월 16일 출시한 AI 비서 버드(Bird)의 개인정보 처리 안내에서 미국 오픈AI와 구글을 요청 처리 및 답변 생성 수탁업체로 명시하고 '서비스 이용기록'을 미국으로 이전함",
+        "이전 정보는 미저장·AI 비학습 원칙이나 메일·마이박스·캘린더·위치정보 등 연동 데이터 중 원문 전송 여부 등 국외 이전 세부 범위가 불분명하다고 보도됨"
+      ],
+      "issues": [
+        "기존 1줄은 메일·위치정보 자체가 이미 오픈AI·구글에 전송됐다고 단정했으나 원문은 '서비스 이용기록' 이전을 명시하면서 메일 원문 등 세부 전송 범위가 안내상 불분명하다고 지적했으므로 사실에 맞게 수정함"
+      ]
+    }
+  ],
+  "comic_script_factcheck": {
+    "topic": "미, 중국 유입 AI 칩 원격 차단",
+    "source_name": "TechCrunch AI",
+    "corrected": false,
+    "corrections": []
+  },
+  "image_text_eval": {
+    "total_cards": 2,
+    "passed_cards": 1,
+    "total_regenerations": 1,
+    "needs_review_files": [
+      "02.jpg"
+    ],
+    "cards": [
+      {
+        "file": "01.jpg",
+        "kind": "comic_page_1",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "main_title": "중국 유입 AI 칩 원격 차단",
+          "subtitle": "미 상무부, 칩 위치 추적·자동 차단 규정 예고",
+          "panels": [
+            {
+              "panel_no": 1,
+              "heading": "1. 칩 밀수 단속의 한계",
+              "scene": "안경을 쓴 어흥이가 망원경을 들고 있고, 미 상무부 이름표를 단 귀여운 로봇이 수출통제 AI 칩 상자를 세며 난감한 표정을 짓고 있다.",
+              "badges": [
+                "미 상무부"
+              ],
+              "speech": "단속 자원만으론 한계가 있대.",
+              "caption": "미 상무부, 밀수 단속 자원 한계 언급"
+            },
+            {
+              "panel_no": 2,
+              "heading": "2. 한 달 내 새 규정 예고",
+              "scene": "어흥이가 지도 위 중국 방향을 가리키며 설명하고, 미 상무부 이름표를 단 로봇이 칩의 위치를 레이더 화면으로 추적하고 있다.",
+              "badges": [
+                "미 상무부",
+                "중국"
+              ],
+              "speech": "약 한 달 내 추적 규정을 낸대.",
+              "caption": "미 상무장관, 위치추적 규정 도입 예고"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "중국 유입 AI 칩 원격 차단",
+          "subtitle": "미 상무부, 칩 위치 추적·자동 차단 규정 예고",
+          "panels": [
+            {
+              "heading": "1. 칩 밀수 단속의 한계",
+              "speech": "단속 자원만으론 한계가 있대.",
+              "caption": "미 상무부, 밀수 단속 자원 한계 언급"
+            },
+            {
+              "heading": "2. 한 달 내 새 규정 예고",
+              "speech": "약 한 달 내 추적 규정을 낸대.",
+              "caption": "미 상무장관, 위치추적 규정 도입 예고"
+            }
+          ],
+          "extra_texts": [
+            "미 상무부",
+            "중국",
+            "미 상무부"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "02.jpg",
+        "kind": "comic_page_2",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": false,
+        "final_image_passed": false,
+        "needs_review": true,
+        "expected": {
+          "main_title": "중국 유입 AI 칩 원격 차단",
+          "subtitle": "미 상무부, 칩 위치 추적·자동 차단 규정 예고",
+          "panels": [
+            {
+              "panel_no": 3,
+              "heading": "3. 제조사에 차단 SW 요구",
+              "scene": "어흥이가 엔비디아 이름표를 단 귀여운 로봇에게 소프트웨어 카드를 건네고, 로봇이 AI 칩에 제한 기능을 탑재하고 있다.",
+              "badges": [
+                "엔비디아"
+              ],
+              "speech": "제조사가 차단 기능을 넣어야 한대.",
+              "caption": "엔비디아 등에 SW 제한 기능 요구"
+            },
+            {
+              "panel_no": 4,
+              "heading": "4. 중국 가면 자동 차단!",
+              "scene": "중국 땅에 들어선 AI 칩이 붉은 경고등을 켜며 작동을 멈추자, 어흥이가 고개를 끄덕이고 평범한 직장인이 놀라며 바라보고 있다.",
+              "badges": [
+                "중국"
+              ],
+              "speech": "중국에 유입되면 작동이 멈춘대!",
+              "caption": "중국 유입 시 원격 자동 차단 추진"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "중국 유입 AI 칩 원격 차단",
+          "subtitle": "미 상무부, 칩 위치 추적·자동 차단 규정 예고",
+          "panels": [
+            {
+              "heading": "3. 제조사에 차단 SW 요구",
+              "speech": "제조사가 차단 기능을 넣어야 한대.",
+              "caption": "엔비디아 등에 SW 제한 기능 요구"
+            },
+            {
+              "heading": "4. 중국 가면 자동 차단!",
+              "speech": "중국에 유입되면 작동이 멈춘대!",
+              "caption": "중국 유입 시 원격 자동 차단 추진"
+            }
+          ],
+          "extra_texts": [
+            "엔비디아",
+            "중국",
+            "삐빅"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [
+          {
+            "field": "extra_texts",
+            "expected": "허용 배지 외 그림 속 글자 없음",
+            "ocr": "삐빅",
+            "detail": "시나리오에 없는 글자 감지(삐빅) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+          }
+        ],
+        "final_diffs": [
+          "extra_texts: 시나리오에 없는 글자 감지(삐빅) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+        ]
+      }
+    ]
+  }
+}
