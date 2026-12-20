@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-21",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C4",
+      "headline": "Anthropic to block Claude from being used to pretrain new AI models",
+      "verdict": "verified",
+      "checks": [
+        "CNBC 보도 및 앤트로픽 공동창업자 샘 맥캔들리시 발표(12/18 현지)에서 차기 오퍼스(Opus) 모델부터 대형언어모델 사전학습 연구 차단이 확인됨",
+        "내부 연구용 모델에는 제한을 두지 않아 외부 사용자 대상 차단임이 확인됨",
+        "위험 모델 확산 방지 목적과 함께 경쟁 견제·기술 독점(knowledge monopoly) 비판이 제기된 사실이 확인됨"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C10",
+      "headline": "US Senate passes export-control legislation amid Nvidia concerns",
+      "verdict": "verified",
+      "checks": [
+        "로이터 보도(12/20 현지, 12/21 KST) 및 AP·CNBC에서 미 상원이 일요일 새벽 대중 반도체 수출통제 패키지 법안을 만장일치(unanimously)로 가결해 하원으로 넘긴 사실이 확인됨",
+        "엔비디아 칩 중국 유입 스캔들 속에서 발의됐으며, 칩 보안법(Chip Security Act) 등 밀수 방지를 위한 칩 추적 의무 조항이 포함된 점이 확인됨"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C24",
+      "headline": "애플, 시리 AI 에이전트를 기기 안에서 돌린다…10억 명 배포 목표로 인력 채용",
+      "verdict": "verified",
+      "checks": [
+        "위키트리(12/20 21:06 KST) 및 나인투파이브맥(12/19 현지) 보도에서 애플 시리 팀이 12월 18일 '시리 에이전트 모델링' 머신러닝 연구 엔지니어 채용공고를 낸 사실이 확인됨",
+        "공고에 전 세계 약 10억 명 규모 배포 목표와 기기 내(온디바이스) 실행을 위한 모델 경량화·효율화 업무가 명시된 점이 확인됨"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C26",
+      "headline": "MS 나델라 CEO \"사이버 보안용 AI 원가에 제공해야\"…해킹 위협 경고",
+      "verdict": "corrected",
+      "checks": [
+        "뉴스1 보도 및 나델라 CEO 게시글(12/20 현지)에서 사이버 보안 전문가(방어자)에게 최신 AI 모델을 우선 제공하고 방어용 AI 시스템을 컴퓨팅 원가 수준에 제공해야 한다고 촉구한 사실이 확인됨",
+        "AI가 소프트웨어 보안 취약점을 찾아내는 속도가 기업의 대응·패치 속도를 앞질렀다는 경고가 확인됨"
+      ],
+      "issues": [
+        "초안 1줄의 '보안 업계에 최신 AI 원가·우선 제공을 촉구했다'는 표현이 보안 업계에 제공을 요구한 것처럼 주체·대상을 혼동시킬 수 있어, 원문 및 나델라 원글 취지에 맞게 'AI 개발사에 보안용 모델 우선·원가 제공을 촉구했다'로 수정함"
+      ]
+    }
+  ],
+  "comic_script_factcheck": {
+    "topic": "클로드, AI 사전 학습 연구 차단",
+    "source_name": "CNBC",
+    "corrected": false,
+    "corrections": []
+  },
+  "image_text_eval": {
+    "total_cards": 2,
+    "passed_cards": 1,
+    "total_regenerations": 1,
+    "needs_review_files": [
+      "01.jpg"
+    ],
+    "cards": [
+      {
+        "file": "01.jpg",
+        "kind": "comic_page_1",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": false,
+        "final_image_passed": false,
+        "needs_review": true,
+        "expected": {
+          "main_title": "클로드, 새 AI 학습 막는다",
+          "subtitle": "앤트로픽의 안전 조치와 기술 독점 논란",
+          "panels": [
+            {
+              "panel_no": 1,
+              "heading": "1. 새 오퍼스, 연구 제한",
+              "scene": "안경을 쓴 주황 호랑이 어흥이가 연구실 책상 앞에서 태블릿을 가리키며 설명하고 있고, 옆에는 이름표를 단 귀여운 로봇이 고개를 끄덕인다.",
+              "badges": [
+                "클로드",
+                "오퍼스"
+              ],
+              "speech": "남의 AI 사전 학습을 차단한대요!",
+              "caption": "차기 오퍼스, 외부 사전 학습 차단"
+            },
+            {
+              "panel_no": 2,
+              "heading": "2. 위험 모델 확산 방지",
+              "scene": "어흥이가 자물쇠가 걸린 상자를 가리키며 설명하고 있고, 이름표를 단 귀여운 로봇은 내부 연구용 노트를 품에 안고 있다.",
+              "badges": [
+                "앤트로픽"
+              ],
+              "speech": "위험한 AI 확산을 막으려는 거죠.",
+              "caption": "내부는 허용하고 외부 연구만 막아요"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "클로드, 새 AI 학습 막는다",
+          "subtitle": "앤트로픽의 안전 조치와 기술 독점 논란",
+          "panels": [
+            {
+              "heading": "1. 새 오퍼스, 연구 제한",
+              "speech": "남의 AI 사전 학습을 차단한대요!",
+              "caption": "차기 오퍼스, 외부 사전 학습 차단"
+            },
+            {
+              "heading": "2. 위험 모델 확산 방지",
+              "speech": "위험한 AI 확산을 막으려는 거죠.",
+              "caption": "내부는 허용하고 외부 연구만 막아요"
+            }
+          ],
+          "extra_texts": [
+            "클로드",
+            "오퍼스",
+            "로봇",
+            "앤트로픽"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [
+          {
+            "field": "extra_texts",
+            "expected": "허용 배지 외 그림 속 글자 없음",
+            "ocr": "로봇",
+            "detail": "시나리오에 없는 글자 감지(로봇) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+          }
+        ],
+        "final_diffs": [
+          "extra_texts: 시나리오에 없는 글자 감지(로봇) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+        ]
+      },
+      {
+        "file": "02.jpg",
+        "kind": "comic_page_2",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "main_title": "클로드, 새 AI 학습 막는다",
+          "subtitle": "앤트로픽의 안전 조치와 기술 독점 논란",
+          "panels": [
+            {
+              "panel_no": 3,
+              "heading": "3. 기술 독점 비판 제기",
+              "scene": "평범한 직장인 두 명이 굳게 닫힌 연구실 문 앞에서 난처한 표정으로 서 있고, 어흥이가 한 손으로 턱을 괴고 바라본다.",
+              "badges": [],
+              "speech": "기술 독점이란 비판도 나왔어요!",
+              "caption": "경쟁사 견제와 기술 독점 우려 커져"
+            },
+            {
+              "panel_no": 4,
+              "heading": "4. 안전과 개방의 균형",
+              "scene": "어흥이가 한 손에는 작은 방패, 다른 손에는 열쇠를 들고 양팔로 균형을 잡는 동작을 하며 독자를 향해 미소 짓는다.",
+              "badges": [],
+              "speech": "AI 안전과 개방, 균형이 필요해요.",
+              "caption": "안전과 연구 자유 사이 고민 깊어져"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "클로드, 새 AI 학습 막는다",
+          "subtitle": "앤트로픽의 안전 조치와 기술 독점 논란",
+          "panels": [
+            {
+              "heading": "3. 기술 독점 비판 제기",
+              "speech": "기술 독점이란 비판도 나왔어요!",
+              "caption": "경쟁사 견제와 기술 독점 우려 커져"
+            },
+            {
+              "heading": "4. 안전과 개방의 균형",
+              "speech": "AI 안전과 개방, 균형이 필요해요.",
+              "caption": "안전과 연구 자유 사이 고민 깊어져"
+            }
+          ],
+          "extra_texts": [],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      }
+    ]
+  }
+}
