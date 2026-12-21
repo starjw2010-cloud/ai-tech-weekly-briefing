@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-22",
+  "track": "it",
+  "cover_line": "미 칩 규제 강화, 빅테크 신모델 경쟁",
+  "items": [
+    {
+      "title": "미 상원, AI 칩 통제 법안 가결",
+      "summary": "미 상원이 엔비디아 칩 유출 논란 속 대중 수출 통제 법안을 가결했다.\n하원 통과 후 발효 시 첨단 칩·클라우드 원격 접속 규제가 확대된다.",
+      "source_name": "CNBC",
+      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBLT2FwLU1QVVJndlNKZXQ1ODZBSUJCNUY0QkUzdUpGN25Hd3F0SGFuZ2hMenRjNG1XNW1aaW5VcEdqWTluTXFVN2JWZVFXMTlLaHlxczFldjdvcFRsQ2VQUkl6SDAxSV84Q1FxRnZsaXZqZnJSUThhYzE1QzjSAYIBQVVfeXFMT3J2aGtXdzZOdHBEWDVhcXlRVF9qWG04Ui12V0tzYlh5eWdIWEd3MG9hVzd5aVlKNkNmM3Z6c0RLNUlxVHpZSUxBaVpicS1teXJVMU5aNG1lVnp6UlJqSUFCa0pPQ0FSTnM1Qm9oQk1vaFh5RkxpcDRVeUR6QXBSYUdKUQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBLT2FwLU1QVVJndlNKZXQ1ODZBSUJCNUY0QkUzdUpGN25Hd3F0SGFuZ2hMenRjNG1XNW1aaW5VcEdqWTluTXFVN2JWZVFXMTlLaHlxczFldjdvcFRsQ2VQUkl6SDAxSV84Q1FxRnZsaXZqZnJSUThhYzE1QzjSAYIBQVVfeXFMT3J2aGtXdzZOdHBEWDVhcXlRVF9qWG04Ui12V0tzYlh5eWdIWEd3MG9hVzd5aVlKNkNmM3Z6c0RLNUlxVHpZSUxBaVpicS1teXJVMU5aNG1lVnp6UlJqSUFCa0pPQ0FSTnM1Qm9oQk1vaFh5RkxpcDRVeUR6QXBSYUdKUQ?oc=5"
+    },
+    {
+      "title": "오픈AI, GPT-에이다 조기 공개",
+      "summary": "오픈AI가 파트너 기업·기관에 미공개 GPT-에이다를 먼저 공개했다.\n칩 코어 설계와 GPU 최적화, 로봇 제어 등 연구·개발에 활용된다.",
+      "source_name": "디지털데일리",
+      "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZeFlvczJITVFhMW1HMmh2SlhBelE1VFZMT2xvbHBzZGZpVmJzNVNoVzk2MTRFU2RaY1A2SkVvRlVJQm9iSEFFaTd0djdPeXBaOExna1czR2FKNXlkV0RZRjhmNE4?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZeFlvczJITVFhMW1HMmh2SlhBelE1VFZMT2xvbHBzZGZpVmJzNVNoVzk2MTRFU2RaY1A2SkVvRlVJQm9iSEFFaTd0djdPeXBaOExna1czR2FKNXlkV0RZRjhmNE4?oc=5"
+    },
+    {
+      "title": "앤스로픽, 클로드 5.6 2종 출시",
+      "summary": "앤스로픽이 가격을 동결한 클로드 오퍼스·소네트 5.6을 공개했다.\n3D 모델링 지원으로 기존 CAD 소프트웨어 대체 우려가 커졌다.",
+      "source_name": "TechCrunch AI",
+      "source_url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+    },
+    {
+      "title": "네이버·카카오, AI 비서 역설",
+      "summary": "네이버와 카카오가 새 AI 비서를 내놨으나 주가는 나란히 하락했다.\nAI가 예약과 쇼핑을 대신해 기존 광고 수익이 잠식될 우려가 커졌다.",
+      "source_name": "조선일보",
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQM1Bjd0tWMVBpSXpuRW1iYmZHeWgzYlFvTnVKS1AwQW1OX1BvRC1oWTlJTEJmcDRGLUlpYldGaFRQdnUyalZNbFVHSm9vWXdXdzI5dDhCZU9PZTVIdU1QbXg4d3A4azdTTTlFcXpKWGpGRHF3Z1lmRW5IcExtY1oyUVBSdw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQM1Bjd0tWMVBpSXpuRW1iYmZHeWgzYlFvTnVKS1AwQW1OX1BvRC1oWTlJTEJmcDRGLUlpYldGaFRQdnUyalZNbFVHSm9vWXdXdzI5dDhCZU9PZTVIdU1QbXg4d3A4azdTTTlFcXpKWGpGRHF3Z1lmRW5IcExtY1oyUVBSdw?oc=5"
+    }
+  ]
+}

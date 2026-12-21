@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-22",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C10",
+      "headline": "AI chip export control bills up for House vote in Nvidia scandal's wake",
+      "verdict": "corrected",
+      "checks": [
+        "미 상원은 2026년 12월 20일 엔비디아 칩 중국 유출·스캔들 논란 속 대중 수출 통제 패키지(S. 6088: AI Overwatch·Chip Security·MATCH·Remote Access Security Act 포함)를 만장일치로 가결함",
+        "미 하원은 현지시각 12월 21일 표결을 앞두고 있으며, 하원 가결 후에도 대통령 서명(거부권 행사 여부 불확실)을 거쳐야 법안이 발효됨",
+        "법안에는 첨단 AI 칩·제조장비 수출 통제와 위치 확인 장치 의무화, 우려국 대상 클라우드 등 원격 접속(remote access) 규제가 포함됨"
+      ],
+      "issues": [
+        "초안 제목('미 의회, AI 칩 수출 통제 강화')이 아직 하원 표결 전인 사안을 의회 전체 조치처럼 표현했고, 둘째 줄('하원 통과 시 ... 규제가 확대된다')이 대통령 서명 절차를 생략해 하원 통과 후 발효 시점으로 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C16",
+      "headline": "오픈AI, 칩 설계·로봇 제어 AI ‘GPT-에이다’ 공개…선별 기업에 우선 제공",
+      "verdict": "corrected",
+      "checks": [
+        "오픈AI는 현지시각 2026년 12월 21일 소수 기업·연구기관에 최신 모델을 우선 제공하는 '오픈AI 보이저(OpenAI Voyager)' 프로그램과 첫 모델 'GPT-에이다(GPT-Ada)'를 공개함",
+        "디지털데일리 원문(2026-12-22 05:54 KST)에서 64비트 RISC-V CPU 코어 설계, GPU 커널 최적화, 로봇 제어 등 고난도 과제 적용 성과를 확인함"
+      ],
+      "issues": [
+        "초안 둘째 줄의 '산업 R&D 시장 공략을 본격화했다'는 표현은 소수 파트너 기업·연구기관 대상 조기 협력 프로그램이라는 원문 취지보다 과장되어 원문에 맞게 활용 분야 중심으로 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C35",
+      "headline": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+      "verdict": "verified",
+      "checks": [
+        "앤스로픽은 현지시각 2026년 12월 21일 클로드 오퍼스 5.6과 소네트 5.6을 출시하며 두 모델 모두 기존 가격(Opus 입력 4달러·출력 20달러, Sonnet 입력 2달러·출력 10달러/100만 토큰)을 동결함",
+        "신규 '3D 빌드(3D Build)' 아티팩트 추가로 3D 모델 생성·편집·CAD 내보내기를 지원하며 오토데스크 등 기존 CAD SaaS 소프트웨어에 위협이 될 수 있다는 분석이 TechCrunch 원문에 명시됨"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C23",
+      "headline": "AI 비서 똑똑해질수록 광고 매출 ‘뚝’… 네이버·카카오의 딜레마",
+      "verdict": "verified",
+      "checks": [
+        "카카오는 2026년 12월 15일 '톡톡박사', 네이버는 12월 16일 '버드'를 각각 출시했으나 12월 18일까지 나흘간 주가가 각각 5.45%, 8.16% 하락(같은 기간 코스피 0.37% 상승)함",
+        "조선일보 원문에서 AI 비서가 미용실 예약·최저가 쇼핑 비교를 대신하면서 검색·상품 광고 클릭 감소로 기존 광고 수익(네이버 3분기 플랫폼 광고 매출 1조4748억원, 전체의 42.5%)이 잠식될 수 있다는 우려를 확인함"
+      ],
+      "issues": []
+    }
+  ],
+  "comic_script_factcheck": {
+    "topic": "미 상원, AI 칩 통제 법안 가결",
+    "source_name": "CNBC",
+    "corrected": false,
+    "corrections": []
+  },
+  "image_text_eval": {
+    "total_cards": 2,
+    "passed_cards": 0,
+    "total_regenerations": 2,
+    "needs_review_files": [
+      "01.jpg",
+      "02.jpg"
+    ],
+    "cards": [
+      {
+        "file": "01.jpg",
+        "kind": "comic_page_1",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": false,
+        "final_image_passed": false,
+        "needs_review": true,
+        "expected": {
+          "main_title": "AI 칩 수출, 빗장 걸리나",
+          "subtitle": "미 상원 대중 수출 통제 법안 만장일치 통과",
+          "panels": [
+            {
+              "panel_no": 1,
+              "heading": "1. 칩 유출 논란 확산",
+              "scene": "안경을 쓴 주황 호랑이 어흥이가 AI 칩 모형을 들고 심각한 표정을 짓고 있고, 옆의 귀여운 로봇이 지도를 가리키며 놀라고 있다.",
+              "badges": [
+                "AI 칩",
+                "엔비디아"
+              ],
+              "speech": "고성능 칩 유출이 큰 문제래!",
+              "caption": "엔비디아 칩 중국 유출 논란이 커졌어요"
+            },
+            {
+              "panel_no": 2,
+              "heading": "2. 미 상원 만장일치 가결",
+              "scene": "어흥이가 의사당 기둥 앞 단상에서 망치를 두드리는 시늉을 하고, 로봇이 통과 서류를 들어 올리며 고개를 끄덕인다.",
+              "badges": [
+                "미 상원",
+                "S. 6088"
+              ],
+              "speech": "상원이 수출 통제 법안을 통과!",
+              "caption": "미 상원이 대중 수출 통제안을 가결했어요"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "AI 칩 수출, 빗장 걸리나",
+          "subtitle": "미 상원 대중 수출 통제 법안 만장일치 통과",
+          "panels": [
+            {
+              "heading": "1. 칩 유출 논란 확산",
+              "speech": "고성능 칩 유출이 큰 문제래!",
+              "caption": "엔비디아 칩 중국 유출 논란이 커졌어요"
+            },
+            {
+              "heading": "2. 미 상원 만장일치 가결",
+              "speech": "상원이 수출 통제 법안을 통과!",
+              "caption": "미 상원이 대중 수출 통제안을 가결했어요"
+            }
+          ],
+          "extra_texts": [
+            "AI 칩",
+            "엔비디아",
+            "AI 칩",
+            "S. 6088 미 상원",
+            "S. 6088",
+            "통과"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [
+          {
+            "field": "extra_texts",
+            "expected": "허용 배지 외 그림 속 글자 없음",
+            "ocr": "S. 6088 미 상원, 통과",
+            "detail": "시나리오에 없는 글자 감지(S. 6088 미 상원, 통과) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+          }
+        ],
+        "final_diffs": [
+          "extra_texts: 시나리오에 없는 글자 감지(S. 6088 미 상원, 통과) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+        ]
+      },
+      {
+        "file": "02.jpg",
+        "kind": "comic_page_2",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": false,
+        "final_image_passed": false,
+        "needs_review": true,
+        "expected": {
+          "main_title": "AI 칩 수출, 빗장 걸리나",
+          "subtitle": "미 상원 대중 수출 통제 법안 만장일치 통과",
+          "panels": [
+            {
+              "panel_no": 3,
+              "heading": "3. 위치 추적에 원격 규제",
+              "scene": "어흥이가 돋보기로 칩 안의 추적 장치를 살피고, 옆에서 직장인이 클라우드 서버 앞을 자물쇠로 굳게 잠그고 있다.",
+              "badges": [
+                "위치 확인",
+                "원격 접속"
+              ],
+              "speech": "칩 위치 추적에 원격 접속도 막아!",
+              "caption": "칩 위치 확인과 클라우드 접속도 규제해요"
+            },
+            {
+              "panel_no": 4,
+              "heading": "4. 하원과 대통령 서명 남아",
+              "scene": "어흥이가 펜과 결재 서류를 들고 기다리는 직장인 옆에서 다음 단계 화살표가 그려진 칠판을 가리키고 있다.",
+              "badges": [
+                "미 하원",
+                "대통령 서명"
+              ],
+              "speech": "하원 통과 후 서명까지 남아 있어!",
+              "caption": "하원 표결과 대통령 서명을 거쳐 발효돼요"
+            }
+          ]
+        },
+        "ocr": {
+          "main_title": "AI 칩 수출, 빗장 걸리나",
+          "subtitle": "미 상원 대중 수출 통제 법안 만장일치 통과",
+          "panels": [
+            {
+              "heading": "3. 위치 추적에 원격 규제",
+              "speech": "칩 위치 추적에 원격 접속도 막아!",
+              "caption": "칩 위치 확인과 클라우드 접속도 규제해요"
+            },
+            {
+              "heading": "4. 하원과 대통령 서명 남아",
+              "speech": "하원 통과 후 서명까지 남있어!",
+              "caption": "하원 표결과 대통령 서명을 거쳐 발효돼요"
+            }
+          ],
+          "extra_texts": [
+            "위치 확인",
+            "원격 접속",
+            "미 하원",
+            "대통령 서명"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [
+          {
+            "field": "panel4.speech",
+            "expected": "하원 통과 후 서명까지 남아 있어!",
+            "ocr": "하원 통과 후 서명까지 남있어!",
+            "detail": "delete: 기대 '아' vs 실제 ''"
+          }
+        ],
+        "final_diffs": [
+          "panel4.speech: delete: 기대 '아' vs 실제 ''"
+        ]
+      }
+    ]
+  }
+}
