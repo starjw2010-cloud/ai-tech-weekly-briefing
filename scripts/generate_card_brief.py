@@ -384,28 +384,46 @@ def item_texts(items: list) -> list:
 class GeminiClient:
     """google-genai SDK (Interactions API) 래퍼. 테스트에서는 같은 인터페이스의 가짜 객체로 대체합니다."""
 
-    def __init__(self, model: str):
+    def __init__(self, model: str, usage_recorder=None, profile: str = None):
         from google import genai  # 런타임에만 필요 (GitHub Actions 에서 pip 설치)
 
         if not os.environ.get("GEMINI_API_KEY"):
             raise RuntimeError("GEMINI_API_KEY 가 비어 있습니다. GitHub Actions secret 을 확인하세요.")
         self.client = genai.Client()
         self.model = model
+        self.usage_recorder = usage_recorder
+        self.profile = profile
 
-    def generate_json(self, system: str, prompt: str, schema: dict, use_search: bool) -> dict:
+    def generate_json(self, system: str, prompt: str, schema: dict, use_search: bool, stage: str = "card_text") -> dict:
+        import gemini_usage as gu
+
+        stage_cfg = gu.get_stage_config(stage, default_model=self.model, profile=self.profile)
+        model_name = stage_cfg.get("model") or self.model
+        gen_cfg = gu.build_generation_config(stage_cfg)
+
         kwargs = dict(
-            model=self.model,
+            model=model_name,
             input=prompt,
             system_instruction=system,
             response_format={"type": "text", "mime_type": "application/json", "schema": schema},
             store=False,
         )
+        if gen_cfg:
+            kwargs["generation_config"] = gen_cfg
         if use_search:
             kwargs["tools"] = [{"type": "google_search"}]
         last_exc = None
         for attempt in range(1, 4):
             try:
                 interaction = self.client.interactions.create(**kwargs)
+                if self.usage_recorder is not None:
+                    self.usage_recorder.record(
+                        stage,
+                        model_name,
+                        interaction,
+                        thinking_level=stage_cfg.get("thinking_level"),
+                        max_output_tokens=stage_cfg.get("max_output_tokens"),
+                    )
                 text = interaction.output_text or ""
                 return json.loads(text)
             except Exception as exc:  # noqa: BLE001 - API/파싱 오류 모두 재시도
@@ -414,6 +432,16 @@ class GeminiClient:
                 print(f"[gemini][WARN] 호출 실패 ({attempt}/3): {exc} → {wait}s 후 재시도", file=sys.stderr)
                 time.sleep(wait)
         raise RuntimeError(f"Gemini 호출이 3회 연속 실패했습니다: {last_exc}")
+
+
+def _call_llm_json(llm, system: str, prompt: str, schema: dict, use_search: bool, stage: str) -> dict:
+    """stage 파라미터를 지원하는 클라이언트에는 stage 를 전달하고, 기존 테스트 mock 과도 호환합니다."""
+    if isinstance(llm, GeminiClient):
+        return llm.generate_json(system, prompt, schema, use_search, stage=stage)
+    try:
+        return llm.generate_json(system, prompt, schema, use_search, stage=stage)
+    except TypeError:
+        return llm.generate_json(system, prompt, schema, use_search)
 
 
 def candidates_block(cands: list) -> str:
@@ -508,7 +536,7 @@ def generate_card_brief(raw: dict, date_str: str, llm, track: str = "world", use
         if len(cands) < MIN_ITEMS_AFTER_FACTCHECK:
             raise RuntimeError(f"팩트체크 제외 후 남은 후보 기사가 {len(cands)}건뿐입니다.")
         log(f"[card:{track}] 작성 시도 {attempt}/{max_attempts} (후보 {len(cands)}건)")
-        draft = llm.generate_json(WRITER_SYSTEM[track], write_prompt(date_str, cands, feedback), WRITE_SCHEMA, use_search)
+        draft = _call_llm_json(llm, WRITER_SYSTEM[track], write_prompt(date_str, cands, feedback), WRITE_SCHEMA, use_search, "news_select")
         items = draft.get("items", [])
 
         pre_errors = validate_items(items, cand_by_id, copy_threshold, track)
@@ -521,7 +549,7 @@ def generate_card_brief(raw: dict, date_str: str, llm, track: str = "world", use
         min_allowed = MIN_ITEMS
         if factcheck:
             log(f"[factcheck:{track}] {len(items)}건 원문 대조·수치·고유명사 검증 시작")
-            fc = llm.generate_json(FACTCHECK_SYSTEM, factcheck_prompt(date_str, items, cand_by_id), FACTCHECK_SCHEMA, use_search)
+            fc = _call_llm_json(llm, FACTCHECK_SYSTEM, factcheck_prompt(date_str, items, cand_by_id), FACTCHECK_SCHEMA, use_search, "factcheck")
             fc_by_id = {r.get("candidate_id"): r for r in (fc.get("results") or []) if isinstance(r, dict)}
             kept = []
             dropped_msgs = []
@@ -581,7 +609,7 @@ def generate_card_brief(raw: dict, date_str: str, llm, track: str = "world", use
         # 2) 한국어 맞춤법 검사 (hunspell-ko + Gemini 교열)
         suspects = hunspell_suspects(item_texts(items))
         log(f"[spell] hunspell-ko 의심 단어: {suspects or '없음'}")
-        proofed = llm.generate_json(PROOF_SYSTEM[track], proof_prompt(items, suspects), PROOF_SCHEMA, False)
+        proofed = _call_llm_json(llm, PROOF_SYSTEM[track], proof_prompt(items, suspects), PROOF_SCHEMA, False, "card_text")
         p_items = proofed.get("items", [])
         for c in proofed.get("corrections", []) or []:
             log(f"[spell] 교정: '{c.get('before')}' → '{c.get('after')}' ({c.get('reason')})")
@@ -628,18 +656,41 @@ def generate_card_brief(raw: dict, date_str: str, llm, track: str = "world", use
     raise RuntimeError(f"{max_attempts}회 시도했지만 검증을 통과하지 못했습니다. 마지막 사유: {feedback}")
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="오늘의 카드 문구 JSON 생성")
     ap.add_argument("--track", required=True, choices=TRACKS)
     ap.add_argument("--raw", required=True, help="수집 결과 raw cache JSON 경로")
     ap.add_argument("--date", default=datetime.datetime.now(KST).strftime("%Y-%m-%d"), help="YYYY-MM-DD (기본: 오늘 KST)")
     ap.add_argument("--out-dir", default="card_brief", help="출력 루트 (실제 파일: <out-dir>/<track>/<date>.json)")
-    args = ap.parse_args()
+    ap.add_argument("--usage-json", default="", help="단계별 토큰 사용량을 누적 기록할 usage.json 경로")
+    ap.add_argument("--profile", default="", help="비용 프로파일 (기본 A, 시험용 B)")
+    ap.add_argument("--reuse", action="store_true", help="이미 생성된 출력 JSON 이 있으면 Gemini 를 호출하지 않고 재사용")
+    args = ap.parse_args(argv)
+
+    out_dir = os.path.join(args.out_dir, args.track)
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, f"{args.date}.json")
+
+    if args.reuse and os.path.exists(out_path):
+        print(f"[card:{args.track}] --reuse: 기존 파일 재사용 (Gemini 호출 0회) -> {out_path}")
+        gh_out = os.environ.get("GITHUB_OUTPUT")
+        if gh_out:
+            with open(gh_out, "a", encoding="utf-8") as f:
+                f.write(f"path={out_path}\n")
+        return 0
 
     with open(args.raw, encoding="utf-8") as f:
         raw = json.load(f)
 
-    llm = GeminiClient(os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen")
+    import gemini_usage as gu
+
+    profile = args.profile.strip() or None
+    usage_rec = gu.UsageRecorder(date_str=args.date, track=args.track, profile=profile)
+    llm = GeminiClient(
+        os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen",
+        usage_recorder=usage_rec,
+        profile=profile,
+    )
     fc_report = []
     card = generate_card_brief(
         raw,
@@ -653,9 +704,6 @@ def main() -> int:
         factcheck_report=fc_report,
     )
 
-    out_dir = os.path.join(args.out_dir, args.track)
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, f"{args.date}.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(card, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -665,6 +713,9 @@ def main() -> int:
             json.dump({"date": args.date, "track": args.track, "results": fc_report}, f, ensure_ascii=False, indent=2)
             f.write("\n")
         print(f"[factcheck] 리포트 저장: {fc_path}")
+    usage_path = args.usage_json.strip() or os.path.join(out_dir, f"{args.date}.usage.json")
+    usage_rec.save_merge(usage_path)
+    print(f"[usage] 토큰 사용량 기록: {usage_path}")
     print(f"[card] 저장 완료: {out_path}")
     print(json.dumps(card, ensure_ascii=False, indent=2))
 
