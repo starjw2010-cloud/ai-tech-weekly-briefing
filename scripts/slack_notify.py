@@ -25,12 +25,21 @@ TRACK_LABELS = {
 }
 
 
-def format_ready_message(track: str, date_str: str, count: int, eval_summary: str, folder_url: str) -> str:
+def format_ready_message(
+    track: str,
+    date_str: str,
+    count: int,
+    eval_summary: str,
+    folder_url: str,
+    usage_summary: str = "",
+) -> str:
     label = TRACK_LABELS.get(track, track)
     lines = [
         f"[{label}] {date_str} 카드 {count}장 준비됐어요",
         f"• 글자 검사: {eval_summary or '확인 완료'}",
     ]
+    if usage_summary:
+        lines.append(f"• API 사용량: {usage_summary}")
     if folder_url:
         lines.append(f"• 드라이브: {folder_url}")
     lines.append(f"• 승인하러 가기 {APPROVAL_URL}")
@@ -86,6 +95,8 @@ def main(argv=None) -> int:
     p_ready.add_argument("--count", type=int, required=True)
     p_ready.add_argument("--eval-summary", default="")
     p_ready.add_argument("--folder-url", default="")
+    p_ready.add_argument("--usage-summary", default="")
+    p_ready.add_argument("--usage-json", default="")
 
     p_fail = sub.add_parser("fail")
     p_fail.add_argument("--track", required=True, choices=("world", "it"))
@@ -98,7 +109,17 @@ def main(argv=None) -> int:
 
     args = ap.parse_args(argv)
     if args.cmd == "ready":
-        msg = format_ready_message(args.track, args.date, args.count, args.eval_summary, args.folder_url)
+        usage_summary = args.usage_summary.strip()
+        if not usage_summary and args.usage_json.strip() and os.path.exists(args.usage_json.strip()):
+            try:
+                import gemini_usage as gu
+                with open(args.usage_json.strip(), encoding="utf-8") as f:
+                    usage_summary = gu.format_slack_usage_line(json.load(f))
+            except Exception:  # noqa: BLE001
+                usage_summary = ""
+        msg = format_ready_message(
+            args.track, args.date, args.count, args.eval_summary, args.folder_url, usage_summary=usage_summary
+        )
     elif args.cmd == "fail":
         msg = format_fail_message(args.track, args.date, args.stage, args.error)
     else:

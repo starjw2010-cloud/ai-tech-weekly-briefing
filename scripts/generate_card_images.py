@@ -42,8 +42,17 @@ DEFAULT_IMAGE_MODEL = "gemini-nano-banana-2.1"
 DEFAULT_EVAL_MODEL = "gemini-4-hydrogen"
 DEFAULT_IMAGE_SIZE = "2K"
 DEFAULT_ASPECT_RATIO = "4:5"
-DEFAULT_MAX_CARDS = 4  # 표지 1 + 뉴스 3
+DEFAULT_MAX_CARDS = 4  # 표지 1 + 뉴스 3 (IT news4 모드: 표지 없이 뉴스 최대 4장)
 DEFAULT_MAX_REGEN = 1  # 불일치 시 최대 1회 재생성 (총 2회 시도)
+DEFAULT_IT_CARD_MODE = "news4"  # news4(뉴스별 최대 4장, 기본) | comic(기존 4컷 만화 2장, 롤백용)
+VALID_IT_CARD_MODES = ("news4", "comic")
+
+IT_NEWS4_OCR_INSTRUCTION = (
+    "이 IT·AI 뉴스 카드 이미지에서 상단 왼쪽 헤더(header), 위쪽 그림 안 어흥이 말풍선(speech), "
+    "아래쪽 제목 1줄(title), 핵심 요약 2줄(body)을 오타·줄바꿈 중복 글자까지 고치지 말고 그대로 읽고, "
+    "그 외 그림 안에 적힌 모든 글자는 extra_texts 에, 실제 기업/앱의 공식 로고·앱 아이콘 모양이 보이면 "
+    "real_logos_detected 에 빠짐없이 JSON 으로 적어 주세요."
+)
 
 BRAND_NAME = "어흥 AI"
 X_HANDLE = "@jwka2026"
@@ -120,14 +129,38 @@ def normalize_for_char_compare(s: str) -> str:
     return re.sub(r"\s+", "", joined)
 
 
+CONSECUTIVE_WORD_REPEAT_RE = re.compile(r"([가-힣A-Za-z0-9]{2,})(?:[\s,·/]+)\1(?![가-힣A-Za-z0-9])")
+
+
+def detect_consecutive_word_repeats(text: str) -> List[str]:
+    """같은 낱말이 연달아 두 번 나오는 오타(예: '항복과 항복과')를 탐지합니다."""
+    if not text:
+        return []
+    found: List[str] = []
+    for m in CONSECUTIVE_WORD_REPEAT_RE.finditer(_nfc(text)):
+        phrase = f"{m.group(1)} {m.group(1)}"
+        if phrase not in found:
+            found.append(phrase)
+    return found
+
+
 def compare_card_text(expected: Dict[str, str], ocr: Dict[str, str]) -> dict:
-    """기대 문구와 OCR 판독 문구를 한 글자 단위로 비교합니다."""
+    """기대 문구와 OCR 판독 문구를 한 글자 단위로 비교 + 연속 중복 낱말 오타를 검사합니다."""
     diffs = []
     for field in ("title", "body"):
         exp_raw = _nfc(expected.get(field, ""))
         if not exp_raw:
             continue
         ocr_raw = _nfc(ocr.get(field, ""))
+        repeats = detect_consecutive_word_repeats(ocr_raw)
+        if repeats and not detect_consecutive_word_repeats(exp_raw):
+            diffs.append({
+                "field": field,
+                "expected": exp_raw,
+                "ocr": ocr_raw,
+                "detail": f"같은 낱말 반복 오타 감지({', '.join(repeats)})",
+            })
+            continue
         exp_norm = normalize_for_char_compare(exp_raw)
         ocr_norm = normalize_for_char_compare(ocr_raw)
         if exp_norm != ocr_norm:
@@ -181,6 +214,14 @@ def format_sources_line(page_items: List[dict], all_items: Optional[List[dict]] 
     if not names:
         return "출처: 주요 언론사 종합"
     return f"출처: {'·'.join(names[:3])} 종합"
+
+
+def format_single_source_line(item: dict) -> str:
+    """IT 뉴스별 카드 하단 오른쪽 둘째 줄 '출처: 언론사명' 문자열을 만듭니다 (해당 카드 언론사만 표기)."""
+    name = (item.get("source_name") or "").strip() if isinstance(item, dict) else ""
+    if not name:
+        return "출처: 주요 언론사"
+    return f"출처: {name}"
 
 
 def build_card_prompt(
@@ -320,9 +361,11 @@ def apply_fixed_overlay(
     x_logo_path: str = DEFAULT_X_LOGO,
     threads_logo_path: str = DEFAULT_THREADS_LOGO,
     fact_caption: Optional[str] = None,
+    page_badge: Optional[str] = None,
 ) -> Image.Image:
     """원본 이미지를 상단 92%에 비율 유지로 축소 배치하고 하단 8%에 고정 바를 합성합니다 (겹침 0%).
     화면 중앙 워터마크는 넣지 않고, 하단 바 왼쪽 '어흥 AI' 앞에 불투명 소형 로고(assets/eoheung_logo.png)를 배치합니다.
+    page_badge(예: '1 / 4')가 지정되면 상단 오른쪽 모서리에 남색 둥근 페이지 배지를 합성합니다.
     """
     _ = watermark_opacity, fact_caption  # 하위 호환 시그니처 유지
     src = img.convert("RGBA")
@@ -360,6 +403,31 @@ def apply_fixed_overlay(
 
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
+
+    # 0) 선택적 상단 오른쪽 페이지 번호 배지 (예: '1 / 4', 일부 실패 시 '1 / 3'으로 즉시 재합성)
+    if page_badge:
+        badge_txt = str(page_badge).strip()
+        if badge_txt:
+            badge_size = max(16, int(round(h * 0.022)))
+            badge_font = _load_font(FONT_CANDIDATES_BOLD, badge_size)
+            bb = draw.textbbox((0, 0), badge_txt, font=badge_font)
+            tw, th = bb[2] - bb[0], bb[3] - bb[1]
+            bpx = max(14, int(round(badge_size * 0.7)))
+            bpy = max(7, int(round(badge_size * 0.38)))
+            pill_w = tw + bpx * 2
+            pill_h = th + bpy * 2
+            pill_x2 = w - pad_x
+            pill_x1 = max(pad_x, pill_x2 - pill_w)
+            pill_y1 = max(16, int(round(h * 0.024)))
+            pill_y2 = pill_y1 + pill_h
+            draw.rounded_rectangle(
+                [(pill_x1, pill_y1), (pill_x2, pill_y2)],
+                radius=max(6, pill_h // 2),
+                fill=(14, 26, 43, 255),
+            )
+            tx = pill_x1 + (pill_w - tw) // 2 - bb[0]
+            ty = pill_y1 + (pill_h - th) // 2 - bb[1]
+            draw.text((tx, ty), badge_txt, font=badge_font, fill=(255, 255, 255, 255))
 
     # 1) 하단 고정 바 + 구분선 (전용 하단 8% 영역, 화면 중앙 워터마크 없음)
     draw.rectangle([(0, bar_top), (w, h)], fill=bar_fill)
@@ -433,7 +501,7 @@ def apply_fixed_overlay(
     th = b_t[3] - b_t[1]
     draw.text((cx - b_t[0], center_y - th // 2 - b_t[1]), THREADS_HANDLE, font=f_handle, fill=left_color)
 
-    # 3) 하단 오른쪽 2줄: "*발표·보도 기준 · YYYY.MM.DD 기준" / "출처: 언론사명 종합"
+    # 3) 하단 오른쪽 2줄: "*발표·보도 기준 · YYYY.MM.DD 기준" / "출처: ..."
     date_dot = date_str.replace("-", ".")
     line1 = f"*발표·보도 기준 · {date_dot} 기준"
     line2 = sources_line
@@ -464,7 +532,14 @@ def apply_fixed_overlay(
 class GeminiImageClient:
     """google-genai SDK (Interactions API) 이미지 생성 래퍼."""
 
-    def __init__(self, model: str, image_size: str = DEFAULT_IMAGE_SIZE, aspect_ratio: str = DEFAULT_ASPECT_RATIO):
+    def __init__(
+        self,
+        model: str = DEFAULT_IMAGE_MODEL,
+        image_size: str = DEFAULT_IMAGE_SIZE,
+        aspect_ratio: str = DEFAULT_ASPECT_RATIO,
+        usage_recorder=None,
+        profile: Optional[str] = None,
+    ):
         from google import genai
 
         if not os.environ.get("GEMINI_API_KEY"):
@@ -473,8 +548,21 @@ class GeminiImageClient:
         self.model = model
         self.image_size = image_size
         self.aspect_ratio = aspect_ratio
+        self.usage_recorder = usage_recorder
+        self.profile = profile
 
-    def generate_image(self, prompt: str, reference_image_bytes: Optional[bytes] = None) -> bytes:
+    def generate_image(
+        self,
+        prompt: str,
+        reference_image_bytes: Optional[bytes] = None,
+        stage: str = "image_gen",
+    ) -> bytes:
+        import gemini_usage as gu
+
+        stage_cfg = gu.get_stage_config(stage, default_model=self.model, profile=self.profile)
+        model_name = stage_cfg.get("model") or self.model
+        gen_cfg = gu.build_generation_config(stage_cfg)
+
         if reference_image_bytes:
             mime = "image/jpeg" if reference_image_bytes[:2] == b"\xff\xd8" else "image/png"
             inp = [
@@ -487,19 +575,33 @@ class GeminiImageClient:
             ]
         else:
             inp = prompt
+        kwargs = dict(
+            model=model_name,
+            input=inp,
+            response_format={
+                "type": "image",
+                "aspect_ratio": self.aspect_ratio,
+                "image_size": self.image_size,
+            },
+            store=False,
+        )
+        if gen_cfg:
+            kwargs["generation_config"] = gen_cfg
+
         last_exc = None
         for attempt in range(1, 4):
             try:
-                interaction = self.client.interactions.create(
-                    model=self.model,
-                    input=inp,
-                    response_format={
-                        "type": "image",
-                        "aspect_ratio": self.aspect_ratio,
-                        "image_size": self.image_size,
-                    },
-                    store=False,
-                )
+                interaction = self.client.interactions.create(**kwargs)
+                if self.usage_recorder is not None:
+                    self.usage_recorder.record(
+                        stage,
+                        model_name,
+                        interaction,
+                        image_count=1,
+                        image_size=self.image_size,
+                        thinking_level=stage_cfg.get("thinking_level"),
+                        max_output_tokens=stage_cfg.get("max_output_tokens"),
+                    )
                 out_img = getattr(interaction, "output_image", None)
                 data = getattr(out_img, "data", None) if out_img is not None else None
                 if not data:
@@ -514,27 +616,47 @@ class GeminiImageClient:
 
 
 class GeminiTextEvaluator:
-    """생성된 카드 이미지 속 한국어 텍스트 판독(OCR) 및 만화 시나리오 작성/검증 클라이언트."""
+    """생성된 카드 이미지 속 한국어 텍스트 판독(OCR) 및 시나리오 작성/검증 클라이언트."""
 
-    def __init__(self, model: str = DEFAULT_EVAL_MODEL):
+    def __init__(self, model: str = DEFAULT_EVAL_MODEL, usage_recorder=None, profile: Optional[str] = None):
         from google import genai
 
         if not os.environ.get("GEMINI_API_KEY"):
             raise RuntimeError("GEMINI_API_KEY 가 비어 있습니다.")
         self.client = genai.Client()
         self.model = model
+        self.usage_recorder = usage_recorder
+        self.profile = profile
 
-    def generate_json(self, system: str, prompt: str, schema: dict) -> dict:
+    def generate_json(self, system: str, prompt: str, schema: dict, stage: str = "comic_script") -> dict:
+        import gemini_usage as gu
+
+        stage_cfg = gu.get_stage_config(stage, default_model=self.model, profile=self.profile)
+        model_name = stage_cfg.get("model") or self.model
+        gen_cfg = gu.build_generation_config(stage_cfg)
+
+        kwargs = dict(
+            model=model_name,
+            system_instruction=system,
+            input=prompt,
+            response_format={"type": "text", "mime_type": "application/json", "schema": schema},
+            store=False,
+        )
+        if gen_cfg:
+            kwargs["generation_config"] = gen_cfg
+
         last_exc = None
         for attempt in range(1, 4):
             try:
-                interaction = self.client.interactions.create(
-                    model=self.model,
-                    system_instruction=system,
-                    input=prompt,
-                    response_format={"type": "text", "mime_type": "application/json", "schema": schema},
-                    store=False,
-                )
+                interaction = self.client.interactions.create(**kwargs)
+                if self.usage_recorder is not None:
+                    self.usage_recorder.record(
+                        stage,
+                        model_name,
+                        interaction,
+                        thinking_level=stage_cfg.get("thinking_level"),
+                        max_output_tokens=stage_cfg.get("max_output_tokens"),
+                    )
                 return json.loads(interaction.output_text or "{}")
             except Exception as exc:  # noqa: BLE001
                 last_exc = exc
@@ -544,6 +666,13 @@ class GeminiTextEvaluator:
         raise RuntimeError(f"Gemini 텍스트 호출 3회 실패: {last_exc}")
 
     def read_card_text(self, image_bytes: bytes, kind: str) -> dict:
+        import gemini_usage as gu
+
+        stage = "ocr_check"
+        stage_cfg = gu.get_stage_config(stage, default_model=self.model, profile=self.profile)
+        model_name = stage_cfg.get("model") or self.model
+        gen_cfg = gu.build_generation_config(stage_cfg)
+
         b64 = base64.b64encode(image_bytes).decode("utf-8")
         mime = "image/jpeg" if image_bytes[:2] == b"\xff\xd8" else "image/png"
         instruction = (
@@ -551,19 +680,31 @@ class GeminiTextEvaluator:
             if kind == "cover"
             else "이 뉴스 카드 이미지에서 상단 헤더, 제목(title), 본문 2줄(body)을 오타·중복 글자까지 고치지 말고 보이는 그대로 JSON 으로 읽어 주세요."
         )
+        kwargs = dict(
+            model=model_name,
+            system_instruction=OCR_SYSTEM,
+            input=[
+                {"type": "text", "text": instruction},
+                {"type": "image", "data": b64, "mime_type": mime},
+            ],
+            response_format={"type": "text", "mime_type": "application/json", "schema": OCR_SCHEMA},
+            store=False,
+        )
+        if gen_cfg:
+            kwargs["generation_config"] = gen_cfg
+
         last_exc = None
         for attempt in range(1, 4):
             try:
-                interaction = self.client.interactions.create(
-                    model=self.model,
-                    system_instruction=OCR_SYSTEM,
-                    input=[
-                        {"type": "text", "text": instruction},
-                        {"type": "image", "data": b64, "mime_type": mime},
-                    ],
-                    response_format={"type": "text", "mime_type": "application/json", "schema": OCR_SCHEMA},
-                    store=False,
-                )
+                interaction = self.client.interactions.create(**kwargs)
+                if self.usage_recorder is not None:
+                    self.usage_recorder.record(
+                        stage,
+                        model_name,
+                        interaction,
+                        thinking_level=stage_cfg.get("thinking_level"),
+                        max_output_tokens=stage_cfg.get("max_output_tokens"),
+                    )
                 return json.loads(interaction.output_text or "{}")
             except Exception as exc:  # noqa: BLE001
                 last_exc = exc
@@ -572,35 +713,59 @@ class GeminiTextEvaluator:
                 time.sleep(wait)
         raise RuntimeError(f"카드 글자 검사(OCR) 3회 실패: {last_exc}")
 
-    def read_comic_text(self, image_bytes: bytes, system: str, schema: dict) -> dict:
+    def read_comic_text(
+        self,
+        image_bytes: bytes,
+        system: str,
+        schema: dict,
+        instruction: Optional[str] = None,
+    ) -> dict:
+        import gemini_usage as gu
+
+        stage = "ocr_check"
+        stage_cfg = gu.get_stage_config(stage, default_model=self.model, profile=self.profile)
+        model_name = stage_cfg.get("model") or self.model
+        gen_cfg = gu.build_generation_config(stage_cfg)
+
         b64 = base64.b64encode(image_bytes).decode("utf-8")
         mime = "image/jpeg" if image_bytes[:2] == b"\xff\xd8" else "image/png"
-        instruction = (
+        prompt_text = instruction or (
             "이 4컷 만화 페이지 이미지에서 상단 메인 제목, 부제 띠, 위·아래 컷의 소제목(heading)·말풍선(speech)·하단 캡션(caption)을 "
             "오타·중복 글자까지 고치지 말고 그대로 읽고, 그 외 그림 안에 적힌 모든 글자는 extra_texts 에, "
             "실제 기업/앱의 공식 로고·앱 아이콘 모양이 보이면 real_logos_detected 에 빠짐없이 JSON 으로 적어 주세요."
         )
+        kwargs = dict(
+            model=model_name,
+            system_instruction=system,
+            input=[
+                {"type": "text", "text": prompt_text},
+                {"type": "image", "data": b64, "mime_type": mime},
+            ],
+            response_format={"type": "text", "mime_type": "application/json", "schema": schema},
+            store=False,
+        )
+        if gen_cfg:
+            kwargs["generation_config"] = gen_cfg
+
         last_exc = None
         for attempt in range(1, 4):
             try:
-                interaction = self.client.interactions.create(
-                    model=self.model,
-                    system_instruction=system,
-                    input=[
-                        {"type": "text", "text": instruction},
-                        {"type": "image", "data": b64, "mime_type": mime},
-                    ],
-                    response_format={"type": "text", "mime_type": "application/json", "schema": schema},
-                    store=False,
-                )
+                interaction = self.client.interactions.create(**kwargs)
+                if self.usage_recorder is not None:
+                    self.usage_recorder.record(
+                        stage,
+                        model_name,
+                        interaction,
+                        thinking_level=stage_cfg.get("thinking_level"),
+                        max_output_tokens=stage_cfg.get("max_output_tokens"),
+                    )
                 return json.loads(interaction.output_text or "{}")
             except Exception as exc:  # noqa: BLE001
                 last_exc = exc
                 wait = (20 if "429" in str(exc) else 5) * attempt
-                print(f"[eval][WARN] 만화 OCR 호출 실패 ({attempt}/3): {exc} → {wait}s 후 재시도", file=sys.stderr)
+                print(f"[eval][WARN] OCR 호출 실패 ({attempt}/3): {exc} → {wait}s 후 재시도", file=sys.stderr)
                 time.sleep(wait)
-        raise RuntimeError(f"만화 글자 검사(OCR) 3회 실패: {last_exc}")
-
+        raise RuntimeError(f"카드 글자 검사(OCR) 3회 실패: {last_exc}")
 
     def check_numeric_consistency(self, ocr_text: str, reference_text: str) -> dict:
         prompt = (
@@ -612,14 +777,14 @@ class GeminiTextEvaluator:
             "원문에 없는 수치이거나, 숫자는 같더라도 주어·범위·뜻이 다르면(예: '대만 고객 매출 26%' vs '대만 본사 고객사 비중 26%') "
             "issues 에 빠짐없이 기록하고 passed=false 로 답하세요."
         )
-        return self.generate_json(NUMERIC_CHECK_SYSTEM, prompt, NUMERIC_CHECK_SCHEMA)
+        return self.generate_json(NUMERIC_CHECK_SYSTEM, prompt, NUMERIC_CHECK_SCHEMA, stage="factcheck")
 
 
 NUMERIC_CHECK_SYSTEM = """당신은 카드뉴스 최종 이미지의 숫자·사실 정밀 검수자입니다.
 카드 이미지(말풍선·제목·본문·캡션)에서 읽힌 숫자·퍼센트·금액·날짜 표현이 기사 요약·원문 근거와 정확히 일치하는지 검사합니다.
 단순히 숫자 문자열만 같은지 보지 말고, 그 숫자가 가리키는 대상·주어·단위·범위·의미가 원문과 일치하는지 반드시 확인하세요.
 예: 원문이 '대만 본사 고객사 비중 26%'인데 말풍선이 '대만 고객 매출 26%'로 썼다면 의미가 다르므로 불일치(passed=false)입니다.
-카드 상단 날짜(YYYY.MM.DD), 페이지 번호(1/2), 컷 번호(1., 2., 3., 4.), '4컷' 표현은 검사 대상에서 제외하세요.
+카드 상단 날짜(YYYY.MM.DD), 페이지 번호(1/4, 1/2 등), 컷 번호(1., 2., 3., 4.), '4컷' 표현은 검사 대상에서 제외하세요.
 모든 수치와 의미가 원문 근거에 부합하면 passed=true, issues=[] 로 답하세요."""
 
 NUMERIC_CHECK_SCHEMA = {
@@ -663,6 +828,13 @@ def _ocr_to_plain_text(ocr_dict: dict, kind: str) -> str:
             for pk, label in (("heading", "컷제목"), ("speech", "말풍선"), ("caption", "하단캡션")):
                 if p.get(pk):
                     parts.append(f"컷{idx} {label}: {p[pk]}")
+        for ex in ocr_dict.get("extra_texts") or []:
+            if ex:
+                parts.append(f"그림내글자: {ex}")
+    elif kind.startswith("it_news"):
+        for k, label in (("speech", "말풍선"), ("title", "제목"), ("body", "본문")):
+            if ocr_dict.get(k):
+                parts.append(f"{label}: {ocr_dict[k]}")
         for ex in ocr_dict.get("extra_texts") or []:
             if ex:
                 parts.append(f"그림내글자: {ex}")
@@ -823,11 +995,15 @@ def generate_cards(
         final_diffs: List[str] = []
         attempts = 0
 
-        for attempt in range(1, max_regen + 2):  # 1회 기본 + 최대 max_regen(2)회 재생성
+        for attempt in range(1, max_regen + 2):  # 1회 기본 + 최대 max_regen회 재생성
             attempts = attempt
             prompt = build_card_prompt(track, date_str, idx, total, page_spec, retry_feedback=retry_feedback)
             log(f"[cards:{track}] {idx}/{total}장 ({page_spec['kind']}) 생성 시도 {attempt}/{max_regen + 1}...")
-            raw_bytes = image_client.generate_image(prompt)
+            img_stage = "image_gen" if attempt == 1 else "image_regen"
+            try:
+                raw_bytes = image_client.generate_image(prompt, stage=img_stage)
+            except TypeError:
+                raw_bytes = image_client.generate_image(prompt)
 
             img = Image.open(io.BytesIO(raw_bytes))
             final_img = apply_fixed_overlay(
@@ -929,7 +1105,7 @@ def generate_it_comic_cards(
     run_ocr_eval: bool = True,
     log=print,
 ) -> Tuple[List[str], List[dict], dict]:
-    """IT·AI 트랙 전용: 어흥이 주인공 4컷 만화 2장(01.jpg 1~2컷 / 02.jpg 3~4컷)을 생성합니다."""
+    """IT·AI 트랙 롤백용(IT_CARD_MODE=comic): 어흥이 주인공 4컷 만화 2장(01.jpg 1~2컷 / 02.jpg 3~4컷)을 생성합니다."""
     import comic_pipeline as cp
 
     date_str = card_data["date"]
@@ -965,7 +1141,11 @@ def generate_it_comic_cards(
                 retry_feedback=retry_feedback,
             )
             log(f"[comic:it] {page_num}/2장 생성 시도 {attempt}/{max_regen + 1} (어흥이 참고 이미지 포함)...")
-            raw_bytes = image_client.generate_image(prompt, reference_image_bytes=ref_bytes)
+            img_stage = "image_gen" if attempt == 1 else "image_regen"
+            try:
+                raw_bytes = image_client.generate_image(prompt, reference_image_bytes=ref_bytes, stage=img_stage)
+            except TypeError:
+                raw_bytes = image_client.generate_image(prompt, reference_image_bytes=ref_bytes)
 
             img = Image.open(io.BytesIO(raw_bytes))
             final_img = apply_fixed_overlay(
@@ -1058,14 +1238,334 @@ def generate_it_comic_cards(
     return saved, eval_results, script_fc_report
 
 
+def _read_news4_ocr(evaluator, image_bytes: bytes, cp) -> dict:
+    try:
+        return evaluator.read_comic_text(
+            image_bytes,
+            cp.IT_NEWS4_OCR_SYSTEM,
+            cp.IT_NEWS4_OCR_SCHEMA,
+            instruction=IT_NEWS4_OCR_INSTRUCTION,
+        )
+    except TypeError:
+        return evaluator.read_comic_text(image_bytes, cp.IT_NEWS4_OCR_SYSTEM, cp.IT_NEWS4_OCR_SCHEMA)
+
+
+def generate_it_news4_cards(
+    card_data: dict,
+    factcheck_data: Optional[dict],
+    out_dir: str,
+    image_client,
+    evaluator=None,
+    character_image_path: Optional[str] = None,
+    max_cards: int = DEFAULT_MAX_CARDS,
+    max_regen: int = DEFAULT_MAX_REGEN,
+    watermark_logo_path: Optional[str] = None,
+    x_logo_path: str = DEFAULT_X_LOGO,
+    threads_logo_path: str = DEFAULT_THREADS_LOGO,
+    run_ocr_eval: bool = True,
+    notify_fn=None,
+    log=print,
+) -> Tuple[List[str], List[dict], dict, List[dict]]:
+    """IT·AI 기본 모드(IT_CARD_MODE=news4): brief.json items 순서대로 뉴스 1건당 1장(표지 없음, 최대 4장)을 생성합니다.
+
+    안전장치:
+      - 팩트체크를 통과한 뉴스가 4건 미만이면 그 수만큼만 생성 (억지로 채우지 않음)
+      - 일부 카드 이미지 생성이 실패해도 성공한 카드만 저장하고 페이지 표시(k / N)를 실제 성공 장수 N에 맞춰 재합성
+      - 전체 카드가 모두 실패(0장)하면 슬랙 실패 알림(notify_fn 지정 시) 후 RuntimeError 발생
+    """
+    import comic_pipeline as cp
+
+    date_str = card_data["date"]
+    char_path = character_image_path or cp.DEFAULT_CHARACTER_IMAGE
+    ref_bytes = cp.load_character_reference_bytes(char_path)
+
+    if evaluator is not None and hasattr(evaluator, "generate_json"):
+        planned_specs, script_fc_report = cp.build_it_news4_scenes(
+            card_data,
+            factcheck_data,
+            evaluator,
+            max_cards=max_cards,
+            log=log,
+        )
+    else:
+        selected = cp.plan_it_news4_items(card_data, max_cards=max_cards)
+        planned_specs = [
+            {
+                "item_index": idx,
+                "item": it,
+                "scene": f"어흥이가 안경을 고쳐 쓰며 {it.get('title', '')} 관련 장면을 해설하는 밝은 웹툰 한 컷",
+                "speech": (it.get("title") or "핵심 소식이에요")[: cp.SPEECH_MAX],
+                "badges": [],
+            }
+            for idx, it in enumerate(selected, 1)
+        ]
+        script_fc_report = {
+            "mode": "news4",
+            "card_count": len(planned_specs),
+            "topics": [it.get("title", "") for it in selected],
+            "corrected": False,
+            "corrections": [],
+        }
+
+    planned_total = len(planned_specs)
+    os.makedirs(out_dir, exist_ok=True)
+    log(f"[it-news4] 표지 없이 뉴스별 {planned_total}장 생성 시작 (어흥이 1컷 + 제목·요약 2줄)")
+
+    succeeded: List[dict] = []
+    failed_cards: List[dict] = []
+
+    for idx, spec in enumerate(planned_specs, 1):
+        item = spec["item"]
+        fname_log = f"{idx:02d}.jpg"
+        sources_line = format_single_source_line(item)
+        tentative_badge = f"{idx} / {planned_total}"
+        retry_feedback = None
+        last_raw_bytes: Optional[bytes] = None
+        last_final_bytes: Optional[bytes] = None
+        last_final_size = (0, 0)
+        last_ocr: dict = {}
+        last_cmp: dict = {"passed": True, "diffs": []}
+        final_passed = True
+        final_diffs: List[str] = []
+        attempts = 0
+        card_error: Optional[str] = None
+
+        for attempt in range(1, max_regen + 2):
+            attempts = attempt
+            prompt = cp.build_it_news4_card_prompt(
+                date_str=date_str,
+                page_num=idx,
+                total_pages=planned_total,
+                card_spec=spec,
+                exact_korean_instruction=EXACT_KOREAN_INSTRUCTION,
+                retry_feedback=retry_feedback,
+            )
+            log(f"[it-news4] {idx}/{planned_total}장 생성 시도 {attempt}/{max_regen + 1} (주제: {item.get('title', '')})...")
+            img_stage = "image_gen" if attempt == 1 else "image_regen"
+            try:
+                try:
+                    raw_bytes = image_client.generate_image(prompt, reference_image_bytes=ref_bytes, stage=img_stage)
+                except TypeError:
+                    raw_bytes = image_client.generate_image(prompt, reference_image_bytes=ref_bytes)
+
+                img = Image.open(io.BytesIO(raw_bytes))
+                final_img = apply_fixed_overlay(
+                    img,
+                    date_str=date_str,
+                    sources_line=sources_line,
+                    watermark_logo_path=watermark_logo_path,
+                    x_logo_path=x_logo_path,
+                    threads_logo_path=threads_logo_path,
+                    page_badge=tentative_badge,
+                )
+                buf = io.BytesIO()
+                final_img.save(buf, format="JPEG", quality=92, optimize=True)
+                final_bytes = buf.getvalue()
+                last_raw_bytes = raw_bytes
+                last_final_bytes = final_bytes
+                last_final_size = (final_img.width, final_img.height)
+                card_error = None
+            except Exception as exc:  # noqa: BLE001
+                card_error = str(exc)
+                log(f"[it-news4][WARN] {idx}/{planned_total}장 생성 실패 (시도 {attempt}/{max_regen + 1}): {exc}")
+                if last_raw_bytes is not None:
+                    final_passed = False
+                    final_diffs.append(f"regen_error: {exc}")
+                break
+
+            if not run_ocr_eval or evaluator is None:
+                break
+
+            try:
+                # 1차: 원본 글자·로고 검사
+                last_ocr = _read_news4_ocr(evaluator, raw_bytes, cp)
+                last_cmp = cp.compare_it_news4_card_text(
+                    expected_speech=spec["speech"],
+                    expected_title=item["title"],
+                    expected_body=item["summary"],
+                    allowed_badges=spec.get("badges") or [],
+                    ocr=last_ocr,
+                    normalize_fn=normalize_for_char_compare,
+                    repeat_fn=detect_consecutive_word_repeats,
+                    is_final=False,
+                )
+                if not last_cmp["passed"]:
+                    detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
+                    log(f"[eval:it] {fname_log} 원본 글자/로고 불일치 (시도 {attempt}/{max_regen + 1}): {detail_str}")
+                    retry_feedback = last_cmp["diffs"]
+                    final_passed = False
+                    continue
+
+                # 2차: 하단 바·페이지 배지 합성 후 최종본 검사
+                final_ocr = _read_news4_ocr(evaluator, final_bytes, cp)
+                final_cmp = cp.compare_it_news4_card_text(
+                    expected_speech=spec["speech"],
+                    expected_title=item["title"],
+                    expected_body=item["summary"],
+                    allowed_badges=spec.get("badges") or [],
+                    ocr=final_ocr,
+                    normalize_fn=normalize_for_char_compare,
+                    repeat_fn=detect_consecutive_word_repeats,
+                    is_final=True,
+                )
+                last_ocr = final_ocr
+                last_cmp = final_cmp
+                final_passed = final_cmp["passed"]
+                if final_passed:
+                    log(f"[eval:it] {fname_log} 원본+최종본 글자/로고 검사 통과 (시도 {attempt}회)")
+                    break
+                detail_str = " | ".join(f"{d['field']}: {d['detail']}" for d in final_cmp["diffs"])
+                log(f"[eval:it] {fname_log} 최종본 가림/잘림 감지 (시도 {attempt}/{max_regen + 1}): {detail_str}")
+                retry_feedback = final_cmp["diffs"]
+            except Exception as exc:  # noqa: BLE001
+                log(f"[eval:it][WARN] {fname_log} OCR 검사 오류: {exc}")
+                final_passed = False
+                final_diffs.append(f"ocr_error: {exc}")
+                break
+
+        if last_raw_bytes is None or last_final_bytes is None:
+            failed_cards.append({
+                "item_index": idx,
+                "title": item.get("title", ""),
+                "source_name": item.get("source_name", ""),
+                "error": card_error or "이미지 생성 실패",
+            })
+            continue
+
+        if run_ocr_eval and evaluator is not None and not final_passed and last_cmp.get("diffs"):
+            final_diffs.extend(f"{d['field']}: {d['detail']}" for d in last_cmp["diffs"])
+
+        # 3차: 그림 속(말풍선·제목·본문) 숫자·퍼센트·금액·날짜 대조 (brief.json 기사 요약·원문)
+        if run_ocr_eval and evaluator is not None:
+            num_diffs = check_card_numbers_against_brief(
+                last_ocr,
+                f"it_news_{idx}",
+                [item],
+                factcheck_data=factcheck_data,
+                date_str=date_str,
+                evaluator=evaluator,
+            )
+            if num_diffs:
+                log(f"[eval:it][WARN] {fname_log} 숫자/의미 대조 불일치: {' | '.join(num_diffs)}")
+                final_diffs.extend(num_diffs)
+                final_passed = False
+
+        passed_all = last_cmp["passed"] and final_passed and (not final_diffs)
+        needs_review = run_ocr_eval and (evaluator is not None) and (not passed_all)
+        if needs_review:
+            log(f"[eval:it][WARN] {fname_log} 검수 필요 → needs_review 표시")
+
+        succeeded.append({
+            "raw_bytes": last_raw_bytes,
+            "final_bytes": last_final_bytes,
+            "final_size": last_final_size,
+            "sources_line": sources_line,
+            "eval": {
+                "file": fname_log,
+                "item_index": idx,
+                "kind": f"it_news_{idx}",
+                "source_name": item.get("source_name", ""),
+                "sources_line": sources_line,
+                "page_badge": tentative_badge,
+                "attempts": attempts,
+                "regenerations": max(0, attempts - 1),
+                "passed": passed_all,
+                "final_image_passed": final_passed,
+                "needs_review": needs_review,
+                "expected": {
+                    "speech": spec["speech"],
+                    "title": item["title"],
+                    "body": item["summary"],
+                    "badges": spec.get("badges") or [],
+                },
+                "ocr": last_ocr,
+                "diffs": last_cmp["diffs"],
+                "final_diffs": final_diffs,
+            },
+        })
+
+    if not succeeded:
+        err_summary = "; ".join(
+            f"{fc['item_index']}번({fc['title'][:15]}): {fc['error']}" for fc in failed_cards[:4]
+        ) or "알 수 없는 오류"
+        if notify_fn is not None:
+            try:
+                import slack_notify  # noqa: E402
+                notify_fn(
+                    slack_notify.format_fail_message(
+                        "it",
+                        date_str,
+                        "이미지 생성",
+                        f"전체 {planned_total}장 생성 실패 — {err_summary}",
+                    )
+                )
+            except Exception as exc:  # noqa: BLE001
+                log(f"[it-news4][WARN] 전체 실패 슬랙 알림 전송 오류: {type(exc).__name__}")
+        raise RuntimeError(f"IT·AI 카드 {planned_total}장 생성이 모두 실패했습니다: {err_summary}")
+
+    # 이전 잔여 JPG 정리 (일부 실패 시 남은 고번호 파일 업로드 방지)
+    for old_name in os.listdir(out_dir):
+        if old_name.lower().endswith(".jpg"):
+            try:
+                os.remove(os.path.join(out_dir, old_name))
+            except OSError:
+                pass
+
+    actual_total = len(succeeded)
+    partial_failed = actual_total < planned_total
+    if partial_failed:
+        log(
+            f"[it-news4][WARN] 일부 실패({len(failed_cards)}/{planned_total}장) → "
+            f"성공한 {actual_total}장만 저장하고 페이지 표시를 1 / {actual_total}~{actual_total} / {actual_total}로 맞춥니다."
+        )
+
+    saved: List[str] = []
+    eval_results: List[dict] = []
+    for new_idx, entry in enumerate(succeeded, 1):
+        new_fname = f"{new_idx:02d}.jpg"
+        new_badge = f"{new_idx} / {actual_total}"
+        if partial_failed:
+            re_img = apply_fixed_overlay(
+                Image.open(io.BytesIO(entry["raw_bytes"])),
+                date_str=date_str,
+                sources_line=entry["sources_line"],
+                watermark_logo_path=watermark_logo_path,
+                x_logo_path=x_logo_path,
+                threads_logo_path=threads_logo_path,
+                page_badge=new_badge,
+            )
+            buf = io.BytesIO()
+            re_img.save(buf, format="JPEG", quality=92, optimize=True)
+            out_bytes = buf.getvalue()
+            out_size = (re_img.width, re_img.height)
+        else:
+            out_bytes = entry["final_bytes"]
+            out_size = entry["final_size"]
+
+        out_path = os.path.join(out_dir, new_fname)
+        with open(out_path, "wb") as f:
+            f.write(out_bytes)
+        log(f"[it-news4] 저장 완료: {out_path} ({out_size[0]}x{out_size[1]}, 배지 {new_badge}, {entry['sources_line']})")
+        saved.append(out_path)
+
+        ev = entry["eval"]
+        ev["file"] = new_fname
+        ev["page_badge"] = new_badge
+        eval_results.append(ev)
+
+    return saved, eval_results, script_fc_report, failed_cards
+
+
 def record_eval_to_factcheck(
     factcheck_path: str,
     date_str: str,
     track: str,
     eval_results: List[dict],
     comic_script_factcheck: Optional[dict] = None,
+    it_card_mode: Optional[str] = None,
+    failed_cards: Optional[List[dict]] = None,
 ) -> None:
-    """글자 검사(Eval) 및 만화 시나리오 팩트체크 결과를 factcheck.json 에 병합 기록합니다."""
+    """글자 검사(Eval) 및 시나리오 팩트체크 결과를 factcheck.json 에 병합 기록합니다."""
     if os.path.exists(factcheck_path):
         with open(factcheck_path, encoding="utf-8") as f:
             data = json.load(f)
@@ -1073,20 +1573,25 @@ def record_eval_to_factcheck(
         data = {"date": date_str, "track": track, "results": []}
     if comic_script_factcheck is not None:
         data["comic_script_factcheck"] = comic_script_factcheck
-    data["image_text_eval"] = {
+    eval_block = {
         "total_cards": len(eval_results),
         "passed_cards": sum(1 for r in eval_results if r["passed"]),
         "total_regenerations": sum(r["regenerations"] for r in eval_results),
         "needs_review_files": [r["file"] for r in eval_results if r["needs_review"]],
         "cards": eval_results,
     }
+    if it_card_mode:
+        eval_block["it_card_mode"] = it_card_mode
+    if failed_cards:
+        eval_block["failed_cards"] = failed_cards
+    data["image_text_eval"] = eval_block
     os.makedirs(os.path.dirname(factcheck_path) or ".", exist_ok=True)
     with open(factcheck_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="카드뉴스 JPG 생성 + 글자 검사(Eval) + Pillow 고정 요소 합성")
     ap.add_argument("--card-json", required=True, help="카드 문구 JSON 경로")
     ap.add_argument("--out-dir", required=True, help="JPG 저장 디렉토리")
@@ -1095,12 +1600,33 @@ def main() -> int:
     ap.add_argument("--eval-model", default="", help="글자 검사용 모델 (기본 env GEMINI_MODEL 또는 gemini-4-hydrogen)")
     ap.add_argument("--image-size", default="", help="해상도 (기본 env GEMINI_IMAGE_SIZE 또는 2K; it 트랙은 2K 고정)")
     ap.add_argument("--aspect-ratio", default="", help="비율 (기본 env GEMINI_IMAGE_ASPECT_RATIO 또는 4:5)")
-    ap.add_argument("--max-cards", type=int, default=0, help="총 카드 장수 상한 (world 표지 포함 2~4)")
+    ap.add_argument("--max-cards", type=int, default=0, help="총 카드 장수 상한 (IT news4 최대 4, world 표지 포함 2~4)")
     ap.add_argument("--max-regen", type=int, default=DEFAULT_MAX_REGEN, help="글자 불일치 시 최대 재생성 횟수 (기본 1)")
     ap.add_argument("--no-eval", action="store_true", help="글자 검사 건너뛰기")
     ap.add_argument("--watermark-logo", default="", help="워터마크 PNG 경로")
-    ap.add_argument("--character-image", default="", help="IT 4컷 만화 주인공 어흥이 참고 이미지 경로")
-    args = ap.parse_args()
+    ap.add_argument("--character-image", default="", help="IT 카드 주인공 어흥이 참고 이미지 경로")
+    ap.add_argument(
+        "--it-card-mode",
+        default="",
+        help="IT 카드 모드 (기본 env IT_CARD_MODE 또는 news4; 롤백 시 comic)",
+    )
+    ap.add_argument("--usage-json", default="", help="단계별 토큰 사용량을 누적 기록할 usage.json 경로")
+    ap.add_argument("--profile", default="", help="비용 프로파일 (기본 A, 시험용 B)")
+    ap.add_argument("--reuse", action="store_true", help="이미 생성된 JPG 가 있으면 Gemini 를 호출하지 않고 재사용")
+    args = ap.parse_args(argv)
+
+    if args.reuse and os.path.isdir(args.out_dir):
+        existing = sorted(f for f in os.listdir(args.out_dir) if f.lower().endswith(".jpg"))
+        if existing:
+            print(f"[cards] --reuse: 기존 JPG {len(existing)}장 재사용 (Gemini 호출 0회) -> {args.out_dir}")
+            gh_out = os.environ.get("GITHUB_OUTPUT")
+            if gh_out:
+                with open(gh_out, "a", encoding="utf-8") as f:
+                    f.write(f"count={len(existing)}\n")
+                    f.write(f"out_dir={args.out_dir}\n")
+                    f.write("regenerations=0\n")
+                    f.write("needs_review=\n")
+            return 0
 
     with open(args.card_json, encoding="utf-8") as f:
         card_data = json.load(f)
@@ -1112,9 +1638,17 @@ def main() -> int:
             factcheck_data = json.load(f)
 
     track = card_data.get("track", "world")
+    it_card_mode = (
+        args.it_card_mode.strip()
+        or os.environ.get("IT_CARD_MODE", "").strip()
+        or DEFAULT_IT_CARD_MODE
+    ).lower()
+    if track == "it" and it_card_mode not in VALID_IT_CARD_MODES:
+        raise ValueError(f"지원하지 않는 IT_CARD_MODE 입니다: '{it_card_mode}' (허용: {', '.join(VALID_IT_CARD_MODES)})")
+
     model = args.model.strip() or os.environ.get("GEMINI_IMAGE_MODEL", "").strip() or DEFAULT_IMAGE_MODEL
     eval_model = args.eval_model.strip() or os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_EVAL_MODEL
-    # IT 4컷 만화는 작은 말풍선 가독성을 위해 2K 유지
+    # IT 카드는 어흥이 말풍선 가독성을 위해 2K 유지
     if track == "it":
         image_size = "2K"
     else:
@@ -1124,36 +1658,83 @@ def main() -> int:
     max_cards = args.max_cards or (int(env_max) if env_max else DEFAULT_MAX_CARDS)
     wm_logo = args.watermark_logo.strip() or os.environ.get("CARD_WATERMARK_LOGO", "").strip() or None
 
-    print(f"[cards:{track}] model={model}, eval={eval_model}, size={image_size}, ratio={aspect_ratio}")
-    client = GeminiImageClient(model=model, image_size=image_size, aspect_ratio=aspect_ratio)
-    evaluator = GeminiTextEvaluator(model=eval_model)
+    import gemini_usage as gu
+
+    profile = args.profile.strip() or None
+    usage_rec = gu.UsageRecorder(date_str=card_data.get("date", ""), track=track, profile=profile)
+
+    mode_info = f", it_mode={it_card_mode}" if track == "it" else ""
+    print(f"[cards:{track}] model={model}, eval={eval_model}, size={image_size}, ratio={aspect_ratio}, profile={usage_rec.profile}{mode_info}")
+    client = GeminiImageClient(
+        model=model,
+        image_size=image_size,
+        aspect_ratio=aspect_ratio,
+        usage_recorder=usage_rec,
+        profile=profile,
+    )
+    evaluator = GeminiTextEvaluator(model=eval_model, usage_recorder=usage_rec, profile=profile)
 
     script_fc_report = None
-    if track == "it":
-        saved, eval_results, script_fc_report = generate_it_comic_cards(
-            card_data,
-            factcheck_data,
-            args.out_dir,
-            client,
-            evaluator=evaluator,
-            character_image_path=args.character_image.strip() or None,
-            max_regen=args.max_regen,
-            watermark_logo_path=wm_logo,
-            run_ocr_eval=not args.no_eval,
-        )
-    else:
-        saved, eval_results = generate_cards(
-            card_data,
-            args.out_dir,
-            client,
-            evaluator=None if args.no_eval else evaluator,
-            max_cards=max_cards,
-            max_regen=args.max_regen,
-            watermark_logo_path=wm_logo,
-            factcheck_data=factcheck_data,
-        )
+    failed_cards: List[dict] = []
+    # GitHub Actions 에서는 워크플로의 단일 Notify Slack 스텝이 실패 알림을 담당(중복 방지),
+    # 단독 CLI 실행 시에는 여기서 직접 슬랙 실패 알림 전송
+    standalone_notify_fn = None
+    if os.environ.get("GITHUB_ACTIONS", "").lower() != "true" and os.environ.get("SLACK_WEBHOOK_URL", "").strip():
+        import slack_notify as _sn  # noqa: E402
+        standalone_notify_fn = _sn.send_slack
 
-    record_eval_to_factcheck(fc_path, card_data["date"], track, eval_results, comic_script_factcheck=script_fc_report)
+    try:
+        if track == "it" and it_card_mode == "comic":
+            saved, eval_results, script_fc_report = generate_it_comic_cards(
+                card_data,
+                factcheck_data,
+                args.out_dir,
+                client,
+                evaluator=evaluator,
+                character_image_path=args.character_image.strip() or None,
+                max_regen=args.max_regen,
+                watermark_logo_path=wm_logo,
+                run_ocr_eval=not args.no_eval,
+            )
+        elif track == "it":
+            saved, eval_results, script_fc_report, failed_cards = generate_it_news4_cards(
+                card_data,
+                factcheck_data,
+                args.out_dir,
+                client,
+                evaluator=evaluator,
+                character_image_path=args.character_image.strip() or None,
+                max_cards=max_cards,
+                max_regen=args.max_regen,
+                watermark_logo_path=wm_logo,
+                run_ocr_eval=not args.no_eval,
+                notify_fn=standalone_notify_fn,
+            )
+        else:
+            saved, eval_results = generate_cards(
+                card_data,
+                args.out_dir,
+                client,
+                evaluator=None if args.no_eval else evaluator,
+                max_cards=max_cards,
+                max_regen=args.max_regen,
+                watermark_logo_path=wm_logo,
+                factcheck_data=factcheck_data,
+            )
+    finally:
+        if args.usage_json.strip():
+            usage_rec.save_merge(args.usage_json.strip())
+            print(f"[usage] 토큰 사용량 기록: {args.usage_json.strip()}")
+
+    record_eval_to_factcheck(
+        fc_path,
+        card_data["date"],
+        track,
+        eval_results,
+        comic_script_factcheck=script_fc_report,
+        it_card_mode=it_card_mode if track == "it" else None,
+        failed_cards=failed_cards or None,
+    )
     print(f"[eval] 결과 기록 완료: {fc_path}")
 
     needs_review_files = [r["file"] for r in eval_results if r["needs_review"]]
@@ -1173,6 +1754,8 @@ def main() -> int:
             f.write(f"out_dir={args.out_dir}\n")
             f.write(f"regenerations={sum(r['regenerations'] for r in eval_results)}\n")
             f.write(f"needs_review={','.join(needs_review_files)}\n")
+            if track == "it":
+                f.write(f"it_card_mode={it_card_mode}\n")
     return 0
 
 

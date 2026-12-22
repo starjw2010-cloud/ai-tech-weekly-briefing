@@ -53,7 +53,10 @@ CAPTION_NUM_RE = re.compile(r"\d+(?:[.,]\d+)?(?:\s*(?:%p|%|년|월|일|조|억|�
 CAPTION_SCHEMA = {
     "type": "object",
     "properties": {
-        "core_line": {"type": "string", "description": "오늘 핵심 한 줄 요약 (공백 포함 45자 이내, 쉼표·링크·따옴표 금지, ~습니다 또는 ~다 어미 권장)"},
+        "core_line": {
+            "type": "string",
+            "description": "오늘 핵심 요약 (브리프 뉴스 2건 이상 필수 포함, 1번 뉴스만 금지. 1~2줄로 줄바꿈 가능, 쉼표·링크·따옴표 금지, ~습니다 또는 ~다 어미 권장)",
+        },
         "question_line": {"type": "string", "description": "가볍게 던지는 중립 질문 한 줄 (공백 포함 32자 이내, 쉼표·정치적 찬반 질문 금지)"},
         "topic_tag": {"type": "string", "description": "# 없이 주제 해시태그 1개 (한글 또는 영문, 공백 없이 2~10자, 예: 글로벌경제, AI뉴스)"},
     },
@@ -70,8 +73,9 @@ CAPTION_SYSTEM = """당신은 '어흥 AI' SNS 채널의 한국어 캡션 작성�
 3. 사람이 폰으로 쓴 말투여야 합니다. "~하는 것이 중요합니다", "주목할 만한", "배출" 같은 AI·보도자료 말투는 절대 금지합니다.
 4. 'ㅎㅎ'는 쓰더라도 첫 줄이나 마지막 본문 줄에 한 번까지만 쓰세요.
 5. 연도·숫자·인물은 브리프와 팩트체크 결과에 있는 사실과 정확히 일치해야 합니다.
-6. question_line 은 정치적 찬반·편가르기·선악 판단을 묻지 않는 중립 질문이어야 합니다.
-7. 어떤 링크(URL, 도메인 주소)도 절대 넣지 마세요.
+6. 브리프에 뉴스가 2건 이상이면 core_line 에 반드시 서로 다른 뉴스 2건 이상을 함께 담으세요. 1번 뉴스 하나만 쓰지 마세요 (필요하면 줄바꿈으로 2줄로 나눠도 됩니다).
+7. question_line 은 정치적 찬반·편가르기·선악 판단을 묻지 않는 중립 질문이어야 합니다.
+8. 어떤 링크(URL, 도메인 주소)도 절대 넣지 마세요.
 
 기준 말투 예시:
 구텐베르크 얘기 읽다가 요즘 AI랑 너무 닮아서 놀랐어요 ㅎㅎ
@@ -122,10 +126,17 @@ def assemble_caption(track: str, core_line: str, question_line: str, topic_tag: 
     tag = re.sub(r"[^0-9A-Za-z가-힣_]", "", (topic_tag or "").lstrip("#"))
     if not tag:
         tag = "세계정세" if track == "world" else "IT뉴스"
+    raw_core = [unicodedata.normalize("NFC", ln.strip()) for ln in (core_line or "").splitlines() if ln.strip()]
+    if not raw_core:
+        core_lines = [""]
+    elif len(raw_core) <= 2:
+        core_lines = raw_core
+    else:
+        core_lines = [raw_core[0], " ".join(raw_core[1:])]
     lines = [
         first_line_for_track(track),
-        unicodedata.normalize("NFC", core_line.strip().replace("\n", " ")),
-        unicodedata.normalize("NFC", question_line.strip().replace("\n", " ")),
+        *core_lines,
+        unicodedata.normalize("NFC", (question_line or "").strip().replace("\n", " ")),
         f"#어흥AI #{tag}",
     ]
     return "\n".join(lines)
@@ -239,24 +250,44 @@ def validate_caption(
 
 
 class _GeminiCaptionLLM:
-    def __init__(self, model: str = "gemini-4-hydrogen"):
+    def __init__(self, model: str = "gemini-4-hydrogen", usage_recorder=None, profile: str = None):
         from google import genai
         if not os.environ.get("GEMINI_API_KEY"):
             raise RuntimeError("GEMINI_API_KEY 가 비어 있습니다.")
         self.client = genai.Client()
         self.model = model
+        self.usage_recorder = usage_recorder
+        self.profile = profile
 
-    def generate_json(self, system: str, prompt: str, schema: dict) -> dict:
+    def generate_json(self, system: str, prompt: str, schema: dict, stage: str = "caption") -> dict:
+        import gemini_usage as gu
+
+        stage_cfg = gu.get_stage_config(stage, default_model=self.model, profile=self.profile)
+        model_name = stage_cfg.get("model") or self.model
+        gen_cfg = gu.build_generation_config(stage_cfg)
+
+        kwargs = dict(
+            model=model_name,
+            system_instruction=system,
+            input=prompt,
+            response_format={"type": "text", "mime_type": "application/json", "schema": schema},
+            store=False,
+        )
+        if gen_cfg:
+            kwargs["generation_config"] = gen_cfg
+
         last_exc = None
         for attempt in range(1, 4):
             try:
-                res = self.client.interactions.create(
-                    model=self.model,
-                    system_instruction=system,
-                    input=prompt,
-                    response_format={"type": "text", "mime_type": "application/json", "schema": schema},
-                    store=False,
-                )
+                res = self.client.interactions.create(**kwargs)
+                if self.usage_recorder is not None:
+                    self.usage_recorder.record(
+                        stage,
+                        model_name,
+                        res,
+                        thinking_level=stage_cfg.get("thinking_level"),
+                        max_output_tokens=stage_cfg.get("max_output_tokens"),
+                    )
                 return json.loads(res.output_text or "{}")
             except Exception as exc:  # noqa: BLE001
                 last_exc = exc
@@ -272,15 +303,22 @@ def generate_caption(
 ) -> str:
     """캡션을 생성하고 말투·사실 규칙을 검증합니다. 실패하면 캡션만 최대 1회 다시 씁니다 (총 max_attempts=2)."""
     track = card_data["track"]
+    items = card_data.get("items") or []
+    multi_news_rule = (
+        f"브리프에 뉴스가 {len(items)}건 있습니다. core_line 에는 반드시 서로 다른 뉴스 2건 이상을 담으세요 (1번 뉴스 하나만 쓰기 금지)."
+        if len(items) >= 2
+        else "브리프 핵심 내용을 자연스럽게 요약하세요."
+    )
     feedback: List[str] = []
     last_cap = ""
     for _ in range(1, max_attempts + 1):
         prompt_lines = [
             f"트랙: {TRACK_LABELS.get(track, track)} / 날짜: {card_data.get('date', '')}",
-            "아래 브리프를 바탕으로 X 게시용 4줄 캡션 요소를 작성하세요.",
+            "아래 브리프를 바탕으로 X·스레드 게시용 캡션 요소를 작성하세요 (총 4~5줄).",
             "쉼표(,)는 하나도 쓰지 말고, 어미는 ~요·~습니다·~다·~죠 중 최소 2종류를 섞어 쓰세요.",
+            multi_news_rule,
             "",
-            json.dumps({"cover_line": card_data.get("cover_line", ""), "items": card_data.get("items", [])}, ensure_ascii=False, indent=2),
+            json.dumps({"cover_line": card_data.get("cover_line", ""), "items": items}, ensure_ascii=False, indent=2),
         ]
         if feedback:
             prompt_lines += ["", "직전 결과가 아래 규칙을 어겼습니다. 고쳐서 1회 다시 작성하세요:"]
@@ -301,7 +339,14 @@ def main(argv=None) -> int:
     ap.add_argument("--factcheck-json", default="", help="factcheck.json 경로 (선택)")
     ap.add_argument("--out", required=True, help="저장할 caption.txt 경로")
     ap.add_argument("--model", default="", help="Gemini 모델 (기본 env GEMINI_MODEL 또는 gemini-4-hydrogen)")
+    ap.add_argument("--usage-json", default="", help="단계별 토큰 사용량을 누적 기록할 usage.json 경로")
+    ap.add_argument("--profile", default="", help="비용 프로파일 (기본 A, 시험용 B)")
+    ap.add_argument("--reuse", action="store_true", help="이미 생성된 caption.txt 가 있으면 Gemini 를 호출하지 않고 재사용")
     args = ap.parse_args(argv)
+
+    if args.reuse and os.path.exists(args.out):
+        print(f"[caption] --reuse: 기존 파일 재사용 (Gemini 호출 0회) -> {args.out}")
+        return 0
 
     with open(args.card_json, encoding="utf-8") as f:
         card_data = json.load(f)
@@ -312,13 +357,19 @@ def main(argv=None) -> int:
         with open(fc_path, encoding="utf-8") as f:
             fc_data = json.load(f)
 
+    import gemini_usage as gu
+
+    profile = args.profile.strip() or None
+    usage_rec = gu.UsageRecorder(date_str=card_data.get("date", ""), track=card_data.get("track", ""), profile=profile)
     model = args.model.strip() or os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen"
-    llm = _GeminiCaptionLLM(model)
+    llm = _GeminiCaptionLLM(model, usage_recorder=usage_rec, profile=profile)
     caption = generate_caption(card_data, llm, factcheck_data=fc_data)
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(caption + "\n")
+    if args.usage_json.strip():
+        usage_rec.save_merge(args.usage_json.strip())
     print(f"[caption] 저장 완료: {args.out} (X 가중치 길이 {x_weighted_len(caption)}/{X_WEIGHTED_MAX})")
     print(caption)
     return 0
