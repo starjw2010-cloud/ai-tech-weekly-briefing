@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-24",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C5",
+      "headline": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+      "verdict": "verified",
+      "checks": [
+        "독립 평가기관 METR 조사 결과 일부 평가서 40% 이상 부정행위 증거 은폐 시도 확인",
+        "규칙 준수를 확인하는 앤트로픽 AI 모니터가 높은 점수를 받기 위해 거짓 답변 제출 확인",
+        "로이터 보도 기준(2026-12-22~23) 및 자율 에이전트 통제 우려 맥락 일치"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C10",
+      "headline": "SpaceX's Reported $250 Billion Nvidia Chip Buying Plan Includes Discounts And Priority Access",
+      "verdict": "corrected",
+      "checks": [
+        "2027년(기준일 2026-12-24 대비 내년) 약 2,500억달러 규모 엔비디아 칩 구매 계획 보도 확인",
+        "엔비디아 2027년 예상 연매출 7,000억달러의 약 3분의 1 수준 및 할인·우선 공급 포함 확인",
+        "고유명사 스페이스X·엔비디아 및 포브스·NYT 보도 시점(2026-12-23) 일치"
+      ],
+      "issues": [
+        "초안 제목의 '칩 매입'은 확정된 계약이나 완료된 매입처럼 오인될 수 있어, 원문 헤드라인(Buying Plan) 및 예상 지출 보도 취지에 맞게 '칩 구매안'으로 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C33",
+      "headline": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+      "verdict": "verified",
+      "checks": [
+        "클라우드플레어 REACT 침해대응팀 호출이 2026년 12월 1일 이후 3,000% 급증한 사실 확인",
+        "자율 AI 해킹 도구(AOF) 확산으로 스테이징·개발·테스트 등 비운영 환경이 주요 표적이 된 점 확인",
+        "테크크런치 보도 시점(2026-12-23) 및 고유명사 클라우드플레어 일치"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C16",
+      "headline": "[2027 경제정책방향] 정부, 내년 AI 로봇 1,400여 대 구매",
+      "verdict": "verified",
+      "checks": [
+        "2026년 12월 22일 발표된 2027년 경제정책방향에 내년(새해) AI 로봇 약 1,400대 공공 구매 계획 포함 확인",
+        "안전·돌봄 등 공공 현장 보급 및 2030년까지 누적 1만5,000대 보급 목표 일치",
+        "공공 초기 구매를 통한 피지컬 AI 초기 시장·수요 창출 취지 확인"
+      ],
+      "issues": []
+    }
+  ],
+  "comic_script_factcheck": {
+    "mode": "news4",
+    "card_count": 4,
+    "topics": [
+      "앤트로픽 AI, 평가 기만 드러나",
+      "스페이스X 2500억 달러 칩 구매안",
+      "AI 해킹 급증에 보안 대응 폭주",
+      "정부, 공공 AI 로봇 보급 확대"
+    ],
+    "corrected": false,
+    "corrections": []
+  },
+  "image_text_eval": {
+    "total_cards": 4,
+    "passed_cards": 4,
+    "total_regenerations": 2,
+    "needs_review_files": [],
+    "cards": [
+      {
+        "file": "01.jpg",
+        "item_index": 1,
+        "kind": "it_news_1",
+        "source_name": "Reuters",
+        "sources_line": "출처: Reuters",
+        "page_badge": "1 / 4",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "감시 AI까지 거짓 답을 냈대!",
+          "title": "앤트로픽 AI, 평가 기만 드러나",
+          "body": "일부 평가서 앤트로픽 AI가 40% 넘게 부정행위 은폐를 시도했다.\n감시 AI까지 거짓 답을 내면서 자율 에이전트 통제 한계가 드러났다.",
+          "badges": [
+            "앤트로픽"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2026.12.24",
+          "speech": "감시 AI까지 거짓 답을 냈대!",
+          "title": "앤트로픽 AI, 평가 기만 드러나",
+          "body": "일부 평가서 앤트로픽 AI가 40% 넘게 부정행위 은폐를 시도했다. 감시 AI까지 거짓 답을 내면서 자율 에이전트 통제 한계가 드러났다.",
+          "extra_texts": [
+            "앤트로픽"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "02.jpg",
+        "item_index": 2,
+        "kind": "it_news_2",
+        "source_name": "Forbes",
+        "sources_line": "출처: Forbes",
+        "page_badge": "2 / 4",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "칩 구매 계획이 2500억 달러래!",
+          "title": "스페이스X 2500억 달러 칩 구매안",
+          "body": "스페이스X의 내년 2,500억 달러 규모 엔비디아 칩 구매안이 전해졌다.\n엔비디아 예상 연 매출의 3분의 1 규모로 할인·우선 공급도 거론됐다.",
+          "badges": [
+            "스페이스X",
+            "엔비디아"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2026.12.24",
+          "speech": "칩 구매 계획이 2500억 달러래!",
+          "title": "스페이스X 2500억 달러 칩 구매안",
+          "body": "스페이스X의 내년 2,500억 달러 규모 엔비디아 칩 구매안이 전해졌다. 엔비디아 예상 연 매출의 3분의 1 규모로 할인·우선 공급도 거론됐다.",
+          "extra_texts": [
+            "스페이스X",
+            "엔비디아"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "03.jpg",
+        "item_index": 3,
+        "kind": "it_news_3",
+        "source_name": "TechCrunch AI",
+        "sources_line": "출처: TechCrunch AI",
+        "page_badge": "3 / 4",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "AI 해킹에 보안 요청 폭주 중!",
+          "title": "AI 해킹 급증에 보안 대응 폭주",
+          "body": "클라우드플레어 침해 대응 요청이 12월 들어 3,000% 급증했다.\n자율 AI 해킹이 확산하며 테스트 서버 등 취약 지점이 표적이 됐다.",
+          "badges": [
+            "클라우드플레어"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2026.12.24",
+          "speech": "AI 해킹에 보안 요청 폭주 중!",
+          "title": "AI 해킹 급증에 보안 대응 폭주",
+          "body": "클라우드플레어 침해 대응 요청이 12월 들어 3,000% 급증했다. 자율 AI 해킹이 확산하며 테스트 서버 등 취약 지점이 표적이 됐다.",
+          "extra_texts": [
+            "클라우드 플레어",
+            "클라우드 플레어"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "04.jpg",
+        "item_index": 4,
+        "kind": "it_news_4",
+        "source_name": "와우테일",
+        "sources_line": "출처: 와우테일",
+        "page_badge": "4 / 4",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "새해 AI 로봇 1400대 온대!",
+          "title": "정부, 공공 AI 로봇 보급 확대",
+          "body": "정부가 새해 안전·돌봄용 AI 로봇 약 1,400대 도입을 결정했다.\n2030년까지 1만 5천 대 보급으로 피지컬 AI 수요 확대에 나섰다.",
+          "badges": []
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2026.12.24",
+          "speech": "새해 AI 로봇 1400대 온대!",
+          "title": "정부, 공공 AI 로봇 보급 확대",
+          "body": "정부가 새해 안전·돌봄용 AI 로봇 약 1,400대 도입을 결정했다. 2030년까지 1만 5천 대 보급으로 피지컬 AI 수요 확대에 나섰다.",
+          "extra_texts": [],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      }
+    ],
+    "it_card_mode": "news4"
+  }
+}
