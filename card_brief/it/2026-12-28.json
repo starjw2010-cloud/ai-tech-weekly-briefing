@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-28",
+  "track": "it",
+  "cover_line": "AI 메모리 속도전과 투자·보안 재편",
+  "items": [
+    {
+      "title": "SK하이닉스 HBM4E 조기 양산",
+      "summary": "SK하이닉스가 7세대 HBM4E 8단 양산에 조기 돌입했다.\n전력 효율을 20% 이상 높여 차세대 AI 메모리 선점에 나섰다.",
+      "source_name": "한국경제",
+      "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56a25UOHRPbFRvWWFIb21RS0t1eTJGc0xlczdneklnVkJGVmYwd1R1SEZsaTRGaTdYME5EQlMxb2NDazBXSDdabkw3YjllY2Y4ejlfLXpYaHlzQQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56a25UOHRPbFRvWWFIb21RS0t1eTJGc0xlczdneklnVkJGVmYwd1R1SEZsaTRGaTdYME5EQlMxb2NDazBXSDdabkw3YjllY2Y4ejlfLXpYaHlzQQ?oc=5"
+    },
+    {
+      "title": "구글, 제미나이 암호 해독 차단",
+      "summary": "구글 딥마인드가 제미나이에 암호 해독 차단 안전장치를 도입했다.\n암호 약화 시도는 막고 양자내성암호 등 방어 연구는 허용했다.",
+      "source_name": "Google DeepMind",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVG9qZUYtQzluUU43cndfNThqZ3pmQml1ZWpmRWVmMkFRS3FfeGwxb2RtLVV5QmI4bWthLTJIOGVtWTE2UlRhRDRHcFMzMlAzeWZ6eVBlNWxnS1gwMFVsdnpLUkJ1Z1dWVzFhRFF4TnpoZUJ0cEZXbUNLZ0RhamRwUg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVG9qZUYtQzluUU43cndfNThqZ3pmQml1ZWpmRWVmMkFRS3FfeGwxb2RtLVV5QmI4bWthLTJIOGVtWTE2UlRhRDRHcFMzMlAzeWZ6eVBlNWxnS1gwMFVsdnpLUkJ1Z1dWVzFhRFF4TnpoZUJ0cEZXbUNLZ0RhamRwUg?oc=5"
+    },
+    {
+      "title": "두산, 물류·가공용 AI 로봇 출시",
+      "summary": "두산로보틱스가 물류 하차와 자율 가공용 AI 로봇 2종을 출시했다.\n3D 비전과 엔비디아 기술로 피지컬 AI 현장 적용 확대에 나섰다.",
+      "source_name": "한국신용신문",
+      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA3cUhrdzcwLUM0LWoxblJ5RG5mRkN2cXZ6R2x5NUo3UThKRlktNWhjdl9WN1Jwd2xsRWo3NlV6WG4xUUdnNE5EZXppRmllSHJSamRrZkFpS0JRZ2Z5Z3VJV1N2emFqUklFQTVr?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA3cUhrdzcwLUM0LWoxblJ5RG5mRkN2cXZ6R2x5NUo3UThKRlktNWhjdl9WN1Jwd2xsRWo3NlV6WG4xUUdnNE5EZXppRmllSHJSamRrZkFpS0JRZ2Z5Z3VJV1N2emFqUklFQTVr?oc=5"
+    },
+    {
+      "title": "엔비디아 AI 투자 올해 93조 원",
+      "summary": "엔비디아가 올해 AI 분야 148건에 최소 700억 달러를 투자했다.\n투자금이 칩 주문으로 돌아오는 구조지만 내년엔 속도 조절이 전망된다.",
+      "source_name": "넘버스",
+      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1kTlpqLVBmS201emp3OE5CV0tXU29vazVxNE9FdDVUQjdJWDlaUmZLT1NjY0puV0NHZHNiUFlfUk9McFVjdmZVemFIR0RYWlFMVGs1OUplS202Q2FGMzVUNVBHNGdsU25CaVQw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1kTlpqLVBmS201emp3OE5CV0tXU29vazVxNE9FdDVUQjdJWDlaUmZLT1NjY0puV0NHZHNiUFlfUk9McFVjdmZVemFIR0RYWlFMVGs1OUplS202Q2FGMzVUNVBHNGdsU25CaVQw?oc=5"
+    }
+  ]
+}
