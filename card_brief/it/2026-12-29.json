@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-29",
+  "track": "it",
+  "cover_line": "AI 보안·칩 불법유출·회계 리스크 부각",
+  "items": [
+    {
+      "title": "클로드 앱 기기 스캔 기능 논란",
+      "summary": "앤스로픽이 클로드 PC 앱의 숨은 기기 정보 수집 기능을 껐다.\n계정 재판매 단속용 실험이라 해명했으나 이용자 신뢰가 흔들렸다.",
+      "source_name": "Inc.com",
+      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRmpHRnBndG9aUjNGMTJEQlZWS1p3QWhEOXg5OXlHSVJYelJRdzRyWFhVbmdNWm1VYkJudVp6dWkwNXFyRVhCcGJWWnVmRGVQeW5rdHhSbGFkbnNYSHJmeVZJZmtmRUhjMWtyTi1WT2lHei1zek55YTh2aWt2cWd2emwwY2hZNDFROV9nRW9NTHZWM3dVeFRxRmYxUmJrOGVHc3V0MlVZY1NWZHZsNlE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRmpHRnBndG9aUjNGMTJEQlZWS1p3QWhEOXg5OXlHSVJYelJRdzRyWFhVbmdNWm1VYkJudVp6dWkwNXFyRVhCcGJWWnVmRGVQeW5rdHhSbGFkbnNYSHJmeVZJZmtmRUhjMWtyTi1WT2lHei1zek55YTh2aWt2cWd2emwwY2hZNDFROV9nRW9NTHZWM3dVeFRxRmYxUmJrOGVHc3V0MlVZY1NWZHZsNlE?oc=5"
+    },
+    {
+      "title": "싱가포르, 엔비디아 칩 유출 기소",
+      "summary": "싱가포르가 엔비디아 칩 서버 불법 이전 혐의로 메가스피드를 기소했다.\n미 대중 수출 통제 우회 의혹 속 기소된 기업은 모두 7개 사로 늘었다.",
+      "source_name": "The New York Times",
+      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNLV9RRmU5cTFFVHhzVDU5RkxFdmFWbEtCdHJZUkgzZUhXVldudHJaOVZHb3BWRjVHb2FWaHBEUVZHQnoxcGtOdmZ4Z21yY2FuT2xLQUpUekNlcEd0NkxITWEteVNJNWI4U250azlEX0tnM1NiX2g0cVZ2N05LRkM0M2VR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNLV9RRmU5cTFFVHhzVDU5RkxFdmFWbEtCdHJZUkgzZUhXVldudHJaOVZHb3BWRjVHb2FWaHBEUVZHQnoxcGtOdmZ4Z21yY2FuT2xLQUpUekNlcEd0NkxITWEteVNJNWI4U250azlEX0tnM1NiX2g0cVZ2N05LRkM0M2VR?oc=5"
+    },
+    {
+      "title": "세레브라스 피소에 빅테크 회계 주목",
+      "summary": "세레브라스가 칩 내구 연한을 과장했다는 투자자 소송에 휘말렸다.\n칩 수명 1년 단축 시 빅테크 이익 360억 달러 감소 우려가 나왔다.",
+      "source_name": "BeInCrypto",
+      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBGUDJNNmxYa0NIR1h3WFVNRVAxV0VRVXB6cWltaUZwRUg0dVEtb3dQQzQzN1AwSjIwM3hQU25TN3JfU3Z0b21YX0FhRl9CMzJaRlo1eHZTZ2FvWm5sRUxrOEloTVlxZWFyd1c0?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBGUDJNNmxYa0NIR1h3WFVNRVAxV0VRVXB6cWltaUZwRUg0dVEtb3dQQzQzN1AwSjIwM3hQU25TN3JfU3Z0b21YX0FhRl9CMzJaRlo1eHZTZ2FvWm5sRUxrOEloTVlxZWFyd1c0?oc=5"
+    },
+    {
+      "title": "중국 전인대, AI법 초안 첫 심의",
+      "summary": "중국 전인대가 81개 조항의 첫 AI 전담법 초안 심의에 돌입했다.\n개별 서비스 규제를 넘어 위험도별 차등 관리와 기술 진흥을 아울렀다.",
+      "source_name": "AI타임스",
+      "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9CQm9NOUhWZXFLQ1pBb1RvWm84NmtpMExvN1AtcC1VQmRjLWRudk8xSFpMUHBxYzZ0dnZDWU41VUNYN1l1RTkyR1N6aEpaWmFwaGdiaFFKTHRaUHJJZVVYYWx0MEJvcHlSdnc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9CQm9NOUhWZXFLQ1pBb1RvWm84NmtpMExvN1AtcC1VQmRjLWRudk8xSFpMUHBxYzZ0dnZDWU41VUNYN1l1RTkyR1N6aEpaWmFwaGdiaFFKTHRaUHJJZVVYYWx0MEJvcHlSdnc?oc=5"
+    }
+  ]
+}
