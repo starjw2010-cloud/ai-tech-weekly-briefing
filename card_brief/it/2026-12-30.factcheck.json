@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-30",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C5",
+      "headline": "Anthropic ends Claude data collection test from desktops after privacy backlash",
+      "verdict": "verified",
+      "checks": [
+        "기업명·서비스명: 앤트로픽(Anthropic), 클로드 데스크톱(Claude Desktop) 및 iOS·Android 앱 확인",
+        "일정·수치: 12월 15~27일 무료·프로·맥스·울트라 계정의 10% 미만 대상으로 부정 방지 테스트 진행 후 중단 및 데이터 삭제 발표",
+        "핵심 사실: 비공개 모듈(Umber Finch) 논란 후 기능 제거, 사측의 부정 계정·재판매 방지 해명 및 게르게이 오로스(스파이웨어 비유)·조지 커츠(신뢰 훼손 경고) 비판 보도 확인"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C9",
+      "headline": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+      "verdict": "corrected",
+      "checks": [
+        "고유명사: 엔비디아(Nvidia), 젠슨 황(Jensen Huang), 알파벳 구글(Google), TPU, 메타(Meta), Crux AI, TSMC 확인",
+        "시점·사실: 구글이 내년 TSMC 파운드리 생산량을 엔비디아와 비슷한 수준으로 늘릴 계획이며, 메타가 2027년 구글 TPU 물량 대부분을 임차하기로 합의한 사실 확인",
+        "핵심 맥락: 젠슨 황의 워싱턴 정가 내 정치적 난관과 개인 스캔들이 겹치며 고객사들이 경쟁사 칩 검토 의향을 밝히고 있음 확인"
+      ],
+      "issues": [
+        "구글이 TPU 생산을 늘리자 여러 고객사가 이미 경쟁 칩 채택에 나섰다는 인과·단정 표현은 원문(고객사의 경쟁사 검토 의사 표명 및 메타의 2027년 TPU 임차 합의)보다 과장되어 수정함",
+        "엔비디아의 시장 지배력이 이미 무너진 것처럼 쓴 과거형 표현('흔들렸다')을 제품 수요가 여전히 강한 가운데 장악력이 약화되고 있다는 원문 취지에 맞게 현재진행형으로 교정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C25",
+      "headline": "이탈리아, 수요 우려에 EU AI 데이터센터 유치 포기-블룸버그",
+      "verdict": "corrected",
+      "checks": [
+        "고유명사·주체: 이탈리아 정부, 텔레콤 이탈리아(TIM), 레오나르도(Leonardo SpA) 참여 민관 컨소시엄 및 EU AI 기가팩토리(최소 칩 10만 개·최대 10억 유로 지원 대상) 확인",
+        "날짜: 입찰 제안서 마감일은 2026년 12월 30일이며, 12월 29일(현지시간) 기준 관계자 전언으로 불참 결정 보도 확인",
+        "배경: 투자 규모를 정당화할 역내 구매 수요 부족 우려 및 EU 전략 지연 상황 확인"
+      ],
+      "issues": [
+        "기사 발행 시점(12/30 04:10 KST) 및 유럽 현지 시간 기준 12월 30일 입찰 마감이 아직 지나지 않았으므로 '마감에 불참했다'를 '입찰에 불참하기로 했다'로 수정함",
+        "'연산 수요 부족이 드러나며'를 원문 보도 취지에 맞게 '역내 수요 부족 우려' 및 EU 전략의 지연·차질로 정정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C30",
+      "headline": "XPeng CEO says humanoid robots could become more profitable than its cars",
+      "verdict": "corrected",
+      "checks": [
+        "고유명사: 샤오펑(XPeng), 허샤오펑(Xiaopeng He) CEO, 휴머노이드 로봇 IRON 확인",
+        "날짜·수치: 2027년 1월 IRON 양산 개시 계획, 3~4년 내 자동차 사업보다 높은 수익 창출 기대, 차량 기술(auto technologies)의 75% 로봇 적용 가능 발언 확인"
+      ],
+      "issues": [
+        "기준일(2026-12-30) 대비 '1월 양산에 나서며'는 시점 혼동 및 완료형 오해 소지가 있어 '내년 1월 로봇 양산을 계획하며'로 수정함",
+        "원문 인용('75% of the auto technologies')은 자율주행 기술만이 아닌 전반적인 차량 기술을 뜻하므로 '차량 기술 75%'로 바로잡음",
+        "원문 기사는 샤오펑의 로보틱스 전략 인터뷰이며 '완성차 업계의 로봇 진출이 가속화했다'는 산업 전반 일반화 주장은 원문 근거가 부족해 삭제하고 3~4년 내 수익 역전 전망으로 대체함"
+      ]
+    }
+  ],
+  "comic_script_factcheck": {
+    "mode": "news4",
+    "card_count": 4,
+    "topics": [
+      "클로드 앱 기기 정보 수집 중단",
+      "엔비디아 AI 칩 독주에 균열",
+      "이탈리아, EU AI 센터 철수",
+      "샤오펑, 로봇 양산 승부수"
+    ],
+    "corrected": false,
+    "corrections": []
+  },
+  "image_text_eval": {
+    "total_cards": 4,
+    "passed_cards": 4,
+    "total_regenerations": 1,
+    "needs_review_files": [],
+    "cards": [
+      {
+        "file": "01.jpg",
+        "item_index": 1,
+        "kind": "it_news_1",
+        "source_name": "CNBC",
+        "sources_line": "출처: CNBC",
+        "page_badge": "1 / 4",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "기기 몰래 살피다 반발에 접었대!",
+          "title": "클로드 앱 기기 정보 수집 중단",
+          "body": "앤트로픽이 클로드 앱의 비공개 기기 스캔 기능을 반발 끝에 삭제했다.\n부정 방지용이라 해명했지만 안전을 강조해 온 브랜드 신뢰에 금이 갔다.",
+          "badges": [
+            "앤트로픽",
+            "클로드"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2026.12.30",
+          "speech": "기기 몰래 살피다 반발에 접었대!",
+          "title": "클로드 앱 기기 정보 수집 중단",
+          "body": "앤트로픽이 클로드 앱의 비공개 기기 스캔 기능을 반발 끝에 삭제했다. 부정 방지용이라 해명했지만 안전을 강조해 온 브랜드 신뢰에 금이 갔다.",
+          "extra_texts": [
+            "앤트로픽",
+            "클로드",
+            "클로드",
+            "클로드"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "02.jpg",
+        "item_index": 2,
+        "kind": "it_news_2",
+        "source_name": "Reuters",
+        "sources_line": "출처: Reuters",
+        "page_badge": "2 / 4",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "엔비디아 독주, 흔들리고 있대!",
+          "title": "엔비디아 AI 칩 독주에 균열",
+          "body": "구글은 TPU를 증산하고 메타가 임차하며 경쟁 칩 검토가 늘고 있다.\n젠슨 황의 정치적 난관까지 겹쳐 엔비디아 시장 지배력이 흔들리고 있다.",
+          "badges": [
+            "엔비디아",
+            "구글"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2026.12.30",
+          "speech": "엔비디아 독주, 흔들리고 있대!",
+          "title": "엔비디아 AI 칩 독주에 균열",
+          "body": "구글은 TPU를 증산하고 메타가 임차하며 경쟁 칩 검토가 늘고 있다. 젠슨 황의 정치적 난관까지 겹쳐 엔비디아 시장 지배력이 흔들리고 있다.",
+          "extra_texts": [
+            "엔비디아",
+            "구글"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "03.jpg",
+        "item_index": 3,
+        "kind": "it_news_3",
+        "source_name": "블록미디어",
+        "sources_line": "출처: 블록미디어",
+        "page_badge": "3 / 4",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "수요가 부족할까 봐 입찰 접었대!",
+          "title": "이탈리아, EU AI 센터 철수",
+          "body": "이탈리아 민관 컨소시엄이 EU AI 기가팩토리 입찰에 불참하기로 했다.\n역내 수요 부족 우려로 EU의 AI 인프라 전략이 차질을 빚고 있다.",
+          "badges": [
+            "이탈리아",
+            "EU"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2026.12.30",
+          "speech": "수요가 부족할까 봐 입찰 접었대!",
+          "title": "이탈리아, EU AI 센터 철수",
+          "body": "이탈리아 민관 컨소시엄이 EU AI 기가팩토리 입찰에 불참하기로 했다. 역내 수요 부족 우려로 EU의 AI 인프라 전략이 차질을 빚고 있다.",
+          "extra_texts": [
+            "이탈리아",
+            "EU",
+            "EU"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "04.jpg",
+        "item_index": 4,
+        "kind": "it_news_4",
+        "source_name": "TechCrunch AI",
+        "sources_line": "출처: TechCrunch AI",
+        "page_badge": "4 / 4",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "내년 1월 로봇 양산 계획이래!",
+          "title": "샤오펑, 로봇 양산 승부수",
+          "body": "샤오펑이 내년 1월 로봇 양산을 계획하며 차량 넘는 수익성을 전망했다.\n차량 기술 75%를 로봇에 적용해 3~4년 내 수익 역전을 기대했다.",
+          "badges": [
+            "샤오펑",
+            "IRON"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2026.12.30",
+          "speech": "내년 1월 로봇 양산 계획이래!",
+          "title": "샤오펑, 로봇 양산 승부수",
+          "body": "샤오펑이 내년 1월 로봇 양산을 계획하며 차량 넘는 수익성을 전망했다. 차량 기술 75%를 로봇에 적용해 3~4년 내 수익 역전을 기대했다.",
+          "extra_texts": [
+            "샤오펑",
+            "샤오펑",
+            "샤오펑",
+            "IRON"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      }
+    ],
+    "it_card_mode": "news4"
+  }
+}
