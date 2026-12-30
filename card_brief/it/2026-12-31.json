@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-31",
+  "track": "it",
+  "cover_line": "AI 모델 학습 갈등과 칩 밀반입 소송",
+  "items": [
+    {
+      "title": "스페이스X, 클로드 무단 활용 의혹",
+      "summary": "스페이스X가 클로드 출력물로 그록을 몰래 학습시켰다고 NYT가 전했다.\n경쟁사 모델로 성능을 높이는 증류와 약관 위반 논란이 불거졌다.",
+      "source_name": "The New York Times",
+      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTHo3ZEZ5dGFTVEI4Vy04RlozYVltcTlqUW9Da0p1TnBpVUw3TldYb3VhTzc0bEdQaWYzNy1CZmNGZHJoczJNclNkbGk5OExScXJTZ0J6LXZlYmVRdGR3SFplOHZaWXZRSy12NTVLdDBTWl8xbU4zb2t0YVh5ajctS3NwejRoSDhFa3RPT1Q2blM?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTHo3ZEZ5dGFTVEI4Vy04RlozYVltcTlqUW9Da0p1TnBpVUw3TldYb3VhTzc0bEdQaWYzNy1CZmNGZHJoczJNclNkbGk5OExScXJTZ0J6LXZlYmVRdGR3SFplOHZaWXZRSy12NTVLdDBTWl8xbU4zb2t0YVh5ajctS3NwejRoSDhFa3RPT1Q2blM?oc=5"
+    },
+    {
+      "title": "엔비디아 칩 25억 달러 밀수 소송",
+      "summary": "엔비디아 직원 매수로 25억 달러 칩을 중국에 넘겼다는 소송이 제기됐다.\n미국의 대중 칩 수출 통제에도 동남아 우회 반입 허점이 드러났다.",
+      "source_name": "CBS News",
+      "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE43ZU1GdTVNdExZTjVDbkEycndxTEtJamR2T3l5UnhSNWY2V1VoTFdOZkdSMUhUaE1WbXo2b25SZlo2TWZMUlJxaEpKZDBFQzRNdThHLUFhYlRURldaRDIzTEo4VUhGZk4xR1lOWHFIMTg5NXJmOENVTXVmaW5HUQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE43ZU1GdTVNdExZTjVDbkEycndxTEtJamR2T3l5UnhSNWY2V1VoTFdOZkdSMUhUaE1WbXo2b25SZlo2TWZMUlJxaEpKZDBFQzRNdThHLUFhYlRURldaRDIzTEo4VUhGZk4xR1lOWHFIMTg5NXJmOENVTXVmaW5HUQ?oc=5"
+    },
+    {
+      "title": "안랩, 로봇 전용 보안 제품 출시",
+      "summary": "안랩이 로봇 오픈소스 플랫폼 ROS용 엔드포인트 보안 제품을 출시했다.\n산업용 로봇 확산으로 제어 시스템을 지키는 보안 대응이 본격화했다.",
+      "source_name": "AI타임스",
+      "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0wZ2xkcTJhZlF2ZXBWSU9GVkRVUjlzMUxtT1JkeUdoQlVONmRSUFUydEVicWFEcjl6Q1lGcTVkN1VyYVBTaWFfSVlDb3U1SDdZWmFNVDNOTnIzbkxVQTA4UmVCM05yZUZkV2c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0wZ2xkcTJhZlF2ZXBWSU9GVkRVUjlzMUxtT1JkeUdoQlVONmRSUFUydEVicWFEcjl6Q1lGcTVkN1VyYVBTaWFfSVlDb3U1SDdZWmFNVDNOTnIzbkxVQTA4UmVCM05yZUZkV2c?oc=5"
+    },
+    {
+      "title": "부산 산단에 첫 에지 AIDC 완공",
+      "summary": "엘리스그룹이 부산 산단에 H200·국산 NPU 에지 센터를 완공했다.\n시중 절반 이하 비용으로 제조사 AI 전환을 돕는 길이 열렸다.",
+      "source_name": "와우테일",
+      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9CNFN1U1lTOEFlUlpCQ2ZRSzFlSlo5Ul8xWFNhdGxfM3JlOTN5T1plM0RrRVBzbTdYcGlDTXduRTFPd3czM014VGtCSlhQOG8?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9CNFN1U1lTOEFlUlpCQ2ZRSzFlSlo5Ul8xWFNhdGxfM3JlOTN5T1plM0RrRVBzbTdYcGlDTXduRTFPd3czM014VGtCSlhQOG8?oc=5"
+    }
+  ]
+}
