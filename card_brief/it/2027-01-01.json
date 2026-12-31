@@ -1,0 +1,35 @@
+{
+  "date": "2027-01-01",
+  "track": "it",
+  "cover_line": "우주 센터·로봇·규제, 새해 AI 판도",
+  "items": [
+    {
+      "title": "앤스로픽 상장 초반 강세",
+      "summary": "28거래일간 시초가 대비 37% 올라 99년 이후 미 대형 IPO 최고.\n매출 60배의 고평가와 1월 5일 보호예수 해제가 시험대에 올랐다.",
+      "source_name": "Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTUJsWmNTbENnUDQ0cjFIamxlM0ZydG1BbXNkR1pIRk5ObDBXNFY4Z3FXZG8zMDFJeXpUU0hQSmFIcHlXVUwzc2QtZndxVU1RV3NSR29DcVNuYzNjcklVaG9Gc1hxSGsxd0N5N3lXa3R4SkVyb3JFQzRQWERPWlN5d3lIaVZNUzNMSU1hUUQwWTZRQ1N5N0hVazNOaGVLdk1yYzIwaVpOV3BUZkdmWWdCNmR2SE9qcTV4SHA0TXFyMjB6YlV1eEFB?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTUJsWmNTbENnUDQ0cjFIamxlM0ZydG1BbXNkR1pIRk5ObDBXNFY4Z3FXZG8zMDFJeXpUU0hQSmFIcHlXVUwzc2QtZndxVU1RV3NSR29DcVNuYzNjcklVaG9Gc1hxSGsxd0N5N3lXa3R4SkVyb3JFQzRQWERPWlN5d3lIaVZNUzNMSU1hUUQwWTZRQ1N5N0hVazNOaGVLdk1yYzIwaVpOV3BUZkdmWWdCNmR2SE9qcTV4SHA0TXFyMjB6YlV1eEFB?oc=5"
+    },
+    {
+      "title": "우주 궤도 데이터센터 확대",
+      "summary": "미국 당국이 스타클라우드의 8만 8천 기 위성망 구축을 최종 허가했다.\n스페이스X에 이은 두 번째 허가로 궤도 AI 인프라 경쟁이 본격화됐다.",
+      "source_name": "블록미디어",
+      "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5mZXpjOUlxMjZSUFFlTUlLc2Zpa3h3UW5ubXpELXpjc2ZRRk1SdlRoeWFySTB3SEkxbVJCbzVKYklKa1NzVjgwbDJKZ2k0eV9wdVZuUVpOcU4?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5mZXpjOUlxMjZSUFFlTUlLc2Zpa3h3UW5ubXpELXpjc2ZRRk1SdlRoeWFySTB3SEkxbVJCbzVKYklKa1NzVjgwbDJKZ2k0eV9wdVZuUVpOcU4?oc=5"
+    },
+    {
+      "title": "옵티머스 3세대 자율 시연",
+      "summary": "테슬라가 원격 제어 없이 축구·소파 운반을 하는 로봇 영상을 공개했다.\n자체 AI 연산만 썼다지만 외부 검증은 아직이며 일정은 미공개다.",
+      "source_name": "위키트리",
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9ib1J4RVZpWDA3bGRRd0dVbnhYckxKWXB2OUhWcVYzOGgwWGY5V0drYlZNRkVxeWtvaVAtMjF0VEduLVN5SmpPcHdYdFlqUHpkU3Z1YUVR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9ib1J4RVZpWDA3bGRRd0dVbnhYckxKWXB2OUhWcVYzOGgwWGY5V0drYlZNRkVxeWtvaVAtMjF0VEduLVN5SmpPcHdYdFlqUHpkU3Z1YUVR?oc=5"
+    },
+    {
+      "title": "미 캘리포니아 AI 표시 규제",
+      "summary": "숨은 표시 없는 이미지·영상·음성 AI는 무료·오픈소스 배포도 막힌다.\n새해 1월 1일 발효 주법이 깃허브 등 모델 공유 생태계를 겨냥했다.",
+      "source_name": "GeekNews",
+      "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBTYi1UWVplRTR3eUk0V1BlZlk4ajdud0NtblJSRGZKamtuVnlMVXFOdXUxeWJXcGhnbE1VN2JsUndXd0FJbFlya3BWbw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBTYi1UWVplRTR3eUk0V1BlZlk4ajdud0NtblJSRGZKamtuVnlMVXFOdXUxeWJXcGhnbE1VN2JsUndXd0FJbFlya3BWbw?oc=5"
+    }
+  ]
+}

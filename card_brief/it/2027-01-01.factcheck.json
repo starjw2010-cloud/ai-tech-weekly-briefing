@@ -1,0 +1,226 @@
+{
+  "date": "2027-01-01",
+  "track": "it",
+  "results": [
+    {
+      "attempt": 1,
+      "candidate_id": "C4",
+      "headline": "Anthropic stock is off to the best start of any giant US IPO since 1999",
+      "verdict": "corrected",
+      "checks": [
+        "앤스로픽(Anthropic) 상장 28거래일간 시초가(initial trade) 대비 약 37% 상승 확인",
+        "1999년 이후 첫날 시가총액 500억 달러 이상 미국 대형 IPO 22곳 중 최고 초반 성적 확인",
+        "지난 1년 매출 대비 약 60배 밸류에이션(고평가 논란) 및 1월 5일(화) 3억300만 주 추가 매도 가능(보호예수 해제) 일정 확인"
+      ],
+      "issues": [
+        "초안은 1999년 이후 미국 대형 IPO라는 시점·지역 범위를 생략해 역대 전체 대형 IPO 최고 출발처럼 과장될 여지가 있어 수정함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C25",
+      "headline": "미 FCC, 스페이스X 이어 스타클라우드 우주 데이터센터 승인",
+      "verdict": "verified",
+      "checks": [
+        "미 연방통신위원회(FCC) 우주국이 2026년 12월 31일(현지시간) 스타클라우드(Starcloud)의 최대 8만8천 기 저궤도 데이터센터 군집 위성 발사·운용 승인 확인",
+        "지난달 스페이스X의 스타마인드(100만 기) 승인에 이은 두 번째 우주 데이터센터 승인 및 민간 경쟁 촉진 취지 확인"
+      ],
+      "issues": []
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C27",
+      "headline": "테슬라 옵티머스 3세대, 원격조종 없이 축구 3분 뛰었지만 독립 검증은 아직",
+      "verdict": "corrected",
+      "checks": [
+        "테슬라가 2026년 12월 31일(현지시간) X 계정에 옵티머스 3세대(Optimus Gen 3)가 원격조종 없이 축구, 사무실 보행, 파란색 소파 운반 등을 수행하는 영상 공개 확인",
+        "로봇 탑재 카메라와 AI 연산 장치만으로 작동했다고 강조했으나 독립적 외부 검증은 아직 없으며 영상 공개 당시 사양·가격·판매 일정 미공개 확인"
+      ],
+      "issues": [
+        "초안의 '외부 검증과 출시 일정은 미공개다'는 아직 이뤄지지 않은 독립 검증을 업체가 비공개한 것처럼 오해할 소지가 있어 수정하고, 시연 내용도 기사 근거인 '소파 운반'으로 구체화함"
+      ]
+    },
+    {
+      "attempt": 1,
+      "candidate_id": "C28",
+      "headline": "캘리포니아, 숨은 워터마크를 넣지 않는 무료 AI 도구도 배포 금지",
+      "verdict": "corrected",
+      "checks": [
+        "캘리포니아주법 AB 853에 따라 2027년 1월 1일(현지시간)부터 숨은 출처 표시(워터마크)가 없는 이미지·영상·음성 생성형 AI 모델의 호스팅·다운로드 제공 금지 발효 확인",
+        "유무상 여부와 무관하게 소스코드·모델 가중치 다운로드를 제공하는 깃허브(GitHub), 허깅페이스(Hugging Face) 등 무료·오픈소스 공유 플랫폼이 대상에 포함됨을 확인"
+      ],
+      "issues": [
+        "해당 규제는 텍스트 전용 모델을 제외하고 이미지·영상·음성 생성 AI에 적용되므로 초안의 '생성형 AI' 범위를 구체화했고, KST 기준일(1월 1일 오전) 당시 캘리포니아 현지 시각(12월 31일)을 감안해 시제 표현을 조정함"
+      ]
+    }
+  ],
+  "comic_script_factcheck": {
+    "mode": "news4",
+    "card_count": 4,
+    "topics": [
+      "앤스로픽 상장 초반 강세",
+      "우주 궤도 데이터센터 확대",
+      "옵티머스 3세대 자율 시연",
+      "미 캘리포니아 AI 표시 규제"
+    ],
+    "corrected": false,
+    "corrections": []
+  },
+  "image_text_eval": {
+    "total_cards": 4,
+    "passed_cards": 3,
+    "total_regenerations": 3,
+    "needs_review_files": [
+      "03.jpg"
+    ],
+    "cards": [
+      {
+        "file": "01.jpg",
+        "item_index": 1,
+        "kind": "it_news_1",
+        "source_name": "Yahoo Finance",
+        "sources_line": "출처: Yahoo Finance",
+        "page_badge": "1 / 4",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "상장 37% 쑥, 5일이 시험대야!",
+          "title": "앤스로픽 상장 초반 강세",
+          "body": "28거래일간 시초가 대비 37% 올라 99년 이후 미 대형 IPO 최고.\n매출 60배의 고평가와 1월 5일 보호예수 해제가 시험대에 올랐다.",
+          "badges": [
+            "앤스로픽"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2027.01.01",
+          "speech": "상장 37% 쑥, 5일이 시험대야!",
+          "title": "앤스로픽 상장 초반 강세",
+          "body": "28거래일간 시초가 대비 37% 올라 99년 이후 미 대형 IPO 최고. 매출 60배의 고평가와 1월 5일 보호예수 해제가 시험대에 올랐다.",
+          "extra_texts": [
+            "앤스로픽"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "02.jpg",
+        "item_index": 2,
+        "kind": "it_news_2",
+        "source_name": "블록미디어",
+        "sources_line": "출처: 블록미디어",
+        "page_badge": "2 / 4",
+        "attempts": 1,
+        "regenerations": 0,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "우주 데이터센터 8만8천 기 승인!",
+          "title": "우주 궤도 데이터센터 확대",
+          "body": "미국 당국이 스타클라우드의 8만 8천 기 위성망 구축을 최종 허가했다.\n스페이스X에 이은 두 번째 허가로 궤도 AI 인프라 경쟁이 본격화됐다.",
+          "badges": [
+            "스타클라우드",
+            "스페이스X"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2027.01.01",
+          "speech": "우주 데이터센터 8만8천 기 승인!",
+          "title": "우주 궤도 데이터센터 확대",
+          "body": "미국 당국이 스타클라우드의 8만 8천 기 위성망 구축을 최종 허가했다. 스페이스 X 에 이은 두 번째 허가로 궤도 AI 인프라 경쟁이 본격화됐다.",
+          "extra_texts": [
+            "스타클라우드",
+            "스페이스X"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      },
+      {
+        "file": "03.jpg",
+        "item_index": 3,
+        "kind": "it_news_3",
+        "source_name": "위키트리",
+        "sources_line": "출처: 위키트리",
+        "page_badge": "3 / 4",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": false,
+        "final_image_passed": false,
+        "needs_review": true,
+        "expected": {
+          "speech": "원격 없이 시연, 외부 검증은 아직!",
+          "title": "옵티머스 3세대 자율 시연",
+          "body": "테슬라가 원격 제어 없이 축구·소파 운반을 하는 로봇 영상을 공개했다.\n자체 AI 연산만 썼다지만 외부 검증은 아직이며 일정은 미공개다.",
+          "badges": [
+            "테슬라",
+            "옵티머스"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2027.01.01",
+          "speech": "원격 없이 시연, 외부 검증은 아직!",
+          "title": "옵티머스 3세대 자율 시연",
+          "body": "테슬라가 원격 제어 없이 축구·소파 운반을 하는 로봇 영상을 공개했다. 자체 AI 연산만 썼다지만 외부 검증은 아직이며 일정은 미공개다.",
+          "extra_texts": [
+            "테슬라 옵티머스"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [
+          {
+            "field": "extra_texts",
+            "expected": "허용 배지 외 그림 속 글자 없음",
+            "ocr": "테슬라 옵티머스",
+            "detail": "시나리오에 없는 글자 감지(테슬라 옵티머스) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+          }
+        ],
+        "final_diffs": [
+          "extra_texts: 시나리오에 없는 글자 감지(테슬라 옵티머스) — 소품은 그림으로만 그리고 불필요한 글자를 지우세요"
+        ]
+      },
+      {
+        "file": "04.jpg",
+        "item_index": 4,
+        "kind": "it_news_4",
+        "source_name": "GeekNews",
+        "sources_line": "출처: GeekNews",
+        "page_badge": "4 / 4",
+        "attempts": 2,
+        "regenerations": 1,
+        "passed": true,
+        "final_image_passed": true,
+        "needs_review": false,
+        "expected": {
+          "speech": "숨은 표시 없으면 무료 배포도 금지!",
+          "title": "미 캘리포니아 AI 표시 규제",
+          "body": "숨은 표시 없는 이미지·영상·음성 AI는 무료·오픈소스 배포도 막힌다.\n새해 1월 1일 발효 주법이 깃허브 등 모델 공유 생태계를 겨냥했다.",
+          "badges": [
+            "캘리포니아",
+            "깃허브"
+          ]
+        },
+        "ocr": {
+          "header": "IT·AI 브리핑 · 2027.01.01",
+          "speech": "숨은 표시 없으면 무료 배포도 금지!",
+          "title": "미 캘리포니아 AI 표시 규제",
+          "body": "숨은 표시 없는 이미지·영상·음성 AI는 무료·오픈소스 배포도 막힌다. 새해 1월 1일 발효 주법이 깃허브 등 모델 공유 생태계를 겨냥했다.",
+          "extra_texts": [
+            "캘리포니아",
+            "깃허브"
+          ],
+          "real_logos_detected": []
+        },
+        "diffs": [],
+        "final_diffs": []
+      }
+    ],
+    "it_card_mode": "news4"
+  }
+}
